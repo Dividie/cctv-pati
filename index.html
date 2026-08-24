@@ -5,26 +5,53 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CCTV KAB PATI</title>
     <link rel="icon" type="image/png" href="logo.png" />
-    <!-- Meta Tags SEO Spesifik cctvkabpati.biz.id -->
-    <meta name="description" content="Web CCTV UnOfficial Kabupaten Pati. Pantau siaran langsung CCTV Alun-Alun Pati, Simpang Widorokandang, Terminal Bus Sleko, dan area publik lainnya secara real-time.">
-    <meta name="keywords" content="cctv pati, cctv kab pati, pantau pati, pemantauan kab pati, live streaming pati, lalu lintas pati, alun alun pati, info pati, jalan raya pati">
-    <meta name="robots" content="index, follow">
-    <link rel="icon" type="image/png" href="logo.png" />
-    <link rel="canonical" href="https://cctvkabpati.biz.id/">
+
+    <!-- Meta Tags SEO -->
+    <meta
+      name="description"
+      content="Web CCTV UnOfficial Kabupaten Pati. Pantau siaran langsung CCTV Alun-Alun Pati, Simpang Widorokandang, Terminal Bus Sleko, dan area publik lainnya secara real-time."
+    />
+    <meta
+      name="keywords"
+      content="cctv pati, cctv kab pati, pantau pati, pemantauan kab pati, live streaming pati, lalu lintas pati, alun alun pati, peta cctv pati"
+    />
+    <meta name="robots" content="index, follow" />
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+
     <!-- Google Fonts: Inter -->
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
     <!-- Font Awesome Icons -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
+
     <!-- Lucide Icons CDN -->
     <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Leaflet CSS for Map -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+
+    <!-- Leaflet MarkerCluster CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css"
+    />
 
     <script>
       tailwind.config = {
@@ -49,7 +76,7 @@
       };
     </script>
     <style>
-      /* Kustomisasi scrollbar untuk tampilan dashboard yang rapi */
+      /* Kustomisasi scrollbar */
       ::-webkit-scrollbar {
         width: 6px;
         height: 6px;
@@ -65,7 +92,8 @@
         background: #cbd5e1;
         border-radius: 10px;
       }
-      /* Animasi denyut hidup untuk status siaran langsung */
+
+      /* Animasi denyut hidup */
       @keyframes custom-pulse {
         0%,
         100% {
@@ -79,6 +107,107 @@
       }
       .live-pulse {
         animation: custom-pulse 1.8s infinite ease-in-out;
+      }
+
+      /* Kustomisasi Leaflet untuk integrasi estetika dengan Dark Mode & UI */
+      .leaflet-container {
+        font-family: "Inter", sans-serif;
+        z-index: 10 !important; /* Mencegah bentrok dengan modal z-50 */
+      }
+
+      /* Membalik warna peta di mode gelap (Dark Mode Smart Invert) */
+      .dark .leaflet-layer,
+      .dark .leaflet-control-zoom-in,
+      .dark .leaflet-control-zoom-out,
+      .dark .leaflet-control-attribution {
+        filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+      }
+
+      /* MarkerCluster Customization yang Dirapikan */
+      .marker-cluster-custom {
+        background-color: rgba(
+          59,
+          130,
+          246,
+          0.4
+        ); /* Lingkaran luar transparan yang lebih lembut */
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .marker-cluster-custom div {
+        background-color: #2563eb; /* Biru solid */
+        color: white;
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: 800;
+        font-size: 13px;
+        box-shadow:
+          0 0 0 2px white,
+          0 3px 5px rgba(0, 0, 0, 0.2);
+        transition:
+          transform 0.2s ease-in-out,
+          background-color 0.2s ease;
+      }
+      .marker-cluster-custom:hover div {
+        transform: scale(1.15);
+        background-color: #1d4ed8;
+      }
+      .dark .marker-cluster-custom div {
+        box-shadow:
+          0 0 0 2px #0f172a,
+          0 3px 5px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Kustomisasi Pin CCTV Simpel & Rapi */
+      .neat-cctv-pin {
+        background-color: #3b82f6; /* Tailwind Blue-500 */
+        color: white;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 2px solid white;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        transition:
+          transform 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .dark .neat-cctv-pin {
+        border-color: #0f172a;
+      }
+
+      .neat-cctv-pin:hover {
+        transform: scale(1.15);
+        background-color: #2563eb; /* Tailwind Blue-600 */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Custom Popup styling to make it sleek */
+      .leaflet-popup-content-wrapper {
+        border-radius: 12px;
+        box-shadow:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      }
+      .dark .leaflet-popup-content-wrapper {
+        background-color: #1e293b;
+        color: #f8fafc;
+      }
+      .dark .leaflet-popup-tip {
+        background-color: #1e293b;
+      }
+      .leaflet-popup-content {
+        margin: 12px;
       }
     </style>
   </head>
@@ -94,7 +223,6 @@
       >
         <!-- Logo & Headline Section -->
         <div class="flex items-center space-x-4">
-          <!-- Wrapper Logo dengan Dukungan logo.png & Cadangan SVG Cerdas -->
           <div
             class="relative w-12 h-12 flex items-center justify-center rounded-xl overflow-hidden bg-slate-100 dark:bg-[#1e293b] border border-slate-200/60 dark:border-slate-700/60 shadow-inner"
           >
@@ -123,7 +251,6 @@
 
         <!-- Header Actions -->
         <div class="flex items-center space-x-3">
-          <!-- Mobile Control Toggle Button (Hanya terlihat di layar kecil) -->
           <button
             onclick="openMobileSidebar()"
             class="lg:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-all duration-200 border border-slate-200/50 dark:border-slate-700/50"
@@ -133,7 +260,6 @@
             <i class="fa-solid fa-sliders text-lg" aria-hidden="true"></i>
           </button>
 
-          <!-- Theme Toggle Button -->
           <button
             id="themeToggleBtn"
             onclick="toggleTheme()"
@@ -156,23 +282,20 @@
       </div>
     </header>
 
-    <!-- BACKDROP SIDEBAR SELULER (Hanya tampil di perangkat mobile saat sidebar dibuka) -->
     <div
       id="sidebarBackdrop"
       class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity duration-300 opacity-0"
       onclick="closeMobileSidebar()"
     ></div>
 
-    <!-- MAIN CONTENT CONTAINER -->
     <main
       class="flex-grow max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6 relative"
     >
-      <!-- SIDEBAR SECTION (Menggunakan layout laci geser di seluler, dan layout kolom statis di desktop) -->
+      <!-- SIDEBAR SECTION (Sebelah Kiri) -->
       <aside
         id="sidebarPanel"
-        class="fixed inset-y-0 left-0 z-50 w-[300px] h-full bg-white dark:bg-[#0f172a] p-5 flex flex-col gap-5 border-r border-slate-200 dark:border-slate-800/80 transition-transform duration-300 ease-in-out -translate-x-full lg:translate-x-0 lg:static lg:h-auto lg:w-[320px] lg:p-0 lg:bg-transparent lg:dark:bg-transparent lg:border-r-0 lg:z-auto overflow-y-auto shrink-0"
+        class="fixed inset-y-0 left-0 z-50 w-[300px] h-full bg-white dark:bg-[#0f172a] p-5 flex flex-col gap-5 border-r border-slate-200 dark:border-slate-800/80 transition-transform duration-300 ease-in-out -translate-x-full lg:translate-x-0 lg:static lg:h-auto lg:w-[340px] lg:p-0 lg:bg-transparent lg:dark:bg-transparent lg:border-r-0 lg:z-auto overflow-y-auto shrink-0"
       >
-        <!-- Mobile Sidebar Header (Hanya tampil di perangkat mobile) -->
         <div
           class="flex items-center justify-between lg:hidden border-b border-slate-200 dark:border-slate-800 pb-3 mb-1"
         >
@@ -182,12 +305,37 @@
           >
           <button
             onclick="closeMobileSidebar()"
-            class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 transition-colors"
-            title="Tutup Panel"
             aria-label="Tutup Panel Kontrol"
+            title="Tutup Panel Kontrol"
+            class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 transition-colors"
           >
             <i class="fa-solid fa-xmark" aria-hidden="true"></i>
           </button>
+        </div>
+
+        <!-- NEW: Peta CCTV Card (Ukuran Sedang di Kiri) -->
+        <div
+          class="p-4 rounded-2xl bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800/80 shadow-sm transition-colors duration-300 lg:border flex flex-col gap-3"
+        >
+          <h3
+            class="text-sm font-bold text-slate-900 dark:text-slate-200 tracking-wide uppercase flex items-center gap-2"
+          >
+            <i
+              class="fa-solid fa-map-location-dot text-brand-500"
+              aria-hidden="true"
+            ></i>
+            Peta Persebaran CCTV
+          </h3>
+          <!-- Map Container -->
+          <div
+            id="cctvMap"
+            class="w-full h-[250px] rounded-xl border border-slate-200 dark:border-slate-700/80 shadow-inner overflow-hidden relative"
+          >
+            <!-- Peta Leaflet akan dirender di sini -->
+          </div>
+          <p class="text-[10px] text-slate-500 text-center mt-1">
+            Klik ikon biru pada peta untuk melihat detail siaran.
+          </p>
         </div>
 
         <!-- Search & Control Card -->
@@ -208,7 +356,7 @@
             <input
               type="text"
               id="searchLocation"
-              placeholder="Ketik nama jalan atau area..."
+              placeholder="Ketik nama jalan..."
               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#151f32] border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all duration-200"
             />
           </div>
@@ -234,111 +382,11 @@
             <!-- Ditampilkan secara dinamis melalui Javascript -->
           </ul>
         </div>
-
-        <!-- Inline Help & FAQ Card -->
-        <div
-          class="p-5 rounded-2xl bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800/80 shadow-sm transition-colors duration-300 lg:border lg:shadow-sm"
-        >
-          <h3
-            class="text-sm font-bold text-slate-900 dark:text-slate-200 mb-3 tracking-wide uppercase flex items-center gap-2"
-          >
-            <i
-              class="fa-solid fa-circle-question text-brand-500"
-              aria-hidden="true"
-            ></i>
-            Bantuan & FAQ
-          </h3>
-          <div class="space-y-2">
-            <!-- Accordion Item 1 -->
-            <div
-              class="border border-slate-100 dark:border-slate-800/60 rounded-xl overflow-hidden transition-all duration-200"
-            >
-              <button
-                onclick="toggleSidebarFAQ(1)"
-                class="w-full flex items-center justify-between p-3 bg-slate-50 dark:bg-[#151f32] hover:bg-slate-100/80 dark:hover:bg-[#18253d] transition-colors text-left text-xs font-bold text-slate-800 dark:text-slate-200"
-                aria-expanded="false"
-                title="Tampilkan bantuan filter wilayah"
-                aria-label="Bagaimana cara memfilter wilayah?"
-              >
-                <span>Cara filter wilayah?</span>
-                <i
-                  id="faqIcon-1"
-                  class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200 text-[10px]"
-                  aria-hidden="true"
-                ></i>
-              </button>
-              <div
-                id="faqContent-1"
-                class="hidden p-3 bg-white dark:bg-[#0f172a] text-xs text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800/60 leading-relaxed"
-              >
-                Cukup klik salah satu nama wilayah di panel daftar wilayah untuk
-                menyaring kamera. Klik "Semua Area" untuk mereset seluruh filter
-                lokasi.
-              </div>
-            </div>
-
-            <!-- Accordion Item 2 -->
-            <div
-              class="border border-slate-100 dark:border-slate-800/60 rounded-xl overflow-hidden transition-all duration-200"
-            >
-              <button
-                onclick="toggleSidebarFAQ(2)"
-                class="w-full flex items-center justify-between p-3 bg-slate-50 dark:bg-[#151f32] hover:bg-slate-100/80 dark:hover:bg-[#18253d] transition-colors text-left text-xs font-bold text-slate-800 dark:text-slate-200"
-                aria-expanded="false"
-                title="Tampilkan bantuan status error"
-                aria-label="Mengapa status tertulis ERROR?"
-              >
-                <span>Mengapa status "ERROR"?</span>
-                <i
-                  id="faqIcon-2"
-                  class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200 text-[10px]"
-                  aria-hidden="true"
-                ></i>
-              </button>
-              <div
-                id="faqContent-2"
-                class="hidden p-3 bg-white dark:bg-[#0f172a] text-xs text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800/60 leading-relaxed"
-              >
-                Hal ini terjadi bila server penyiaran resmi Diskominfo sedang
-                mengalami kendala jaringan atau offline. Silakan klik tombol
-                "Hubungkan Ulang" untuk memuat kembali feed.
-              </div>
-            </div>
-
-            <!-- Accordion Item 3 -->
-            <div
-              class="border border-slate-100 dark:border-slate-800/60 rounded-xl overflow-hidden transition-all duration-200"
-            >
-              <button
-                onclick="toggleSidebarFAQ(3)"
-                class="w-full flex items-center justify-between p-3 bg-slate-50 dark:bg-[#151f32] hover:bg-slate-100/80 dark:hover:bg-[#18253d] transition-colors text-left text-xs font-bold text-slate-800 dark:text-slate-200"
-                aria-expanded="false"
-                title="Tampilkan bantuan lapor kamera mati"
-                aria-label="Bagaimana cara melaporkan kamera mati?"
-              >
-                <span>Lapor kamera mati?</span>
-                <i
-                  id="faqIcon-3"
-                  class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200 text-[10px]"
-                  aria-hidden="true"
-                ></i>
-              </button>
-              <div
-                id="faqContent-3"
-                class="hidden p-3 bg-white dark:bg-[#0f172a] text-xs text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800/60 leading-relaxed"
-              >
-                Kirim laporan teknis Anda dengan menyebutkan lokasi kamera
-                secara jelas ke:
-                <strong class="text-brand-500"> Email resmi Diskominfo Pati terkait</strong
-                >.
-              </div>
-            </div>
-          </div>
-        </div>
       </aside>
 
-      <!-- MAIN MONITORING SECTION -->
-      <section class="flex-grow flex flex-col gap-6">
+      <section
+        class="flex-grow flex flex-col gap-6 w-full lg:w-[calc(100%-340px)]"
+      >
         <!-- Monitoring Grid Header -->
         <div
           class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
@@ -350,7 +398,7 @@
               <span
                 class="w-2.5 h-6 bg-brand-500 rounded-md mr-3 inline-block"
               ></span>
-              Monitor Keadaan Kabupaten Pati (Live)
+              Live Preview CCTV
             </h2>
             <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
               Menampilkan
@@ -359,7 +407,7 @@
                 class="font-bold text-slate-900 dark:text-white"
                 >9</span
               >
-              Kamera CCTV aktif di wilayah Kabupaten Pati.
+              Kamera CCTV aktif di sisi kanan.
             </p>
           </div>
           <!-- Time & Date Badge (2026 Forced Context) -->
@@ -377,7 +425,10 @@
         </div>
 
         <!-- CCTV CARDS GRID -->
-        <div id="cctvGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div
+          id="cctvGrid"
+          class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-6"
+        >
           <!-- Grid CCTV akan dimuat secara dinamis via renderCCTVGrid() -->
         </div>
 
@@ -402,7 +453,7 @@
       </section>
     </main>
 
-    <!-- FLOATING ACTION BUTTON (Hanya terlihat di layar smartphone/seluler) -->
+    <!-- FLOATING ACTION BUTTON (Mobile) -->
     <button
       onclick="openMobileSidebar()"
       class="fixed bottom-6 right-6 z-40 p-4 rounded-full bg-brand-500 hover:bg-brand-600 text-white shadow-xl shadow-brand-500/30 flex items-center justify-center lg:hidden transition-all hover:scale-110 active:scale-95"
@@ -423,13 +474,10 @@
       <div
         class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0"
       >
-        <!-- Dark Backdrop -->
         <div
           class="fixed inset-0 bg-slate-950/90 backdrop-blur-md transition-opacity duration-300"
           onclick="closeDetailModal()"
         ></div>
-
-        <!-- Elemen ini membantu agar posisi modal seimbang di tengah layar komputer -->
         <span
           class="hidden sm:inline-block sm:align-middle sm:h-screen"
           aria-hidden="true"
@@ -439,7 +487,6 @@
         <div
           class="inline-block align-bottom bg-white dark:bg-[#0f172a] rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-4xl sm:w-full border border-slate-200 dark:border-slate-800"
         >
-          <!-- Modal Body -->
           <div class="p-6">
             <div class="flex items-center justify-between mb-4">
               <div class="flex items-center space-x-3">
@@ -470,15 +517,14 @@
               </div>
               <button
                 onclick="closeDetailModal()"
-                title="Tutup Detail Monitor"
                 aria-label="Tutup Detail Monitor"
+                title="Tutup Detail Monitor"
                 class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 transition-colors"
               >
                 <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
               </button>
             </div>
 
-            <!-- Container Siaran Detail Iframe -->
             <div
               class="relative aspect-video w-full rounded-2xl bg-black overflow-hidden border border-slate-200 dark:border-slate-800 shadow-inner mb-4"
             >
@@ -490,8 +536,7 @@
                 allowfullscreen
                 src=""
               ></iframe>
-
-              <!-- Garis bingkai grid estetik pemantauan -->
+              <!-- Estetika Grid Kamera -->
               <div
                 class="absolute inset-0 border border-slate-500/10 pointer-events-none grid grid-cols-3 grid-rows-3"
               >
@@ -507,7 +552,6 @@
               </div>
             </div>
 
-            <!-- Actions -->
             <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
               <span class="text-xs text-slate-400 font-medium"
                 >Transmisi Data Resmi Terenkripsi SSL</span
@@ -516,7 +560,6 @@
                 <button
                   onclick="closeDetailModal()"
                   class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm transition-all"
-                  title="Tutup Jendela Monitor"
                 >
                   Tutup Monitor
                 </button>
@@ -541,83 +584,115 @@
           <span class="hidden md:inline">|</span>
           <span
             class="block md:inline-block mt-1 md:mt-0 font-medium text-slate-400"
-            > Website ini menampung seluruh akses cctv di Kabupaten Pati.</span
+          >
+            Website ini menampung seluruh akses cctv di Kabupaten Pati.</span
           >
         </div>
       </div>
     </footer>
 
-    <!-- CORE CONTROLLER JAVASCRIPT -->
+    <!-- Leaflet JS -->
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+
+    <!-- Leaflet MarkerCluster JS -->
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+
     <script>
-      // Database Kamera Pengawas Berbasis Server Streaming Resmi Kabupaten Pati & PA Pati
+      // Penambahan atribut lat & lng untuk setiap CCTV
       const cctvData = [
         {
           id: 1,
           nama: "ALUN ALUN PATI 1",
           lokasi: "Pati Kota",
           url: "https://streaming.patikab.go.id/8eff05af-b414-41ef-b9fb-45102439095d.html",
+          lat: -6.753664,
+          lng: 111.040471,
         },
         {
           id: 2,
           nama: "ALUN ALUN PATI 2",
           lokasi: "Pati Kota",
           url: "https://streaming.patikab.go.id/b7b5a673-ec48-4dff-b842-918f639d0b4a.html",
+          lat: -6.752745,
+          lng: 111.040265,
         },
         {
           id: 3,
           nama: "Simpang RSU Soewondo",
           lokasi: "Pati Kota",
           url: "https://streaming.patikab.go.id/39defb7e-c7c1-487f-8e7e-06384608a748.html",
+          lat: -6.739878,
+          lng: 111.042328,
         },
         {
           id: 4,
           nama: "Halaman Parkir Pengadilan Agama Pati",
           lokasi: "Pati Kota",
           url: "https://papati.cctvbadilag2.my.id/400967PAPATI/play.html?name=983828681419099467046478",
+          lat: -6.751011,
+          lng: 111.031804,
         },
         {
           id: 5,
-          nama: "Ruang Tunggu Sidang Pengadilan Agama Pati",
+          nama: "Ruang Tunggu Sidang Pengadilan Agama",
           lokasi: "Pati Kota",
           url: "https://papati.cctvbadilag2.my.id/400967PAPATI/play.html?name=666174141875669052394405",
+          lat: -6.75061,
+          lng: 111.031844,
         },
         {
           id: 6,
           nama: "SIMPANG SOKOKULON",
           lokasi: "Lingkar Selatan",
           url: "https://streaming.patikab.go.id/6f10803d-871d-4da2-91d8-90c92c498a1e.html",
+          lat: -6.779117,
+          lng: 110.992307,
         },
         {
           id: 7,
           nama: "SIMPANG WIDOROKANDANG",
           lokasi: "Lingkar Selatan",
           url: "https://streaming.patikab.go.id/9d17fb99-d964-445f-8861-09ed7c56626a.html",
+          lat: -6.741538,
+          lng: 111.076938,
         },
         {
           id: 8,
           nama: "TERMINAL BUS SLEKO 1",
           lokasi: "Terminal Pati",
           url: "https://streaming.patikab.go.id/dfd316df-7293-40d8-b523-0b2b7ddb79df.html",
+          lat: -6.757467,
+          lng: 111.047401,
         },
         {
           id: 9,
           nama: "TERMINAL BUS SLEKO 2",
           lokasi: "Terminal Pati",
           url: "https://streaming.patikab.go.id/22ab6501-63f2-43d6-af1b-ce6c1ed7cef0.html",
+          lat: -6.757084,
+          lng: 111.047958,
         },
         {
           id: 10,
           nama: "TERMINAL BUS SLEKO 3",
           lokasi: "Terminal Pati",
           url: "https://streaming.patikab.go.id/e74e945a-e872-4f35-9ebd-b25d78db0a8c.html",
+          lat: -6.757518,
+          lng: 111.047634,
         },
       ];
 
       let currentFilter = "all";
       let activeDetailId = null;
-      let cctvStatuses = {}; // Cache penampung status koneksi ('memuat', 'live', atau 'error')
+      let cctvStatuses = {};
+      let map = null;
+      let markersCluster = null;
+      let mapMarkers = [];
 
-      // Menginisialisasi Sistem Pertama Kali (Default: Light Mode)
       document.addEventListener("DOMContentLoaded", () => {
         const savedTheme = localStorage.getItem("theme") || "light";
         if (savedTheme === "light") {
@@ -630,7 +705,6 @@
           document.getElementById("darkIcon").classList.remove("hidden");
         }
 
-        // Memulai jam digital real-time (Konteks Tahun 2026)
         setInterval(updateClock, 1000);
         updateClock();
 
@@ -639,9 +713,83 @@
         renderCCTVGrid(cctvData);
         initSearch();
         checkAllCCTVStatus();
+        initLeafletMap();
       });
 
-      // Representasi Jam Digital Real-time Tahun 2026
+      function initLeafletMap() {
+        // Center pada kota Pati
+        map = L.map("cctvMap", {
+          zoomControl: false, // Kita matikan default zoom agar lebih rapih di box kecil, lalu pasang di pojok kanan
+          maxZoom: 18, // Batas zoom maksimal
+        }).setView([-6.75, 111.04], 12.5);
+
+        L.control.zoom({ position: "bottomright" }).addTo(map);
+
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "&copy; OpenStreetMap",
+        }).addTo(map);
+
+        // Inisialisasi MarkerClusterGroup dengan custom icon yang lebih rapi
+        markersCluster = L.markerClusterGroup({
+          iconCreateFunction: function (cluster) {
+            const childCount = cluster.getChildCount();
+            // Kata "Cam" dihilangkan agar angka berada presisi di tengah lingkaran.
+            // Ditambahkan atribut title agar saat di-hover muncul tooltip penjelasan.
+            return new L.DivIcon({
+              html: `<div title="${childCount} Kamera di area ini"><span>${childCount}</span></div>`,
+              className: "marker-cluster-custom",
+              iconSize: new L.Point(40, 40),
+            });
+          },
+          showCoverageOnHover: false,
+          spiderfyOnMaxZoom: true,
+          zoomToBoundsOnClick: true,
+        });
+
+        // Ikon CCTV Simpel dan Rapi
+        const neatBlueIcon = L.divIcon({
+          className: "bg-transparent border-0",
+          html: `
+            <div class="neat-cctv-pin">
+              <i class="fa-solid fa-video"></i>
+            </div>
+          `,
+          iconSize: [26, 26],
+          iconAnchor: [13, 13],
+          popupAnchor: [0, -15],
+        });
+
+        // Loop untuk membuat marker
+        cctvData.forEach((cctv) => {
+          if (cctv.lat && cctv.lng) {
+            const marker = L.marker([cctv.lat, cctv.lng], {
+              icon: neatBlueIcon,
+            });
+
+            // Binding PopUp pada map dengan styling yang lebih rapi
+            marker.bindPopup(`
+                    <div class="text-center font-sans min-w-[120px]">
+                        <strong class="block text-[12px] text-slate-800 dark:text-slate-100 mb-2 leading-tight">${cctv.nama}</strong>
+                        <button onclick="openDetailModal('${cctv.nama}')" aria-label="Putar Video CCTV ${cctv.nama}" title="Putar Video CCTV ${cctv.nama}" class="w-full flex items-center justify-center gap-1.5 bg-brand-500 hover:bg-brand-600 text-white text-[10px] px-3 py-2 rounded-lg shadow-sm transition-colors font-bold uppercase tracking-wide">
+                           <i class="fa-solid fa-play" aria-hidden="true"></i> Lihat CCTV
+                        </button>
+                    </div>
+                `);
+
+            markersCluster.addLayer(marker); // Tambahkan marker ke cluster group
+            mapMarkers.push({ id: cctv.id, marker: marker });
+          }
+        });
+
+        // Tambahkan seluruh cluster ke dalam map
+        map.addLayer(markersCluster);
+
+        // Paksa render map ulang setelah 500ms agar container mengambil size aktual dengan benar
+        setTimeout(() => {
+          map.invalidateSize();
+        }, 500);
+      }
+
       function updateClock() {
         const days = [
           "Minggu",
@@ -666,60 +814,48 @@
           "November",
           "Desember",
         ];
-
         const now = new Date();
         const year2026 = 2026;
-
         const dayName = days[now.getDay()];
         const day = String(now.getDate()).padStart(2, "0");
         const monthName = months[now.getMonth()];
-
         const hours = String(now.getHours()).padStart(2, "0");
         const minutes = String(now.getMinutes()).padStart(2, "0");
         const seconds = String(now.getSeconds()).padStart(2, "0");
-
-        const clockString = `${dayName}, ${day} ${monthName} ${year2026} ${hours}:${minutes}:${seconds}`;
-        document.getElementById("realtimeClock").innerText = clockString;
+        document.getElementById("realtimeClock").innerText =
+          `${dayName}, ${day} ${monthName} ${year2026} ${hours}:${minutes}:${seconds}`;
       }
 
-      // Menggenerasi Menu Samping Secara Dinamis Berdasarkan Lokasi Unik
       function renderSidebarMenu() {
         const areaListContainer = document.getElementById("areaList");
         const unikLokasi = [...new Set(cctvData.map((item) => item.lokasi))];
 
-        const getCount = (area) => {
-          if (area === "all") return cctvData.length;
-          return cctvData.filter((item) => item.lokasi === area).length;
-        };
+        const getCount = (area) =>
+          area === "all"
+            ? cctvData.length
+            : cctvData.filter((item) => item.lokasi === area).length;
 
         let menuHTML = `
-                <li class="area-item-btn cursor-pointer active" data-area="all">
-                    <button class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-white bg-brand-500 shadow-md shadow-brand-500/15 transition-all duration-200" title="Tampilkan Semua Area" aria-label="Tampilkan semua wilayah kamera">
-                        <span class="flex items-center">
-                            <i class="fa-solid fa-layer-group text-xs mr-2.5 opacity-85" aria-hidden="true"></i> Semua Area
-                        </span>
-                        <span class="badge text-[11px] bg-white/20 px-2.5 py-0.5 rounded-full font-bold">${getCount("all")}</span>
+            <li class="area-item-btn cursor-pointer active" data-area="all">
+                <button class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-white bg-brand-500 shadow-md shadow-brand-500/15 transition-all duration-200">
+                    <span class="flex items-center"><i class="fa-solid fa-layer-group text-xs mr-2.5 opacity-85"></i> Semua Area</span>
+                    <span class="badge text-[11px] bg-white/20 px-2.5 py-0.5 rounded-full font-bold">${getCount("all")}</span>
+                </button>
+            </li>
+        `;
+
+        unikLokasi.forEach((lokasi) => {
+          menuHTML += `
+                <li class="area-item-btn cursor-pointer" data-area="${lokasi}">
+                    <button class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-200">
+                        <span class="flex items-center"><i class="fa-solid ${getAreaIconClass(lokasi)} mr-2.5 text-slate-400 dark:text-slate-500"></i> ${lokasi}</span>
+                        <span class="badge text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-2.5 py-0.5 rounded-full font-bold">${getCount(lokasi)}</span>
                     </button>
                 </li>
             `;
-
-        unikLokasi.forEach((lokasi) => {
-          const count = getCount(lokasi);
-          menuHTML += `
-                    <li class="area-item-btn cursor-pointer" data-area="${lokasi}">
-                        <button class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-200" title="Tampilkan Area ${lokasi}" aria-label="Saring berdasarkan wilayah ${lokasi}">
-                            <span class="flex items-center">
-                                <i class="fa-solid ${getAreaIconClass(lokasi)} mr-2.5 text-slate-400 dark:text-slate-500" aria-hidden="true"></i> ${lokasi}
-                            </span>
-                            <span class="badge text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-2.5 py-0.5 rounded-full font-bold">${count}</span>
-                        </button>
-                    </li>
-                `;
         });
 
         areaListContainer.innerHTML = menuHTML;
-
-        // Menambahkan Event Listener Klik untuk Menu Samping
         areaListContainer.querySelectorAll(".area-item-btn").forEach((li) => {
           li.addEventListener("click", (e) => {
             const currentLi = e.currentTarget;
@@ -727,20 +863,16 @@
               .querySelectorAll(".area-item-btn")
               .forEach((item) => {
                 item.classList.remove("active");
-                const btn = item.querySelector("button");
-                btn.className =
+                item.querySelector("button").className =
                   "w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-200";
-                const badge = item.querySelector(".badge");
-                badge.className =
+                item.querySelector(".badge").className =
                   "badge text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-2.5 py-0.5 rounded-full font-bold";
               });
 
             currentLi.classList.add("active");
-            const activeBtn = currentLi.querySelector("button");
-            activeBtn.className =
+            currentLi.querySelector("button").className =
               "w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-white bg-brand-500 shadow-md shadow-brand-500/15 transition-all duration-200";
-            const activeBadge = currentLi.querySelector(".badge");
-            activeBadge.className =
+            currentLi.querySelector(".badge").className =
               "badge text-[11px] bg-white/20 px-2.5 py-0.5 rounded-full font-bold";
 
             currentFilter = currentLi.getAttribute("data-area");
@@ -748,15 +880,11 @@
               currentFilter === "all" ? "Semua" : currentFilter;
             filterAndSearch();
 
-            // Otomatis menutup laci kontrol jika diakses dari perangkat mobile/smartphone
-            if (window.innerWidth < 1024) {
-              closeMobileSidebar();
-            }
+            if (window.innerWidth < 1024) closeMobileSidebar();
           });
         });
       }
 
-      // Penentu Kelas Ikon Wilayah
       function getAreaIconClass(area) {
         switch (area) {
           case "Pati Kota":
@@ -770,49 +898,34 @@
         }
       }
 
-      // Melakukan Verifikasi Status Koneksi Iframe CCTV Secara Asynchronous
       async function checkCCTVStatus(cctvId, url, triggerRender = true) {
         cctvStatuses[cctvId] = "memuat";
         if (triggerRender) updateCCTVBadgeUI(cctvId);
 
         try {
-          // Pengendali batas waktu (timeout) untuk mencegah muatan yang lama
           const controller = new AbortController();
           const timeoutId = setTimeout(() => controller.abort(), 6500);
-
-          // Ping menggunakan no-cors mode untuk melewati SOP browser constraint
           await fetch(url, {
             method: "GET",
             mode: "no-cors",
             signal: controller.signal,
           });
-
           clearTimeout(timeoutId);
           cctvStatuses[cctvId] = "live";
         } catch (error) {
-          console.warn(
-            `Peringatan: Koneksi Server Gagal untuk CCTV ID ${cctvId}:`,
-            error,
-          );
           cctvStatuses[cctvId] = "error";
         }
-
         if (triggerRender) updateCCTVBadgeUI(cctvId);
       }
 
-      // Menjalankan pengecekan massal
       function checkAllCCTVStatus() {
-        cctvData.forEach((cctv) => {
-          checkCCTVStatus(cctv.id, cctv.url, true);
-        });
+        cctvData.forEach((cctv) => checkCCTVStatus(cctv.id, cctv.url, true));
       }
 
-      // Menghubungkan ulang kamera pengawas tertentu
       function reconnectCCTV(cctvId, url) {
         checkCCTVStatus(cctvId, url, true);
       }
 
-      // Memperbarui Elemen UI Lencana Status & Preview Layar CCTV
       function updateCCTVBadgeUI(cctvId) {
         const badgeContainer = document.getElementById(
           `badge-container-${cctvId}`,
@@ -824,58 +937,21 @@
         if (!badgeContainer || !screenArea || !cctv) return;
 
         const status = cctvStatuses[cctvId] || "memuat";
-
         if (status === "memuat") {
-          badgeContainer.innerHTML = `
-                    <span class="px-2.5 py-0.5 bg-amber-500 text-white font-bold text-[10px] rounded-md tracking-wider flex items-center gap-1">
-                        <i class="fa-solid fa-circle-notch animate-spin text-[8px]" aria-hidden="true"></i> MEMUAT...
-                    </span>
-                `;
-          screenArea.innerHTML = `
-                    <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-900 text-slate-300">
-                        <i class="fa-solid fa-spinner animate-spin text-3xl text-brand-500 mb-2" aria-hidden="true"></i>
-                        <span class="text-xs font-semibold">Menghubungkan ke Server...</span>
-                    </div>
-                `;
+          badgeContainer.innerHTML = `<span class="px-2.5 py-0.5 bg-amber-500 text-white font-bold text-[10px] rounded-md tracking-wider flex items-center gap-1"><i class="fa-solid fa-circle-notch animate-spin text-[8px]"></i> MEMUAT...</span>`;
+          screenArea.innerHTML = `<div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-900 text-slate-300"><i class="fa-solid fa-spinner animate-spin text-3xl text-brand-500 mb-2"></i><span class="text-xs font-semibold">Menghubungkan ke Server...</span></div>`;
           if (detailBtn) detailBtn.disabled = true;
         } else if (status === "error") {
-          badgeContainer.innerHTML = `
-                    <span class="px-2.5 py-0.5 bg-rose-600 text-white font-bold text-[10px] rounded-md tracking-wider flex items-center gap-1 shadow-md shadow-rose-600/10">
-                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span> ERROR
-                    </span>
-                `;
-          screenArea.innerHTML = `
-                    <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/95 text-slate-400 p-4 text-center">
-                        <div class="w-12 h-12 rounded-full bg-rose-500/10 flex items-center justify-center text-rose-500 mb-3">
-                            <i class="fa-solid fa-triangle-exclamation text-xl" aria-hidden="true"></i>
-                        </div>
-                        <h5 class="text-sm font-bold text-slate-200">Koneksi Gagal / Server Offline</h5>
-                        <p class="text-[11px] text-slate-500 mt-1 max-w-xs leading-relaxed">Server streaming Diskominfo atau PA Pati tidak merespons.</p>
-                        <button onclick="reconnectCCTV(${cctv.id}, '${cctv.url}')" class="mt-4 px-3.5 py-1.5 bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 shadow-md shadow-brand-500/10" title="Mencoba menghubungkan kembali aliran data">
-                            <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Hubungkan Ulang
-                        </button>
-                    </div>
-                `;
+          badgeContainer.innerHTML = `<span class="px-2.5 py-0.5 bg-rose-600 text-white font-bold text-[10px] rounded-md tracking-wider flex items-center gap-1 shadow-md shadow-rose-600/10"><span class="w-1.5 h-1.5 rounded-full bg-white"></span> ERROR</span>`;
+          screenArea.innerHTML = `<div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/95 text-slate-400 p-4 text-center"><div class="w-12 h-12 rounded-full bg-rose-500/10 flex items-center justify-center text-rose-500 mb-3"><i class="fa-solid fa-triangle-exclamation text-xl"></i></div><h5 class="text-sm font-bold text-slate-200">Koneksi Gagal</h5><p class="text-[11px] text-slate-500 mt-1">Server streaming sedang offline.</p><button onclick="reconnectCCTV(${cctv.id}, '${cctv.url}')" class="mt-4 px-3.5 py-1.5 bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold rounded-lg transition-all flex items-center gap-1.5"><i class="fa-solid fa-arrows-rotate"></i> Hubungkan Ulang</button></div>`;
           if (detailBtn) detailBtn.disabled = true;
         } else {
-          badgeContainer.innerHTML = `
-                    <span class="px-2.5 py-0.5 bg-red-500 text-white font-bold text-[10px] rounded-md tracking-wider live-pulse flex items-center gap-1 shadow-md shadow-red-500/10">
-                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span> LIVE
-                    </span>
-                `;
-          screenArea.innerHTML = `
-                    <iframe src="${cctv.url}" title="Siaran Langsung ${cctv.nama}" class="w-full h-full block border-0" scrolling="no" allowfullscreen></iframe>
-                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-slate-950/40 backdrop-blur-[2px] transition-all duration-200 cursor-pointer" onclick="openDetailModal('${cctv.nama}')">
-                        <span class="w-14 h-14 rounded-full bg-brand-500 hover:bg-brand-600 text-white flex items-center justify-center shadow-lg transform transition-transform duration-200 hover:scale-110">
-                            <i class="fa-solid fa-expand text-xl" aria-hidden="true"></i>
-                        </span>
-                    </div>
-                `;
+          badgeContainer.innerHTML = `<span class="px-2.5 py-0.5 bg-red-500 text-white font-bold text-[10px] rounded-md tracking-wider live-pulse flex items-center gap-1 shadow-md shadow-red-500/10"><span class="w-1.5 h-1.5 rounded-full bg-white"></span> LIVE</span>`;
+          screenArea.innerHTML = `<iframe src="${cctv.url}" title="Siaran Langsung ${cctv.nama}" class="w-full h-full block border-0" scrolling="no" allowfullscreen></iframe><div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-slate-950/40 backdrop-blur-[2px] transition-all duration-200 cursor-pointer" onclick="openDetailModal('${cctv.nama}')"><span class="w-14 h-14 rounded-full bg-brand-500 hover:bg-brand-600 text-white flex items-center justify-center shadow-lg transform transition-transform duration-200 hover:scale-110"><i class="fa-solid fa-expand text-xl"></i></span></div>`;
           if (detailBtn) detailBtn.disabled = false;
         }
       }
 
-      // Merender Seluruh Kartu CCTV di Kontainer Grid
       function renderCCTVGrid(data) {
         const grid = document.getElementById("cctvGrid");
         const emptyState = document.getElementById("emptyState");
@@ -895,70 +971,44 @@
         grid.innerHTML = data
           .map(
             (cctv, index) => `
-                <div class="group relative bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5 flex flex-col">
-                    
-                    <!-- Pembungkus live feed -->
-                    <div class="relative aspect-video w-full bg-slate-950 overflow-hidden">
-                        <div id="screen-area-${cctv.id}" class="w-full h-full">
-                            <!-- Diisi secara otomatis oleh status update -->
-                        </div>
-                        
-                        <!-- Kontainer status atas -->
-                        <div class="absolute top-3 left-3 flex items-center space-x-1.5 pointer-events-none">
-                            <div id="badge-container-${cctv.id}"></div>
-                            <span class="px-2 py-0.5 bg-black/65 text-slate-300 text-[9px] rounded-md font-medium tracking-wide">
-                                Ch. 0${index + 1}
-                            </span>
-                        </div>
+            <div class="group relative bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5 flex flex-col">
+                <div class="relative aspect-video w-full bg-slate-950 overflow-hidden">
+                    <div id="screen-area-${cctv.id}" class="w-full h-full"></div>
+                    <div class="absolute top-3 left-3 flex items-center space-x-1.5 pointer-events-none">
+                        <div id="badge-container-${cctv.id}"></div>
+                        <span class="px-2 py-0.5 bg-black/65 text-slate-300 text-[9px] rounded-md font-medium tracking-wide">Ch. 0${index + 1}</span>
                     </div>
-
-                    <!-- Informasi detail kartu -->
-                    <div class="p-4 flex-grow flex flex-col justify-between border-t border-slate-100 dark:border-slate-800/80">
-                        <div>
-                            <h4 class="font-extrabold text-slate-900 dark:text-white text-base tracking-tight leading-snug group-hover:text-brand-500 transition-colors duration-150">
-                                ${cctv.nama}
-                            </h4>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 flex items-center">
-                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-500 mr-1.5" aria-hidden="true"></i> ${cctv.lokasi}
-                            </p>
-                        </div>
-
-                        <!-- Panel kendali bawah -->
-                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/40 flex items-center justify-between text-xs">
-                            <span class="text-slate-400 font-mono text-[10px]">Command Center Pati</span>
-                            <div class="flex items-center space-x-1">
-                                <button id="detail-btn-${cctv.id}" onclick="openDetailModal('${cctv.nama}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold transition-colors" title="Buka Detail Aliran Kamera ${cctv.nama}">
-                                    Detail <i class="fa-solid fa-expand ml-1 text-[10px]" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
-            `,
+                <div class="p-4 flex-grow flex flex-col justify-between border-t border-slate-100 dark:border-slate-800/80">
+                    <div>
+                        <h4 class="font-extrabold text-slate-900 dark:text-white text-base tracking-tight leading-snug group-hover:text-brand-500 transition-colors duration-150">${cctv.nama}</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 flex items-center"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-500 mr-1.5"></i> ${cctv.lokasi}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/40 flex items-center justify-between text-xs">
+                        <span class="text-slate-400 font-mono text-[10px]">Command Center Pati</span>
+                        <div class="flex items-center space-x-1">
+                            <button id="detail-btn-${cctv.id}" onclick="openDetailModal('${cctv.nama}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold transition-colors">Detail <i class="fa-solid fa-expand ml-1 text-[10px]"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>`,
           )
           .join("");
 
-        // Render status rill pada masing-masing kartu yang berhasil di-load
-        data.forEach((cctv) => {
-          updateCCTVBadgeUI(cctv.id);
-        });
-
+        data.forEach((cctv) => updateCCTVBadgeUI(cctv.id));
         lucide.createIcons();
       }
 
-      // Menginisialisasi input pencarian
       function initSearch() {
-        const searchInput = document.getElementById("searchLocation");
-        searchInput.addEventListener("input", filterAndSearch);
+        document
+          .getElementById("searchLocation")
+          .addEventListener("input", filterAndSearch);
       }
 
-      // Penggabung pencarian kata kunci dan filter wilayah
       function filterAndSearch() {
         const keyword = document
           .getElementById("searchLocation")
           .value.toLowerCase();
-
         const filteredData = cctvData.filter((cctv) => {
           const matchArea =
             currentFilter === "all" || cctv.lokasi === currentFilter;
@@ -967,73 +1017,33 @@
             cctv.lokasi.toLowerCase().includes(keyword);
           return matchArea && matchKeyword;
         });
-
         renderCCTVGrid(filteredData);
       }
 
-      // SISTEM SIDEBAR SELULER (LACI GESER / OFF-CANVAS)
       function openMobileSidebar() {
         const sidebar = document.getElementById("sidebarPanel");
         const backdrop = document.getElementById("sidebarBackdrop");
-
         backdrop.classList.remove("hidden");
-        // Menunggu siklus render DOM agar animasi opacity dapat bertransisi dengan mulus
         setTimeout(() => {
           backdrop.classList.add("opacity-100");
           sidebar.classList.remove("-translate-x-full");
+          // Paksa peta untuk merender ulang dimensinya jika dibuka pada layar ponsel
+          if (map) map.invalidateSize();
         }, 20);
-
-        document.body.style.overflow = "hidden"; // Menghentikan scroll pada background body
+        document.body.style.overflow = "hidden";
       }
 
       function closeMobileSidebar() {
         const sidebar = document.getElementById("sidebarPanel");
         const backdrop = document.getElementById("sidebarBackdrop");
-
         sidebar.classList.add("-translate-x-full");
         backdrop.classList.remove("opacity-100");
-
-        // Memberikan waktu untuk transisi laci selesai sebelum menyembunyikan elemen backdrop
         setTimeout(() => {
           backdrop.classList.add("hidden");
         }, 300);
-
-        document.body.style.overflow = "auto"; // Mengembalikan scroll background body
+        document.body.style.overflow = "auto";
       }
 
-      // Penampil Akordeon Bantuan FAQ
-      function toggleSidebarFAQ(id) {
-        const content = document.getElementById(`faqContent-${id}`);
-        const icon = document.getElementById(`faqIcon-${id}`);
-        const btn = document.querySelector(
-          `[onclick="toggleSidebarFAQ(${id})"]`,
-        );
-
-        if (content.classList.contains("hidden")) {
-          // Menutup elemen FAQ lainnya terlebih dahulu
-          for (let i = 1; i <= 3; i++) {
-            const otherContent = document.getElementById(`faqContent-${i}`);
-            const otherIcon = document.getElementById(`faqIcon-${i}`);
-            const otherBtn = document.querySelector(
-              `[onclick="toggleSidebarFAQ(${i})"]`,
-            );
-            if (otherContent && !otherContent.classList.contains("hidden")) {
-              otherContent.classList.add("hidden");
-              otherIcon.classList.remove("rotate-180");
-              otherBtn.setAttribute("aria-expanded", "false");
-            }
-          }
-          content.classList.remove("hidden");
-          icon.classList.add("rotate-180");
-          btn.setAttribute("aria-expanded", "true");
-        } else {
-          content.classList.add("hidden");
-          icon.classList.remove("rotate-180");
-          btn.setAttribute("aria-expanded", "false");
-        }
-      }
-
-      // Pengendali Peralihan Tema
       function toggleTheme() {
         const isDark = document.documentElement.classList.contains("dark");
         if (isDark) {
@@ -1049,7 +1059,6 @@
         }
       }
 
-      // SISTEM POP-UP DETAIL MONITOR MODAL
       function openDetailModal(name) {
         const camera = cctvData.find((item) => item.nama === name);
         if (!camera) return;
@@ -1057,12 +1066,10 @@
         activeDetailId = camera.id;
         document.getElementById("detailTitle").innerText = camera.nama;
         document.getElementById("detailArea").innerHTML =
-          `<i class="fa-solid fa-location-dot text-brand-500 mr-1.5" aria-hidden="true"></i> ${camera.lokasi}`;
+          `<i class="fa-solid fa-location-dot text-brand-500 mr-1.5"></i> ${camera.lokasi}`;
 
-        // Singkronisasi status koneksi di dalam modal
         const liveBadge = document.getElementById("modalLiveBadge");
         const status = cctvStatuses[camera.id] || "live";
-
         if (status === "error") {
           liveBadge.className =
             "px-2.5 py-1 bg-rose-600 text-white font-bold text-xs rounded-md uppercase tracking-wider flex items-center gap-1";
@@ -1073,21 +1080,14 @@
           liveBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-white"></span> LIVE`;
         }
 
-        // Memutar aliran video rill di dalam pop-up modal
-        const detailIframe = document.getElementById("detailIframe");
-        detailIframe.src = camera.url;
-
-        const modal = document.getElementById("detailModal");
-        modal.classList.remove("hidden");
+        document.getElementById("detailIframe").src = camera.url;
+        document.getElementById("detailModal").classList.remove("hidden");
         document.body.style.overflow = "hidden";
       }
 
       function closeDetailModal() {
-        const detailIframe = document.getElementById("detailIframe");
-        detailIframe.src = ""; // Membersihkan isi iframe untuk menghentikan konsumsi data kuota pengguna
-
-        const modal = document.getElementById("detailModal");
-        modal.classList.add("hidden");
+        document.getElementById("detailIframe").src = "";
+        document.getElementById("detailModal").classList.add("hidden");
         document.body.style.overflow = "auto";
         activeDetailId = null;
       }
