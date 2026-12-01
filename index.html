@@ -6,7 +6,7 @@
   <title>Dolan Pati — Pantau Arus Lalu Lintas & Info Warga Pati</title>
   <meta name="description" content="Dolan Pati — Pantau Arus Lalu Lintas Kabupaten Pati, CCTV Ruang Publik, dan Jadwal Pemadaman Listrik PLN secara real-time." />
 
-  <!-- Favicon Nusantara Dolan Pati (diperbarui otomatis saat halaman dimuat) -->
+  <!-- Favicon Nusantara Dolan Pati -->
   <link id="appFavicon" rel="icon" type="image/svg+xml" href="" />
   <link id="appShortcutIcon" rel="shortcut icon" href="" />
 
@@ -216,11 +216,83 @@
   <div class="saas-ambient-backdrop" aria-hidden="true"></div>
 
   <!-- ========================================================================
+       0. POP-UP SAMBUTAN AWAL (HILANG OTOMATIS 5 DETIK / BISA KLIK CLOSE)
+       ======================================================================== -->
+  <div id="welcomePopupModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm transition-opacity duration-300">
+    <div class="atcs-card w-full max-w-md rounded-2xl overflow-hidden relative shadow-2xl" style="transform: none;">
+      <!-- Progress Bar Hitung Mundur 5 Detik -->
+      <div class="w-full h-1.5 bg-slate-200/30 overflow-hidden">
+        <div id="welcomeProgressBar" class="h-full transition-all ease-linear" style="width: 100%; background-color: var(--brand-blue);"></div>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <!-- Header Pop-up -->
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div id="welcomeLogoVector" class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"></div>
+            <div>
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1" style="background-color: var(--bg-pill-soft); color: var(--text-pill-soft);">
+                Portal Info Warga Pati
+              </span>
+              <h2 class="font-display text-base sm:text-lg font-extrabold leading-tight" style="color: var(--text-main);">
+                Selamat Datang di Dolan Pati
+              </h2>
+            </div>
+          </div>
+
+          <button id="btnCloseWelcomeX" type="button" class="w-8 h-8 rounded-full border flex items-center justify-center flex-shrink-0 cursor-pointer hover:opacity-75" style="border-color: var(--border-line); color: var(--text-sub);" aria-label="Tutup Sambutan">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Isi Informasi Fitur Website -->
+        <div class="space-y-2 text-xs leading-relaxed" style="color: var(--text-sub);">
+          <p>
+            Website ini dirancang ringan dan cepat untuk membantu warga Kabupaten Pati memantau kondisi lapangan secara <em>real-time</em>:
+          </p>
+          <ul class="space-y-1.5 pl-1" style="color: var(--text-main);">
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0"></span>
+              <span><strong>CCTV ATCS Pati:</strong> Pantauan langsung persimpangan jalan utama.</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500 flex-shrink-0"></span>
+              <span><strong>Cek Jadwal PLN:</strong> Info pemeliharaan & pemadaman listrik per desa.</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0"></span>
+              <span><strong>Lalu Lintas & Cuaca:</strong> Peta kepadatan jalan & cuaca berbasis GPS.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Kotak Kredit Pembuat & Sumber Diskominfo -->
+        <div class="p-3 rounded-xl border text-[11px] space-y-1" style="background-color: var(--bg-subtle); border-color: var(--border-line);">
+          <div class="flex items-center justify-between">
+            <span style="color: var(--text-sub);">Dikembangkan oleh:</span>
+            <span class="font-bold" style="color: var(--brand-blue);">@dvthq</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span style="color: var(--text-sub);">Sumber Data Utama:</span>
+            <span class="font-semibold text-right" style="color: var(--text-main);">Diskominfo Kabupaten Pati</span>
+          </div>
+        </div>
+
+        <!-- Tombol Tutup dengan Hitung Mundur -->
+        <button id="btnCloseWelcomeMain" type="button" class="saas-primary-glow w-full py-2.5 rounded-full text-xs font-semibold text-white cursor-pointer hover:opacity-95 transition-opacity">
+          Mulai Pantau (<span id="welcomeCountdownText">5</span>d)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
        1. TOP HEADER BAR
        ======================================================================== -->
   <header class="sticky top-0 z-30 border-b backdrop-blur-xl" style="background-color: var(--bg-navbar); border-color: var(--border-line);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Identitas Dolan Pati -->
       <a href="#beranda" id="brandLogoBtn" class="flex items-center gap-2.5 min-w-0">
         <div id="headerLogoVector" class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"></div>
         <div class="leading-tight min-w-0">
@@ -237,7 +309,6 @@
         </div>
       </a>
 
-      <!-- Kanan: Cuaca GPS Ringkas, Jam WIB & Sakelar Tema -->
       <div class="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
         <button
           id="btnRefreshGps"
@@ -285,7 +356,6 @@
        2A. HALAMAN UTAMA: PANTAU CCTV ATCS PATI
        ======================================================================== -->
   <main id="beranda" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-8 space-y-6">
-    <!-- Hero Header Bergaya SaaS Referensi -->
     <section class="text-center max-w-2xl mx-auto pt-1 pb-1 space-y-2.5">
       <div class="saas-pill-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium" style="color: var(--text-sub);">
         <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
@@ -302,7 +372,6 @@
       </p>
     </section>
 
-    <!-- Bar Info Cuaca GPS & Ringkasan Status Kamera -->
     <div class="atcs-card rounded-2xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div class="flex items-center justify-between sm:justify-start gap-3 min-w-0">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -358,7 +427,6 @@
       </div>
     </div>
 
-    <!-- Baris Pencarian Pill & Filter Area -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
       <div class="relative w-full md:max-w-sm">
         <svg class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-sub);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -376,10 +444,8 @@
       <div id="areaFilterChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
     </div>
 
-    <!-- Grid Kartu CCTV -->
     <div id="cctvGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
 
-    <!-- State Kosong CCTV -->
     <div id="emptyState" class="hidden atcs-card rounded-2xl p-10 text-center space-y-2.5">
       <p class="text-sm font-semibold">Kamera tidak ditemukan</p>
       <p class="text-xs" style="color: var(--text-sub);">Coba kata kunci lain atau tampilkan semua area pantauan.</p>
@@ -393,7 +459,6 @@
        2B. HALAMAN MENU BARU: CEK JADWAL PLN PATI
        ======================================================================== -->
   <section id="plnSection" class="hidden relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-8 space-y-6">
-    <!-- Hero Header Jadwal PLN -->
     <div class="text-center max-w-2xl mx-auto pt-1 pb-1 space-y-2.5">
       <div class="saas-pill-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium" style="color: var(--text-sub);">
         <span class="w-2 h-2 rounded-full bg-amber-500 live-dot"></span>
@@ -410,7 +475,6 @@
       </p>
     </div>
 
-    <!-- Banner Status Sumber Data JSON -->
     <div id="plnDataNotice" class="hidden atcs-card rounded-2xl px-4 py-3 text-xs flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-600">DATA CONTOH</span>
@@ -418,7 +482,6 @@
       </div>
     </div>
 
-    <!-- Bar Pencarian Desa & Filter ULP PLN -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
       <div class="relative w-full md:max-w-md">
         <svg class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-sub);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -433,14 +496,11 @@
         />
       </div>
 
-      <!-- Filter Chip ULP -->
       <div id="plnUlpChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
     </div>
 
-    <!-- Daftar Kartu Jadwal Pemadaman PLN -->
     <div id="plnListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
 
-    <!-- State Kosong Jadwal PLN -->
     <div id="plnEmptyState" class="hidden atcs-card rounded-2xl p-10 text-center space-y-2.5">
       <p class="text-sm font-semibold">Tidak ada jadwal pemadaman ditemukan</p>
       <p id="plnEmptyText" class="text-xs" style="color: var(--text-sub);">Wilayah yang Anda cari tidak terdaftar dalam jadwal pemeliharaan saat ini.</p>
@@ -449,7 +509,6 @@
       </button>
     </div>
 
-    <!-- Info Kontak Gangguan PLN 123 -->
     <div class="atcs-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
       <div class="space-y-0.5">
         <div class="font-bold" style="color: var(--text-main);">Mengalami padam di luar jadwal pemeliharaan?</div>
@@ -462,7 +521,7 @@
   </section>
 
   <!-- ========================================================================
-       3. FOOTER KREDIT RESMI DISKOMINFO KABUPATEN PATI
+       3. FOOTER KREDIT RESMI DISKOMINFO KABUPATEN PATI & @DVTHQ
        ======================================================================== -->
   <footer class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style="border-color: var(--border-line); color: var(--text-sub);">
     <div class="flex items-center gap-3 text-center sm:text-left">
@@ -472,7 +531,7 @@
           Dolan Pati — Pantau Arus Lalu Lintas & Info Warga Pati
         </p>
         <p class="text-[11px]">
-          CCTV Kabupaten Pati · Duplikat Layer dari Web Resmi Diskominfo Pati
+          Oleh <strong>@dvthq</strong> · Sumber Data Resmi <strong>Diskominfo Kabupaten Pati</strong>
         </p>
       </div>
     </div>
@@ -620,7 +679,7 @@
   <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs"></div>
 
   <!-- ========================================================================
-       LOGIKA APLIKASI: CCTV, GOOGLE MAPS TRAFFIC & JADWAL PLN PATI
+       LOGIKA APLIKASI: POP-UP AWAL, CCTV, GOOGLE MAPS TRAFFIC & JADWAL PLN
        ======================================================================== -->
   <script>
     (function () {
@@ -709,7 +768,6 @@
         },
       ];
 
-      // Data contoh fallback apabila file jadwal-pln.json belum dibuat di GitHub
       const FALLBACK_PLN_DATA = [
         {
           ulp: "ULP Pati Kota",
@@ -789,8 +847,63 @@
 
         const headerVec = document.getElementById("headerLogoVector");
         const footerVec = document.getElementById("footerLogoVector");
+        const welcomeVec = document.getElementById("welcomeLogoVector");
         if (headerVec) headerVec.innerHTML = svgMarkup.replace('width="64" height="64"', 'class="w-full h-full"');
         if (footerVec) footerVec.innerHTML = svgMarkup.replace('width="64" height="64"', 'class="w-full h-full"');
+        if (welcomeVec) welcomeVec.innerHTML = svgMarkup.replace('width="64" height="64"', 'class="w-full h-full"');
+      }
+
+      /* =========================================================================
+         POP-UP SAMBUTAN AWAL (HILANG OTOMATIS 5 DETIK / BISA KLIK CLOSE)
+         ========================================================================= */
+      function initWelcomePopup() {
+        const modal = document.getElementById("welcomePopupModal");
+        const progressBar = document.getElementById("welcomeProgressBar");
+        const countdownEl = document.getElementById("welcomeCountdownText");
+        const btnCloseX = document.getElementById("btnCloseWelcomeX");
+        const btnCloseMain = document.getElementById("btnCloseWelcomeMain");
+        if (!modal) return;
+
+        let secondsLeft = 5;
+        let closed = false;
+
+        // Jalankan animasi progress bar menyusut dalam 5 detik
+        requestAnimationFrame(() => {
+          if (progressBar) {
+            progressBar.style.transitionDuration = "5000ms";
+            progressBar.style.width = "0%";
+          }
+        });
+
+        const closeWelcomeModal = () => {
+          if (closed) return;
+          closed = true;
+          clearInterval(countdownInterval);
+          clearTimeout(autoCloseTimer);
+          modal.style.opacity = "0";
+          setTimeout(() => {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+          }, 280);
+        };
+
+        const countdownInterval = setInterval(() => {
+          secondsLeft -= 1;
+          if (countdownEl && secondsLeft >= 0) {
+            countdownEl.textContent = String(secondsLeft);
+          }
+          if (secondsLeft <= 0) {
+            clearInterval(countdownInterval);
+          }
+        }, 1000);
+
+        const autoCloseTimer = setTimeout(closeWelcomeModal, 5000);
+
+        if (btnCloseX) btnCloseX.addEventListener("click", closeWelcomeModal);
+        if (btnCloseMain) btnCloseMain.addEventListener("click", closeWelcomeModal);
+        modal.addEventListener("click", (e) => {
+          if (e.target.id === "welcomePopupModal") closeWelcomeModal();
+        });
       }
 
       const PRIVATE_STREAM_VAULT = new Map([
@@ -807,7 +920,7 @@
       ]);
 
       const state = {
-        activePage: "kamera", // kamera | pln
+        activePage: "kamera",
         theme: (() => {
           try {
             return localStorage.getItem("atcs_pati_theme_v2") || "light";
@@ -2391,6 +2504,7 @@
 
       function init() {
         setupNusantaraLogoAndFavicon();
+        initWelcomePopup();
         applyTheme(state.theme);
         updateCounters();
         renderAreaChips();
@@ -2468,7 +2582,6 @@
           renderGrid();
         });
 
-        // Pencarian & Reset Halaman Jadwal PLN
         document.getElementById("plnSearchInput").addEventListener("input", (e) => {
           state.plnSearch = e.target.value;
           renderPlnSchedule();
@@ -2482,7 +2595,6 @@
           renderPlnSchedule();
         });
 
-        // Navigasi Floating Bottom Tab Bar
         document.getElementById("navTabHome").addEventListener("click", () => {
           if (state.modalCamId) closePlayerModal(false);
           const dlg = document.getElementById("infoDialogModal");
@@ -2512,7 +2624,7 @@
           openDialog(
             "Informasi Dolan Pati",
             `
-              <p>Portal <strong>Dolan Pati</strong> memadukan layer siaran CCTV publik resmi <strong>Diskominfo Kabupaten Pati</strong>, pemantauan kepadatan jalan real-time dari <strong>Google Maps Traffic</strong>, serta informasi <strong>Jadwal Pemeliharaan Listrik PLN</strong> wilayah Pati.</p>
+              <p>Portal <strong>Dolan Pati</strong> dibuat oleh <strong>@dvthq</strong> dengan memadukan layer siaran CCTV publik resmi dari <strong>Diskominfo Kabupaten Pati</strong>, pemantauan kepadatan jalan real-time dari <strong>Google Maps Traffic</strong>, serta informasi <strong>Jadwal Pemeliharaan Listrik PLN</strong> wilayah Pati.</p>
               <div class="p-3 rounded-xl border space-y-1" style="border-color: var(--border-line);">
                 <div class="font-bold">Kontak Layanan Darurat Kabupaten Pati:</div>
                 <div>• Call Center Darurat Nasional: <strong>112</strong></div>
