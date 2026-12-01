@@ -216,11 +216,11 @@
   <div class="saas-ambient-backdrop" aria-hidden="true"></div>
 
   <!-- ========================================================================
-       0. POP-UP SAMBUTAN AWAL (HILANG OTOMATIS 5 DETIK / BISA KLIK CLOSE)
+       0. POP-UP SAMBUTAN AWAL (HILANG OTOMATIS 15 DETIK / BISA KLIK CLOSE)
        ======================================================================== -->
-  <div id="welcomePopupModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm transition-opacity duration-3000">
+  <div id="welcomePopupModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm transition-opacity duration-300">
     <div class="atcs-card w-full max-w-md rounded-2xl overflow-hidden relative shadow-2xl" style="transform: none;">
-      <!-- Progress Bar Hitung Mundur 5 Detik -->
+      <!-- Progress Bar Hitung Mundur 15 Detik -->
       <div class="w-full h-1.5 bg-slate-200/30 overflow-hidden">
         <div id="welcomeProgressBar" class="h-full transition-all ease-linear" style="width: 100%; background-color: var(--brand-blue);"></div>
       </div>
@@ -282,7 +282,7 @@
 
         <!-- Tombol Tutup dengan Hitung Mundur -->
         <button id="btnCloseWelcomeMain" type="button" class="saas-primary-glow w-full py-2.5 rounded-full text-xs font-semibold text-white cursor-pointer hover:opacity-95 transition-opacity">
-          Mulai Pantau (<span id="welcomeCountdownText">5</span>d)
+          Mulai Pantau (<span id="welcomeCountdownText">15</span>d)
         </button>
       </div>
     </div>
@@ -854,7 +854,7 @@
       }
 
       /* =========================================================================
-         POP-UP SAMBUTAN AWAL (HILANG OTOMATIS 5 DETIK / BISA KLIK CLOSE)
+         POP-UP SAMBUTAN AWAL (HILANG OTOMATIS 15 DETIK / BISA KLIK CLOSE)
          ========================================================================= */
       function initWelcomePopup() {
         const modal = document.getElementById("welcomePopupModal");
@@ -864,13 +864,13 @@
         const btnCloseMain = document.getElementById("btnCloseWelcomeMain");
         if (!modal) return;
 
-        let secondsLeft = 5;
+        let secondsLeft = 15;
         let closed = false;
 
-        // Jalankan animasi progress bar menyusut dalam 5 detik
+        // Jalankan animasi progress bar menyusut dalam 15 detik
         requestAnimationFrame(() => {
           if (progressBar) {
-            progressBar.style.transitionDuration = "5000ms";
+            progressBar.style.transitionDuration = "15000ms";
             progressBar.style.width = "0%";
           }
         });
@@ -897,7 +897,7 @@
           }
         }, 1000);
 
-        const autoCloseTimer = setTimeout(closeWelcomeModal, 5000);
+        const autoCloseTimer = setTimeout(closeWelcomeModal, 15000);
 
         if (btnCloseX) btnCloseX.addEventListener("click", closeWelcomeModal);
         if (btnCloseMain) btnCloseMain.addEventListener("click", closeWelcomeModal);
