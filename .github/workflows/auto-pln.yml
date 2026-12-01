@@ -2,7 +2,7 @@ name: Update Otomatis Jadwal PLN Pati
 
 on:
   schedule:
-    - cron: '0 */3 * * *' # Jalan otomatis setiap 3 jam
+    - cron: '0 */12 * * *' # Jalan otomatis setiap 3 jam
   workflow_dispatch:       # Agar bisa dites klik manual kapan saja
 
 jobs:
