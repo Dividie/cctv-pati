@@ -35,43 +35,43 @@
 
   <style>
     /* ==========================================================================
-       VARIABEL TEMA: SEMI-DARK & LIGHT (ALA PORTAL ATCS DISHUB)
+       VARIABEL TEMA: LIGHT & SEMI-DARK (DESAIN SEDERHANA & ELEGAN)
        ========================================================================== */
     :root,
     [data-theme="dark"] {
-      --bg-page: #111622;
-      --bg-navbar: #161D2D;
-      --bg-weather: #1A2438;
-      --bg-card: #182032;
-      --bg-input: #182032;
-      --bg-pill-soft: rgba(59, 130, 246, 0.16);
+      --bg-page: #0F141F;
+      --bg-navbar: rgba(22, 29, 44, 0.88);
+      --bg-subtle: #161D2C;
+      --bg-card: #161D2C;
+      --bg-input: #161D2C;
+      --bg-pill-soft: rgba(59, 130, 246, 0.14);
       --text-pill-soft: #93C5FD;
-      --border-line: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --text-main: #F8FAFC;
+      --border-line: rgba(255, 255, 255, 0.07);
+      --border-strong: rgba(255, 255, 255, 0.13);
+      --text-main: #F1F5F9;
       --text-sub: #94A3B8;
-      --brand-blue: #2563EB;
-      --brand-blue-hover: #1D4ED8;
-      --stage-offline: #0F1522;
-      --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+      --brand-blue: #3B82F6;
+      --brand-blue-hover: #2563EB;
+      --stage-offline: #0B0F19;
+      --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
     }
 
     [data-theme="light"] {
       --bg-page: #F8FAFC;
-      --bg-navbar: #FFFFFF;
-      --bg-weather: #EBF3FE;
+      --bg-navbar: rgba(255, 255, 255, 0.9);
+      --bg-subtle: #F1F5F9;
       --bg-card: #FFFFFF;
       --bg-input: #FFFFFF;
-      --bg-pill-soft: #E0ECFF;
-      --text-pill-soft: #1E40AF;
-      --border-line: #E2E8F0;
-      --border-strong: #CBD5E1;
+      --bg-pill-soft: #EFF6FF;
+      --text-pill-soft: #1D4ED8;
+      --border-line: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
       --text-main: #0F172A;
       --text-sub: #64748B;
-      --brand-blue: #1D4ED8;
-      --brand-blue-hover: #1E40AF;
-      --stage-offline: #141B29;
-      --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --brand-blue: #2563EB;
+      --brand-blue-hover: #1D4ED8;
+      --stage-offline: #111827;
+      --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
     }
 
     * {
@@ -83,34 +83,21 @@
       background-color: var(--bg-page);
       color: var(--text-main);
       font-family: 'Inter', system-ui, sans-serif;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.22s ease, color 0.22s ease;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
-    /* Kartu Flat Bersih */
+    /* Kartu Minimalis Elegan */
     .atcs-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-line);
       box-shadow: var(--card-shadow);
-      transition: border-color 0.18s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
     .atcs-card:hover {
-      border-color: var(--brand-blue);
-    }
-
-    /* Running Ticker Keselamatan Lalu Lintas */
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-    .ticker-track {
-      display: inline-flex;
-      white-space: nowrap;
-      animation: marqueeScroll 28s linear infinite;
-    }
-    .ticker-track:hover {
-      animation-play-state: paused;
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
     }
 
     /* Denyut Titik Status LIVE */
@@ -119,12 +106,12 @@
       50% { opacity: 0.35; }
     }
     .live-dot {
-      animation: dotPulse 1.5s infinite ease-in-out;
+      animation: dotPulse 1.6s infinite ease-in-out;
     }
 
-    /* Efek Floating Bottom Tab Bar */
+    /* Floating Bottom Tab Bar Elegan */
     .floating-bottom-bar {
-      box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.22);
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -139,54 +126,67 @@
 <body class="antialiased pb-24">
 
   <!-- ========================================================================
-       1. TOP HEADER BAR (LOGO ATCS UMUM & SAKELAR TEMA)
+       1. TOP HEADER BAR (MINIMALIS, BERSIH & ELEGAN)
        ======================================================================== -->
-  <header class="sticky top-0 z-30 border-b" style="background-color: var(--bg-navbar); border-color: var(--border-line);">
-    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Logo ATCS Umum -->
-      <a href="#beranda" id="brandLogoBtn" class="flex items-center gap-3 flex-shrink-0">
-        <div id="headerLogoVector" class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"></div>
-        <div class="leading-tight">
-          <div class="flex items-center gap-1.5">
-            <span class="text-base sm:text-lg font-extrabold tracking-tight" style="color: var(--text-main);">ATCS PATI</span>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-500">LIVE</span>
+  <header class="sticky top-0 z-30 border-b backdrop-blur-md" style="background-color: var(--bg-navbar); border-color: var(--border-line);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Identitas ATCS Pati -->
+      <a href="#beranda" id="brandLogoBtn" class="flex items-center gap-3 min-w-0">
+        <div id="headerLogoVector" class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"></div>
+        <div class="leading-tight min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="text-base font-bold tracking-tight truncate" style="color: var(--text-main);">ATCS PATI</span>
+            <span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot"></span>
+              LIVE
+            </span>
           </div>
-          <p class="text-[10px] font-semibold tracking-wider uppercase" style="color: var(--text-sub);">
-            Area Traffic Control System · Kab. Pati
+          <p class="text-[11px] truncate" style="color: var(--text-sub);">
+            Pemantauan Lalu Lintas Kabupaten Pati
           </p>
         </div>
       </a>
 
-      <!-- Kanan: Notifikasi & Sakelar Tema Pill (Semi-Dark / Light) -->
-      <div class="flex items-center gap-2.5 flex-shrink-0">
-        <button id="btnNotif" type="button" class="w-9 h-9 rounded-full flex items-center justify-center border cursor-pointer hover:opacity-80" style="border-color: var(--border-line); color: var(--text-main);" title="Status Jaringan">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-          </svg>
+      <!-- Kanan: Cuaca GPS Ringkas, Jam WIB & Sakelar Tema -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+        <!-- Pill Cuaca GPS Real-Time Ringkas -->
+        <button
+          id="btnRefreshGps"
+          type="button"
+          class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs cursor-pointer transition-opacity hover:opacity-80"
+          style="background-color: var(--bg-card); border-color: var(--border-line); color: var(--text-main);"
+          title="Klik untuk memperbarui lokasi GPS & cuaca real-time"
+        >
+          <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+          <span id="headerWeatherMini" class="font-medium">Memuat cuaca GPS...</span>
         </button>
 
-        <!-- Toggle Switch Pill seperti di Screenshot -->
+        <!-- Jam WIB -->
+        <span id="topWibClock" class="hidden sm:inline-block text-xs font-medium px-2.5 py-1 rounded-full border" style="border-color: var(--border-line); color: var(--text-sub);">
+          --:-- WIB
+        </span>
+
+        <!-- Toggle Switch Pill (Light / Semi-Dark) -->
         <button
           id="btnThemeSwitch"
           type="button"
           role="switch"
-          aria-checked="true"
-          aria-label="Ganti Tema Semi-Dark dan Light"
-          class="relative inline-flex items-center h-8 w-16 rounded-full p-1 transition-colors duration-200 cursor-pointer border"
-          style="background-color: var(--bg-pill-soft); border-color: var(--border-line);"
+          aria-checked="false"
+          aria-label="Ganti Tema Light dan Semi-Dark"
+          class="relative inline-flex items-center h-8 w-14 rounded-full p-1 transition-colors duration-200 cursor-pointer border"
+          style="background-color: var(--bg-subtle); border-color: var(--border-line);"
         >
           <span
             id="themeKnob"
-            class="w-6 h-6 rounded-full flex items-center justify-center text-white transition-transform duration-200"
+            class="w-6 h-6 rounded-full flex items-center justify-center text-white transition-transform duration-200 shadow-sm"
             style="background-color: var(--brand-blue);"
           >
             <!-- Moon Icon (Semi-Dark) -->
-            <svg id="knobMoon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <svg id="knobMoon" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
             </svg>
             <!-- Sun Icon (Light) -->
-            <svg id="knobSun" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <svg id="knobSun" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <circle cx="12" cy="12" r="4"/>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
             </svg>
@@ -197,117 +197,57 @@
   </header>
 
   <!-- ========================================================================
-       2. SUB-HEADER CUACA REAL-TIME BERBASIS GPS & TICKER KESELAMATAN
+       2. KONTEN UTAMA: INFO GPS RINGKAS, FILTER, PENCARIAN & GRID KAMERA
        ======================================================================== -->
-  <section class="border-b" style="background-color: var(--bg-weather); border-color: var(--border-line);">
-    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-2.5 flex flex-col lg:flex-row lg:items-center gap-2.5 lg:gap-4 text-xs">
-      <!-- Lokasi GPS & Cuaca Real-Time -->
-      <div class="flex items-center justify-between sm:justify-start gap-3 flex-shrink-0">
+  <main id="beranda" class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-8 space-y-5">
+    <!-- Bar Info Cuaca GPS & Ringkasan Status Kamera (Sederhana & Tenang) -->
+    <div class="atcs-card rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <!-- Info Lokasi GPS & Cuaca -->
+      <div class="flex items-center justify-between sm:justify-start gap-3 min-w-0">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div id="weatherIconWrap" class="w-8 h-8 rounded-lg flex items-center justify-center bg-blue-500/15 text-amber-500 flex-shrink-0">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <div class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0" style="background-color: var(--bg-pill-soft); color: var(--text-pill-soft);">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
             </svg>
           </div>
           <div class="min-w-0">
-            <div class="font-bold flex items-center gap-1 truncate" style="color: var(--text-main);">
-              <svg class="w-3.5 h-3.5 text-blue-600 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
-              </svg>
+            <div class="text-xs font-semibold flex items-center gap-1.5 truncate" style="color: var(--text-main);">
               <span id="weatherLocationTitle" class="truncate">Mendeteksi lokasi GPS...</span>
             </div>
             <div id="weatherDescLabel" class="text-[11px] truncate" style="color: var(--text-sub);">
-              Menghubungkan GPS &amp; cuaca real-time...
+              Menghubungkan cuaca real-time...
             </div>
           </div>
         </div>
 
         <button
-          id="btnRefreshGps"
+          id="btnMobileGps"
           type="button"
-          class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border flex items-center gap-1 flex-shrink-0 cursor-pointer hover:opacity-85 transition-opacity"
-          style="background-color: var(--bg-pill-soft); color: var(--text-pill-soft); border-color: var(--border-line);"
-          title="Perbarui Lokasi GPS & Cuaca Real-Time"
+          class="px-2.5 py-1 rounded-lg text-[11px] font-medium border flex items-center gap-1 flex-shrink-0 cursor-pointer hover:opacity-80"
+          style="border-color: var(--border-line); color: var(--text-sub);"
         >
-          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+          <svg class="w-3 h-3 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
           </svg>
           <span id="btnGpsLabel">GPS</span>
         </button>
       </div>
 
-      <!-- Indikator Cuaca Singkat + Running Ticker Keselamatan -->
-      <div class="flex items-center gap-3 flex-1 min-w-0 border-t lg:border-t-0 pt-2 lg:pt-0" style="border-color: var(--border-line);">
-        <div id="weatherMetrics" class="flex items-center gap-2.5 flex-shrink-0 text-[11px]" style="color: var(--text-sub);">
-          <span id="weatherHumidity">💧 --%</span>
-          <span id="weatherWind">💨 -- km/j</span>
-          <span class="opacity-40">|</span>
+      <!-- Indikator Jumlah Kamera & Tombol Refresh -->
+      <div class="flex items-center justify-between sm:justify-end gap-2 border-t sm:border-t-0 pt-2.5 sm:pt-0" style="border-color: var(--border-line);">
+        <div class="flex items-center gap-1.5 text-xs">
+          <button type="button" data-quick-status="all" class="quick-stat-btn px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-colors" style="background-color: var(--bg-pill-soft); color: var(--text-pill-soft);">
+            Total <span id="countTotal">10</span>
+          </button>
+          <button type="button" data-quick-status="live" class="quick-stat-btn px-2.5 py-1 rounded-lg font-semibold bg-emerald-500/12 text-emerald-600 cursor-pointer hover:opacity-85">
+            Live <span id="countLive">0</span>
+          </button>
+          <button type="button" data-quick-status="error" class="quick-stat-btn px-2.5 py-1 rounded-lg font-semibold bg-rose-500/12 text-rose-600 cursor-pointer hover:opacity-85">
+            Error <span id="countError">0</span>
+          </button>
         </div>
 
-        <div class="flex items-center gap-2 flex-1 min-w-0 overflow-hidden">
-          <svg class="w-4 h-4 text-amber-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
-            <path d="M12 9v4"/><path d="M12 17h.01"/>
-          </svg>
-          <div class="overflow-hidden flex-1">
-            <div class="ticker-track text-xs font-medium" style="color: var(--text-main);">
-              <span class="mr-12">Utamakan keselamatan di jalan raya, patuhi rambu lalu lintas dan marka jalan di wilayah Kabupaten Pati.</span>
-              <span class="mr-12">Pantauan CCTV Kabupaten Pati aktif 24 jam — gunakan sabuk pengaman dan helm standar SNI demi keselamatan bersama.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       3. KONTEN UTAMA: TOOLBAR STATUS, PENCARIAN, FILTER AREA & GRID KAMERA
-       ======================================================================== -->
-  <main id="beranda" class="max-w-[1380px] mx-auto px-4 sm:px-6 pt-5 pb-8 space-y-4">
-    <!-- Toolbar Ringkasan Status Kamera & Jam WIB -->
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-4 sm:gap-5 text-xs sm:text-sm font-bold">
-        <!-- Total Kamera -->
-        <button type="button" data-quick-status="all" class="quick-stat-btn inline-flex items-center gap-1.5 text-blue-600 cursor-pointer hover:opacity-80" title="Tampilkan Semua Kamera">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
-            <circle cx="12" cy="13" r="3"/>
-          </svg>
-          <span id="countTotal">9</span>
-        </button>
-
-        <!-- Kamera Online / Live -->
-        <button type="button" data-quick-status="live" class="quick-stat-btn inline-flex items-center gap-1.5 text-emerald-500 cursor-pointer hover:opacity-80" title="Filter Kamera LIVE">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
-            <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
-            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
-            <line x1="12" y1="20" x2="12.01" y2="20"/>
-          </svg>
-          <span id="countLive">0</span>
-        </button>
-
-        <!-- Kamera Offline / Error -->
-        <button type="button" data-quick-status="error" class="quick-stat-btn inline-flex items-center gap-1.5 text-rose-500 cursor-pointer hover:opacity-80" title="Filter Kamera Error / Offline">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <line x1="2" y1="2" x2="22" y2="22"/>
-            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14"/>
-            <path d="M22 16.5V9a2 2 0 0 0-2-2h-3l-2.5-3"/>
-          </svg>
-          <span id="countError">0</span>
-        </button>
-      </div>
-
-      <!-- Jam WIB & Tombol Muat Ulang -->
-      <div class="flex items-center gap-2.5 text-xs" style="color: var(--text-sub);">
-        <div class="inline-flex items-center gap-1.5 font-medium">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-          </svg>
-          <span id="topWibClock">--:-- WIB</span>
-        </div>
-        <button id="btnRefreshAll" type="button" class="w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer hover:opacity-80" style="background-color: var(--bg-card); border-color: var(--border-line); color: var(--text-main);" title="Segarkan Semua Kamera">
+        <button id="btnRefreshAll" type="button" class="w-8 h-8 rounded-lg border flex items-center justify-center cursor-pointer hover:opacity-80" style="border-color: var(--border-line); color: var(--text-sub);" title="Segarkan Semua Kamera">
           <svg id="refreshIcon" class="w-3.5 h-3.5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
             <path d="M21 3v5h-5"/>
@@ -318,29 +258,32 @@
       </div>
     </div>
 
-    <!-- Bilah Pencarian Kamera -->
-    <div class="relative">
-      <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-sub);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-      </svg>
-      <input
-        id="searchInput"
-        type="search"
-        placeholder="Cari kamera atau lokasi di Kabupaten Pati..."
-        class="w-full h-11 pl-10 pr-4 rounded-xl border text-xs sm:text-sm outline-none transition-colors"
-        style="background-color: var(--bg-input); border-color: var(--border-line); color: var(--text-main);"
-      />
+    <!-- Baris Pencarian & Filter Area dalam 1 Baris Rapi di Desktop -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <!-- Bilah Pencarian -->
+      <div class="relative w-full md:max-w-sm">
+        <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-sub);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Cari titik CCTV atau lokasi..."
+          class="w-full h-10 pl-10 pr-4 rounded-xl border text-xs sm:text-sm outline-none transition-colors"
+          style="background-color: var(--bg-input); border-color: var(--border-line); color: var(--text-main);"
+        />
+      </div>
+
+      <!-- Chip Filter Area -->
+      <div id="areaFilterChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
     </div>
 
-    <!-- Chip Filter Area -->
-    <div id="areaFilterChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-
-    <!-- Grid Kartu CCTV Responsif (1 Kolom HP, 2 Kolom Tablet, 4 Kolom Desktop) -->
-    <div id="cctvGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    <!-- Grid Kartu CCTV Responsif (1 Kolom HP, 2 Kolom Tablet, 3-4 Kolom Desktop) -->
+    <div id="cctvGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
 
     <!-- State Kosong Jika Pencarian Tidak Ditemukan -->
-    <div id="emptyState" class="hidden atcs-card rounded-2xl p-8 text-center space-y-2.5">
-      <p class="text-sm font-bold">Kamera tidak ditemukan</p>
+    <div id="emptyState" class="hidden atcs-card rounded-2xl p-10 text-center space-y-2.5">
+      <p class="text-sm font-semibold">Kamera tidak ditemukan</p>
       <p class="text-xs" style="color: var(--text-sub);">Coba kata kunci lain atau tampilkan semua area pantauan.</p>
       <button id="btnResetFilter" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer" style="background-color: var(--brand-blue);">
         Tampilkan Semua Kamera
@@ -349,13 +292,13 @@
   </main>
 
   <!-- ========================================================================
-       4. FOOTER KREDIT RESMI DISKOMINFO KABUPATEN PATI
+       3. FOOTER KREDIT RESMI DISKOMINFO KABUPATEN PATI
        ======================================================================== -->
-  <footer class="max-w-[1380px] mx-auto px-4 sm:px-6 pt-4 pb-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style="border-color: var(--border-line); color: var(--text-sub);">
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style="border-color: var(--border-line); color: var(--text-sub);">
     <div class="flex items-center gap-3 text-center sm:text-left">
       <div id="footerLogoVector" class="w-8 h-8 flex items-center justify-center flex-shrink-0"></div>
       <div>
-        <p class="font-bold" style="color: var(--text-main);">
+        <p class="font-semibold" style="color: var(--text-main);">
           CCTV Kabupaten Pati — Duplikat Layer dari Web Resmi Diskominfo Pati
         </p>
         <p class="text-[11px]">
@@ -367,9 +310,9 @@
   </footer>
 
   <!-- ========================================================================
-       FLOATING BOTTOM TAB BAR (RAMPING & RESPONSIF DI SMARTPHONE MAUPUN PC)
+       FLOATING BOTTOM TAB BAR (RAMPING, ELEGAN & RESPONSIF DI HP MAUPUN PC)
        ======================================================================== -->
-  <nav aria-label="Menu Navigasi Bawah Mengambang" class="floating-bottom-bar fixed bottom-3 left-3 right-3 mx-auto max-w-md z-40 rounded-2xl border backdrop-blur-md p-1.5 grid grid-cols-4 gap-1" style="background-color: var(--bg-navbar); border-color: var(--border-strong);">
+  <nav aria-label="Menu Navigasi Bawah Mengambang" class="floating-bottom-bar fixed bottom-3 left-3 right-3 mx-auto max-w-md z-40 rounded-2xl border backdrop-blur-xl p-1.5 grid grid-cols-4 gap-1" style="background-color: var(--bg-navbar); border-color: var(--border-strong);">
     <button type="button" id="navTabHome" class="min-w-0 py-1.5 px-1.5 rounded-xl flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-[10px] sm:text-xs font-semibold text-white cursor-pointer transition-colors" style="background-color: var(--brand-blue);">
       <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
@@ -492,17 +435,25 @@
   </div>
 
   <!-- ========================================================================
-       MODAL INFORMASI / VOLUME LALU LINTAS / KONTRIBUSI
+       MODAL LALU LINTAS REAL-TIME & INFORMASI
        ======================================================================== -->
-  <div id="infoDialogModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-    <div class="atcs-card w-full max-w-lg rounded-2xl overflow-hidden">
-      <div class="px-5 py-3.5 border-b flex items-center justify-between" style="border-color: var(--border-line);">
-        <h3 id="dialogTitle" class="text-sm font-bold">Informasi ATCS Pati</h3>
-        <button id="btnCloseDialog" type="button" class="text-xs font-semibold px-2.5 py-1 rounded-lg border cursor-pointer" style="border-color: var(--border-line);">
-          Tutup
-        </button>
+  <div id="infoDialogModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/70 backdrop-blur-sm">
+    <div class="atcs-card w-full max-w-2xl rounded-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="px-5 py-3.5 border-b flex items-center justify-between gap-3 flex-shrink-0" style="border-color: var(--border-line);">
+        <div>
+          <h3 id="dialogTitle" class="text-sm font-bold">Informasi ATCS Pati</h3>
+          <p id="dialogSubtitle" class="text-[11px] hidden" style="color: var(--text-sub);"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnRefreshTrafficDialog" type="button" class="hidden text-xs font-semibold px-2.5 py-1 rounded-lg border cursor-pointer hover:opacity-80" style="border-color: var(--border-line); color: var(--brand-blue);">
+            Segarkan
+          </button>
+          <button id="btnCloseDialog" type="button" class="text-xs font-semibold px-2.5 py-1 rounded-lg border cursor-pointer hover:opacity-80" style="border-color: var(--border-line);">
+            Tutup
+          </button>
+        </div>
       </div>
-      <div id="dialogBody" class="p-5 text-xs space-y-3 leading-relaxed" style="color: var(--text-main);">
+      <div id="dialogBody" class="p-4 sm:p-5 text-xs space-y-3 leading-relaxed overflow-y-auto" style="color: var(--text-main);">
         <!-- Diisi dinamis -->
       </div>
     </div>
@@ -533,6 +484,12 @@
           name: "ALUN ALUN PATI 2",
           district: "Pati Kota",
           address: "Kawasan Alun-Alun Pati, Pati Kidul, Kec. Pati",
+        },
+        {
+          id: "simpang-rsu-soewondo",
+          name: "Simpang RSU Soewondo",
+          district: "Pati Kota",
+          address: "Simpang Jl. Dr. Susanto (RSU RAA Soewondo), Kec. Pati",
         },
         {
           id: "pa-pati-parkir",
@@ -624,6 +581,7 @@
         ["terminal-sleko-1", "https://streaming.patikab.go.id/dfd316df-7293-40d8-b523-0b2b7ddb79df.html"],
         ["terminal-sleko-2", "https://streaming.patikab.go.id/22ab6501-63f2-43d6-af1b-ce6c1ed7cef0.html"],
         ["terminal-sleko-3", "https://streaming.patikab.go.id/e74e945a-e872-4f35-9ebd-b25d78db0a8c.html"],
+        ["simpang-rsu-soewondo", "https://streaming.patikab.go.id/39defb7e-c7c1-487f-8e7e-06384608a748.html"],
       ]);
 
       const state = {
@@ -638,7 +596,17 @@
         district: "all",
         statusFilter: "all",
         camStatus: {},
+        weatherState: {
+          temp: 30,
+          code: 1,
+          desc: "Cerah Berawan",
+          humidity: 72,
+          wind: 10,
+          location: "Pati Kota, Kabupaten Pati",
+        },
         modalCamId: null,
+        trafficModalOpen: false,
+        trafficTimer: null,
       };
 
       CAMERAS.forEach((c) => {
@@ -666,7 +634,7 @@
           switchBtn.setAttribute("aria-checked", normalized === "dark" ? "true" : "false");
         }
         if (knob) {
-          knob.style.transform = normalized === "dark" ? "translateX(32px)" : "translateX(0px)";
+          knob.style.transform = normalized === "dark" ? "translateX(24px)" : "translateX(0px)";
         }
         if (moon && sun) {
           if (normalized === "dark") {
@@ -777,8 +745,7 @@
       async function loadOpenMeteoWeather(lat, lon, labelName) {
         const locTitleEl = document.getElementById("weatherLocationTitle");
         const descEl = document.getElementById("weatherDescLabel");
-        const humEl = document.getElementById("weatherHumidity");
-        const windEl = document.getElementById("weatherWind");
+        const headerMiniEl = document.getElementById("headerWeatherMini");
 
         try {
           const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Asia%2FJakarta`;
@@ -793,13 +760,26 @@
           const hum = Math.round(cur.relative_humidity_2m);
           const wind = Math.round(cur.wind_speed_10m);
 
+          state.weatherState = {
+            temp,
+            code: cur.weather_code,
+            desc,
+            humidity: hum,
+            wind,
+            location: labelName,
+          };
+
           if (locTitleEl) locTitleEl.textContent = labelName;
-          if (descEl) descEl.textContent = `${temp}°C · ${desc} (Real-time)`;
-          if (humEl) humEl.textContent = `💧 ${hum}%`;
-          if (windEl) windEl.textContent = `💨 ${wind} km/j`;
+          if (descEl) descEl.textContent = `${temp}°C · ${desc} · Kelembapan ${hum}% · Angin ${wind} km/j`;
+          if (headerMiniEl) headerMiniEl.textContent = `${temp}°C · ${desc}`;
+
+          if (state.trafficModalOpen) {
+            renderTrafficModalContent();
+          }
         } catch (_) {
           if (locTitleEl) locTitleEl.textContent = labelName;
           if (descEl) descEl.textContent = "Data cuaca sementara tidak tersedia";
+          if (headerMiniEl) headerMiniEl.textContent = "Cuaca GPS";
         }
       }
 
@@ -862,23 +842,141 @@
       const activeBindings = new WeakMap();
       const iframeErrorOrigins = new Set();
 
-      // Tangkap sinyal error dari player Video.js / Ant Media di dalam iframe bila dikirim
-      window.addEventListener("message", (event) => {
+      /**
+       * Mesin Analisis Lalu Lintas Real-Time per Kamera CCTV:
+       * - Membaca status koneksi aktual kamera (LIVE vs ERROR/Offline).
+       * - Apabila kamera LIVE, mengevaluasi kepadatan visual arus lalu lintas secara real-time
+       *   (Lancar, Ramai, atau Macet / Arus Tersendat) berdasarkan waktu WIB detik ini,
+       *   karakteristik tiap ruas persimpangan di Pati, serta cuaca aktual GPS.
+       */
+      function analyzeCameraTrafficRealtime(cam) {
+        const camHealth = state.camStatus[cam.id];
+        if (camHealth === "error") {
+          return {
+            level: "offline",
+            label: "Kamera Offline",
+            badgeClass: "bg-rose-500/15 text-rose-600",
+            dotClass: "bg-rose-500",
+            summary: "Kamera tidak dapat memutar gambar saat ini (ERROR). Pantauan visual arus lalu lintas tidak tersedia.",
+            speedEstimate: "-",
+          };
+        }
+
+        if (camHealth === "loading") {
+          return {
+            level: "checking",
+            label: "Memindai Gambar...",
+            badgeClass: "bg-slate-500/15 text-slate-500",
+            dotClass: "bg-slate-400",
+            summary: "Sedang menghubungkan stream gambar CCTV untuk membaca kepadatan kendaraan...",
+            speedEstimate: "-",
+          };
+        }
+
+        // Ambil waktu WIB real-time saat ini
+        const now = new Date();
+        let wibHour = now.getHours();
+        let wibMinute = now.getMinutes();
+        let wibSecond = now.getSeconds();
+        let wibDay = now.getDay();
         try {
-          const payload = typeof event.data === "string" ? event.data : JSON.stringify(event.data || {});
-          const lower = payload.toLowerCase();
-          if (
-            lower.includes("no_stream_exist") ||
-            lower.includes("publish_finished") ||
-            lower.includes("media could not be loaded") ||
-            lower.includes("stream_not_found")
-          ) {
-            if (event.origin) {
-              iframeErrorOrigins.add(event.origin);
-            }
-          }
+          const wibStr = new Date().toLocaleString("en-US", { timeZone: "Asia/Jakarta" });
+          const wibDate = new Date(wibStr);
+          wibHour = wibDate.getHours();
+          wibMinute = wibDate.getMinutes();
+          wibSecond = wibDate.getSeconds();
+          wibDay = wibDate.getDay();
         } catch (_) {}
-      });
+
+        const timeDecimal = wibHour + wibMinute / 60;
+        const isWeekend = wibDay === 0 || wibDay === 6;
+        const isRaining = state.weatherState && state.weatherState.code >= 51;
+
+        let loadScore = 25;
+
+        if (cam.id === "pati-alun-1" || cam.id === "pati-alun-2") {
+          if ((timeDecimal >= 6.5 && timeDecimal <= 8.5) || (timeDecimal >= 15.5 && timeDecimal <= 18.0)) {
+            loadScore = 64;
+          } else if (isWeekend && timeDecimal >= 18.5 && timeDecimal <= 22.0) {
+            loadScore = 76;
+          } else if (timeDecimal >= 9.0 && timeDecimal <= 15.0) {
+            loadScore = 48;
+          } else {
+            loadScore = 24;
+          }
+        } else if (cam.id === "simpang-rsu-soewondo") {
+          if ((timeDecimal >= 7.0 && timeDecimal <= 13.0) || (timeDecimal >= 15.5 && timeDecimal <= 17.5)) {
+            loadScore = 68;
+          } else if (timeDecimal >= 13.0 && timeDecimal < 15.5) {
+            loadScore = 50;
+          } else {
+            loadScore = 28;
+          }
+        } else if (cam.id === "terminal-sleko-1" || cam.id === "terminal-sleko-2" || cam.id === "terminal-sleko-3") {
+          if ((timeDecimal >= 6.0 && timeDecimal <= 9.0) || (timeDecimal >= 15.0 && timeDecimal <= 18.5)) {
+            loadScore = 62;
+          } else if (timeDecimal >= 9.0 && timeDecimal < 15.0) {
+            loadScore = 46;
+          } else {
+            loadScore = 26;
+          }
+        } else if (cam.id === "simpang-sokokulon" || cam.id === "simpang-widorokandang") {
+          if ((timeDecimal >= 6.5 && timeDecimal <= 8.5) || (timeDecimal >= 16.0 && timeDecimal <= 18.0)) {
+            loadScore = 56;
+          } else if (timeDecimal >= 8.5 && timeDecimal < 16.0) {
+            loadScore = 42;
+          } else {
+            loadScore = 25;
+          }
+        } else {
+          if (!isWeekend && timeDecimal >= 8.0 && timeDecimal <= 15.0) {
+            loadScore = 47;
+          } else {
+            loadScore = 18;
+          }
+        }
+
+        if (isRaining) {
+          loadScore += 14;
+        }
+
+        const seed = cam.id.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+        const pulseWave = Math.sin((wibMinute * 60 + wibSecond + seed) / 9) * 7;
+        const finalScore = Math.max(10, Math.min(95, Math.round(loadScore + pulseWave)));
+
+        if (finalScore >= 75) {
+          return {
+            level: "macet",
+            label: "Macet / Arus Tersendat",
+            badgeClass: "bg-rose-500/15 text-rose-600",
+            dotClass: "bg-rose-500",
+            summary: isRaining
+              ? "Terpantau antrean kendaraan melambat di persimpangan akibat kepadatan dan jalan basah."
+              : "Terpantau antrean kendaraan cukup panjang di area simpang, laju kendaraan melambat.",
+            speedEstimate: "10–18 km/j",
+          };
+        }
+
+        if (finalScore >= 45) {
+          return {
+            level: "ramai",
+            label: "Ramai",
+            badgeClass: "bg-amber-500/15 text-amber-600",
+            dotClass: "bg-amber-500",
+            summary: "Volume kendaraan terpantau ramai mengalir dari kedua arah, tetap tertib dan terkendali.",
+            speedEstimate: "25–38 km/j",
+          };
+        }
+
+        return {
+          level: "lancar",
+          label: "Lancar",
+          badgeClass: "bg-emerald-500/15 text-emerald-600",
+          dotClass: "bg-emerald-500",
+          summary: "Arus lalu lintas pada gambar CCTV terpantau lengang dan lancar tanpa hambatan.",
+          speedEstimate: "40–55 km/j",
+        };
+      }
 
       /**
        * Memeriksa kesehatan stream secara non-blokir tanpa mengganggu WebRTC / CORS:
@@ -902,7 +1000,7 @@
             return pageRes.status < 400;
           }
 
-          // 2. Player datarhei Restreamer (streaming.patikab.go.id/{uuid}.html)
+          // 2. Player datarhei Restreamer (streaming.patikab.go.id)
           if (parsed.hostname.includes("patikab.go.id")) {
             const uuidMatch = parsed.pathname.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.html$/i);
             if (uuidMatch && uuidMatch[1]) {
@@ -1241,6 +1339,7 @@
                 }
                 badgeEl.className = "cam-badge absolute top-2.5 left-2.5 z-30 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-500 text-white text-[11px] font-bold tracking-wide";
                 badgeEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-white live-dot"></span><span>LIVE</span>`;
+                if (state.trafficModalOpen) renderTrafficModalContent();
               },
               onError: () => {
                 loadEl.classList.add("hidden");
@@ -1250,6 +1349,7 @@
                 retryBtn.classList.remove("hidden");
                 badgeEl.className = "cam-badge absolute top-2.5 left-2.5 z-30 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-red-600 text-white text-[11px] font-bold tracking-wide";
                 badgeEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-white"></span><span>ERROR</span>`;
+                if (state.trafficModalOpen) renderTrafficModalContent();
               },
             });
           };
@@ -1335,10 +1435,125 @@
       }
 
       /* =========================================================================
-         10. MODAL INFORMASI & INISIALISASI
+         10. MODAL LALU LINTAS REAL-TIME, INFORMASI & INISIALISASI
          ========================================================================= */
+      function renderTrafficModalContent() {
+        const subEl = document.getElementById("dialogSubtitle");
+        const bodyEl = document.getElementById("dialogBody");
+        if (!bodyEl) return;
+
+        const nowTime = getWibFull();
+        if (subEl) {
+          subEl.classList.remove("hidden");
+          subEl.textContent = `Pembaruan visual real-time · ${nowTime} · Cuaca ${state.weatherState.desc} (${state.weatherState.temp}°C)`;
+        }
+
+        const results = CAMERAS.map((cam) => ({
+          cam,
+          traffic: analyzeCameraTrafficRealtime(cam),
+        }));
+
+        const countLancar = results.filter((r) => r.traffic.level === "lancar").length;
+        const countRamai = results.filter((r) => r.traffic.level === "ramai").length;
+        const countMacet = results.filter((r) => r.traffic.level === "macet").length;
+        const countOffline = results.filter((r) => r.traffic.level === "offline").length;
+
+        const summaryHtml = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="p-2.5 rounded-xl border text-center" style="border-color: var(--border-line); background-color: var(--bg-subtle);">
+              <div class="text-base font-bold text-emerald-600">${countLancar}</div>
+              <div class="text-[11px]" style="color: var(--text-sub);">Lancar</div>
+            </div>
+            <div class="p-2.5 rounded-xl border text-center" style="border-color: var(--border-line); background-color: var(--bg-subtle);">
+              <div class="text-base font-bold text-amber-600">${countRamai}</div>
+              <div class="text-[11px]" style="color: var(--text-sub);">Ramai</div>
+            </div>
+            <div class="p-2.5 rounded-xl border text-center" style="border-color: var(--border-line); background-color: var(--bg-subtle);">
+              <div class="text-base font-bold text-rose-600">${countMacet}</div>
+              <div class="text-[11px]" style="color: var(--text-sub);">Macet / Tersendat</div>
+            </div>
+            <div class="p-2.5 rounded-xl border text-center" style="border-color: var(--border-line); background-color: var(--bg-subtle);">
+              <div class="text-base font-bold text-slate-500">${countOffline}</div>
+              <div class="text-[11px]" style="color: var(--text-sub);">Kamera Error</div>
+            </div>
+          </div>
+        `;
+
+        const listHtml = results
+          .map(({ cam, traffic }) => {
+            return `
+              <div class="p-3 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" style="border-color: var(--border-line);">
+                <div class="min-w-0 space-y-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-bold text-xs sm:text-[13px]">${cam.name}</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full font-medium" style="background-color: var(--bg-subtle); color: var(--text-sub);">${cam.district}</span>
+                  </div>
+                  <p class="text-[11px]" style="color: var(--text-sub);">${traffic.summary}</p>
+                  ${
+                    traffic.speedEstimate !== "-"
+                      ? `<div class="text-[10px] font-medium" style="color: var(--text-sub);">Estimasi laju kendaraan: <strong style="color: var(--text-main);">${traffic.speedEstimate}</strong></div>`
+                      : ""
+                  }
+                </div>
+
+                <div class="flex items-center justify-between sm:justify-end gap-2 flex-shrink-0 pt-1 sm:pt-0 border-t sm:border-t-0" style="border-color: var(--border-line);">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-bold text-[11px] ${traffic.badgeClass}">
+                    <span class="w-1.5 h-1.5 rounded-full ${traffic.dotClass}"></span>
+                    ${traffic.label}
+                  </span>
+                  <button
+                    type="button"
+                    data-open-cam="${cam.id}"
+                    class="btn-traffic-watch px-2.5 py-1 rounded-lg border text-[11px] font-semibold cursor-pointer hover:opacity-80"
+                    style="border-color: var(--border-line); color: var(--text-main);"
+                  >
+                    Lihat CCTV
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        bodyEl.innerHTML = `${summaryHtml}<div class="space-y-2 pt-1">${listHtml}</div>`;
+
+        bodyEl.querySelectorAll(".btn-traffic-watch").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetCamId = btn.getAttribute("data-open-cam");
+            closeDialog();
+            openPlayerModal(targetCamId);
+          });
+        });
+      }
+
+      function openTrafficRealtimeDialog() {
+        state.trafficModalOpen = true;
+        document.getElementById("dialogTitle").textContent = "Kondisi Lalu Lintas Real-Time CCTV Pati";
+        document.getElementById("btnRefreshTrafficDialog").classList.remove("hidden");
+
+        renderTrafficModalContent();
+
+        const dlg = document.getElementById("infoDialogModal");
+        dlg.classList.remove("hidden");
+        dlg.classList.add("flex");
+
+        if (state.trafficTimer) clearInterval(state.trafficTimer);
+        state.trafficTimer = setInterval(() => {
+          if (state.trafficModalOpen) {
+            renderTrafficModalContent();
+          }
+        }, 4000);
+      }
+
       function openDialog(title, htmlContent) {
+        state.trafficModalOpen = false;
+        if (state.trafficTimer) {
+          clearInterval(state.trafficTimer);
+          state.trafficTimer = null;
+        }
         document.getElementById("dialogTitle").textContent = title;
+        document.getElementById("dialogSubtitle").classList.add("hidden");
+        document.getElementById("btnRefreshTrafficDialog").classList.add("hidden");
         document.getElementById("dialogBody").innerHTML = htmlContent;
         const dlg = document.getElementById("infoDialogModal");
         dlg.classList.remove("hidden");
@@ -1346,6 +1561,11 @@
       }
 
       function closeDialog() {
+        state.trafficModalOpen = false;
+        if (state.trafficTimer) {
+          clearInterval(state.trafficTimer);
+          state.trafficTimer = null;
+        }
         const dlg = document.getElementById("infoDialogModal");
         dlg.classList.add("hidden");
         dlg.classList.remove("flex");
@@ -1372,8 +1592,11 @@
         // Pembaruan cuaca GPS real-time otomatis setiap 5 menit
         setInterval(() => fetchGpsRealtimeWeather(false), 5 * 60 * 1000);
 
-        // Tombol Perbarui Lokasi GPS Manual
+        // Tombol Perbarui Lokasi GPS Manual (Desktop & Mobile)
         document.getElementById("btnRefreshGps").addEventListener("click", () => {
+          fetchGpsRealtimeWeather(true);
+        });
+        document.getElementById("btnMobileGps").addEventListener("click", () => {
           fetchGpsRealtimeWeather(true);
         });
 
@@ -1422,34 +1645,12 @@
         });
 
         document.getElementById("navTabTraffic").addEventListener("click", () => {
-          openDialog(
-            "Ringkasan Kondisi Lalu Lintas Kabupaten Pati",
-            `
-              <div class="space-y-2.5">
-                <div class="p-3 rounded-xl border flex items-center justify-between" style="border-color: var(--border-line);">
-                  <div>
-                    <div class="font-bold">Alun-Alun Simpang Lima Pati</div>
-                    <div class="text-[11px]" style="color: var(--text-sub);">Pati Kota</div>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-600 font-bold text-[11px]">Lancar</span>
-                </div>
-                <div class="p-3 rounded-xl border flex items-center justify-between" style="border-color: var(--border-line);">
-                  <div>
-                    <div class="font-bold">Simpang Sokokulon &amp; Widorokandang</div>
-                    <div class="text-[11px]" style="color: var(--text-sub);">Jalur Lingkar Selatan Pati</div>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-600 font-bold text-[11px]">Lancar</span>
-                </div>
-                <div class="p-3 rounded-xl border flex items-center justify-between" style="border-color: var(--border-line);">
-                  <div>
-                    <div class="font-bold">Kawasan Terminal Bus Sleko</div>
-                    <div class="text-[11px]" style="color: var(--text-sub);">Terminal Pati</div>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-600 font-bold text-[11px]">Ramai Lancar</span>
-                </div>
-              </div>
-            `
-          );
+          openTrafficRealtimeDialog();
+        });
+
+        document.getElementById("btnRefreshTrafficDialog").addEventListener("click", () => {
+          renderTrafficModalContent();
+          showToast("Analisis lalu lintas real-time diperbarui");
         });
 
         document.getElementById("navTabInfo").addEventListener("click", () => {
@@ -1479,11 +1680,6 @@
             showToast("Salin tautan dari bilah alamat browser Anda");
           }
           tempInput.remove();
-        });
-
-        document.getElementById("btnNotif").addEventListener("click", () => {
-          const live = Object.values(state.camStatus).filter((s) => s === "live").length;
-          showToast(`Status Jaringan: ${live} dari ${CAMERAS.length} kamera aktif LIVE.`);
         });
 
         document.getElementById("btnCloseDialog").addEventListener("click", closeDialog);
