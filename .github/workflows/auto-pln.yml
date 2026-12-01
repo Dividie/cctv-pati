@@ -1,28 +1,38 @@
-name: Update Otomatis Jadwal PLN Pati
+name: Auto Update Jadwal PLN Pati
 
 on:
   schedule:
-    - cron: '0 */12 * * *' # Jalan otomatis setiap 3 jam
-  workflow_dispatch:       # Agar bisa dites klik manual kapan saja
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
-  update-pln:
+  update-jadwal:
     runs-on: ubuntu-latest
     steps:
-      - name: Ambil kode repository
+      - name: Ambil isi repository
         uses: actions/checkout@v4
 
-      - name: Jalankan robot pembaca flyer PLN
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Jalankan Robot Pembaca Medsos dan AI
         env:
           RSS_URL: ${{ secrets.RSS_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 update_pln.py
+        run: python update_pln.py
 
-- name: Simpan hasil ke GitHub jika ada jadwal baru
-     run: |
-       if [ -f jadwal-pln.json ]; then
-         git config --local user.email "github-actions[bot]@users.noreply.github.com"
-         git config --local user.name "Dolan Pati Bot"
-         git add jadwal-pln.json
-         git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update jadwal PLN Pati" && git push)
-       fi
+      - name: Simpan jadwal-pln.json ke GitHub
+        run: |
+          if [ -f "jadwal-pln.json" ]; then
+            git config --local user.email "github-actions[bot]@users.noreply.github.com"
+            git config --local user.name "Dolan Pati Bot"
+            git add jadwal-pln.json
+            git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update jadwal PLN Pati" && git push)
+          else
+            echo "Belum ada jadwal baru"
+          fi
