@@ -1,1 +1,67 @@
-[]
+[
+  {
+    "ulp": "ULP Pati",
+    "tanggal": "2026-12-03",
+    "waktu": "10.00 - 16.00 WIB",
+    "wilayah": [
+      "Ds. Karaban",
+      "Ds. Tlogo Ayu",
+      "Ds. Sundo Luhur",
+      "Ds. Wuwur",
+      "Ds. Bolo Agung",
+      "Ds. Talun",
+      "Ds. Tambah Agung (Sono)",
+      "Ds. Jatiroto (Sebagian)",
+      "Ds. Rogomulyo",
+      "Ds. Pesagi",
+      "Ds. Pasuruhan",
+      "Ds. Boloagung (Sebagian)"
+    ],
+    "keperluan": "Pekerjaan Konstruksi Jaringan",
+    "flyer_url": ""
+  },
+  {
+    "ulp": "ULP Pati",
+    "tanggal": "2026-12-02",
+    "waktu": "10.00 - 16.00 WIB",
+    "wilayah": [
+      "Ds. Muktisari (Sebagian)",
+      "Ds. Tamansari",
+      "Ds. Selowesi",
+      "Ds. Karangnongko",
+      "Ds. Tlogorejo (Sebagian)",
+      "Ds. Tlogorejo",
+      "Ds. Regaloh",
+      "Ds. Guwo",
+      "Ds. Purwosari",
+      "Ds. Ketanggan",
+      "Ds. Sitiluhur",
+      "Ds. Jolong 2",
+      "Ds. Sambirejo (Tlogowungu)",
+      "Ds. Wonorejo",
+      "Ds. Bumiayu",
+      "Ds. Margorejo",
+      "Ds. Ngawen",
+      "Perumahan Gunung Bedah"
+    ],
+    "keperluan": "Pekerjaan Pemeliharaan Jaringan",
+    "flyer_url": ""
+  },
+  {
+    "ulp": "ULP Pati",
+    "tanggal": "2026-11-30",
+    "waktu": "10.00 - 16.00 WIB",
+    "wilayah": [
+      "Ds. Randu Kuning",
+      "Ds. Ngarus Sebagian",
+      "Ds. Winong",
+      "Jl. Sunan Muria",
+      "Jl. Agil Kusumadya",
+      "Jl. Kolonel Sugiono",
+      "Jl. Sunan Kalijogo",
+      "Jl. Ahmad Yani"
+    ],
+    "keperluan": "Pekerjaan Pemeliharaan Jaringan",
+    "flyer_url": ""
+  }
+]
