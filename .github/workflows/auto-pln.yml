@@ -1,0 +1,26 @@
+name: Update Otomatis Jadwal PLN Pati
+
+on:
+  schedule:
+    - cron: '0 */3 * * *' # Jalan otomatis setiap 3 jam
+  workflow_dispatch:       # Agar bisa dites klik manual kapan saja
+
+jobs:
+  update-pln:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode repository
+        uses: actions/checkout@v4
+
+      - name: Jalankan robot pembaca flyer PLN
+        env:
+          RSS_URL: ${{ secrets.RSS_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 update_pln.py
+
+      - name: Simpan hasil ke GitHub jika ada jadwal baru
+        run: |
+          git config --local user.email "bot@dolanpati.local"
+          git config --local user.name "Dolan Pati Bot"
+          git add jadwal-pln.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update jadwal PLN Pati" && git push)
