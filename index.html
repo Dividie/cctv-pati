@@ -39,6 +39,16 @@
         },
       };
     }
+
+    function dismissWelcomeOverlayNow() {
+      var modal = document.getElementById("welcomePopupModal");
+      if (modal) {
+        modal.style.display = "none";
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      document.body.style.overflow = "";
+    }
   </script>
 
   <style>
@@ -48,10 +58,10 @@
 
     [data-theme="dark"] {
       --bg-page: #0B101D;
-      --bg-navbar: rgba(15, 23, 42, 0.85);
+      --bg-navbar: rgba(15, 23, 42, 0.94);
       --bg-subtle: #162036;
       --bg-card: #111827;
-      --bg-input: rgba(17, 24, 39, 0.92);
+      --bg-input: rgba(17, 24, 39, 0.95);
       --bg-pill-soft: rgba(59, 130, 246, 0.16);
       --text-pill-soft: #93C5FD;
       --border-line: rgba(148, 163, 184, 0.14);
@@ -64,17 +74,16 @@
       --stage-offline: #060911;
       --card-halo: rgba(59, 130, 246, 0.08);
       --card-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45), 0 2px 6px -1px rgba(0, 0, 0, 0.25);
-      --aurora-center: rgba(45, 91, 255, 0.20);
-      --aurora-edge: rgba(99, 102, 241, 0.12);
-      --stripe-tint: rgba(255, 255, 255, 0.04);
+      --aurora-center: rgba(45, 91, 255, 0.18);
+      --aurora-edge: rgba(99, 102, 241, 0.10);
     }
 
     [data-theme="light"] {
       --bg-page: #F7F9FF;
-      --bg-navbar: rgba(255, 255, 255, 0.84);
+      --bg-navbar: rgba(255, 255, 255, 0.94);
       --bg-subtle: #EEF2FF;
       --bg-card: #FFFFFF;
-      --bg-input: rgba(255, 255, 255, 0.95);
+      --bg-input: rgba(255, 255, 255, 0.98);
       --bg-pill-soft: #EEF2FF;
       --text-pill-soft: #2D5BFF;
       --border-line: rgba(45, 91, 255, 0.11);
@@ -87,9 +96,8 @@
       --stage-offline: #0F172A;
       --card-halo: rgba(45, 91, 255, 0.055);
       --card-shadow: 0 12px 32px -12px rgba(30, 58, 138, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-      --aurora-center: rgba(67, 104, 255, 0.22);
-      --aurora-edge: rgba(129, 140, 248, 0.14);
-      --stripe-tint: rgba(255, 255, 255, 0.55);
+      --aurora-center: rgba(67, 104, 255, 0.18);
+      --aurora-edge: rgba(129, 140, 248, 0.10);
     }
 
     * {
@@ -101,7 +109,7 @@
       background-color: var(--bg-page);
       color: var(--text-main);
       font-family: 'Inter', system-ui, sans-serif;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
       overflow-x: hidden;
       min-height: 100vh;
       position: relative;
@@ -112,42 +120,19 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      overflow: hidden;
-    }
-    .saas-ambient-backdrop::before {
-      content: "";
-      position: absolute;
-      inset: 0;
       background:
-        radial-gradient(ellipse 85% 55% at 50% 38%, var(--aurora-center) 0%, var(--aurora-edge) 46%, transparent 80%),
-        radial-gradient(circle at 15% 85%, var(--aurora-edge) 0%, transparent 55%),
-        radial-gradient(circle at 85% 85%, var(--aurora-edge) 0%, transparent 55%);
-    }
-    .saas-ambient-backdrop::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: repeating-linear-gradient(
-        90deg,
-        transparent 0px,
-        transparent 46px,
-        var(--stripe-tint) 46px,
-        var(--stripe-tint) 48px
-      );
-      mask-image: linear-gradient(to bottom, transparent 5%, rgba(0, 0, 0, 0.75) 45%, rgba(0, 0, 0, 0.9) 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 5%, rgba(0, 0, 0, 0.75) 45%, rgba(0, 0, 0, 0.9) 100%);
+        radial-gradient(ellipse 85% 55% at 50% 35%, var(--aurora-center) 0%, var(--aurora-edge) 48%, transparent 80%);
     }
 
     .atcs-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-line);
-      box-shadow: 0 0 0 4px var(--card-halo), var(--card-shadow);
-      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 0 0 3px var(--card-halo), var(--card-shadow);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
     .atcs-card:hover {
       border-color: var(--border-strong);
       transform: translateY(-2px);
-      box-shadow: 0 0 0 5px var(--card-halo), 0 18px 38px -12px rgba(45, 91, 255, 0.18);
     }
 
     .saas-pill-badge {
@@ -170,7 +155,7 @@
     }
 
     .floating-bottom-bar {
-      box-shadow: 0 0 0 4px var(--card-halo), 0 16px 36px -8px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 0 0 3px var(--card-halo), 0 14px 32px -8px rgba(15, 23, 42, 0.22);
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -216,13 +201,13 @@
 </head>
 <body class="antialiased pb-24">
 
-  <!-- Ambient Background Aurora & Vertical Glass Stripes -->
+  <!-- Ambient Background -->
   <div class="saas-ambient-backdrop" aria-hidden="true"></div>
 
   <!-- ========================================================================
        0. POP-UP SAMBUTAN AWAL (HILANG OTOMATIS 15 DETIK / BISA KLIK CLOSE)
        ======================================================================== -->
-  <div id="welcomePopupModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm transition-opacity duration-300">
+  <div id="welcomePopupModal" onclick="if(event.target===this) dismissWelcomeOverlayNow();" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 transition-opacity duration-200">
     <div class="atcs-card w-full max-w-md rounded-2xl overflow-hidden relative shadow-2xl" style="transform: none;">
       <div class="w-full h-1.5 bg-slate-200/30 overflow-hidden">
         <div id="welcomeProgressBar" class="h-full transition-all ease-linear" style="width: 100%; background-color: var(--brand-blue);"></div>
@@ -242,7 +227,7 @@
             </div>
           </div>
 
-          <button id="btnCloseWelcomeX" type="button" class="w-8 h-8 rounded-full border flex items-center justify-center flex-shrink-0 cursor-pointer hover:opacity-75" style="border-color: var(--border-line); color: var(--text-sub);" aria-label="Tutup Sambutan">
+          <button id="btnCloseWelcomeX" onclick="dismissWelcomeOverlayNow()" type="button" class="w-8 h-8 rounded-full border flex items-center justify-center flex-shrink-0 cursor-pointer hover:opacity-75" style="border-color: var(--border-line); color: var(--text-sub);" aria-label="Tutup Sambutan">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
@@ -280,7 +265,7 @@
           </div>
         </div>
 
-        <button id="btnCloseWelcomeMain" type="button" class="saas-primary-glow w-full py-2.5 rounded-full text-xs font-semibold text-white cursor-pointer hover:opacity-95 transition-opacity">
+        <button id="btnCloseWelcomeMain" onclick="dismissWelcomeOverlayNow()" type="button" class="saas-primary-glow w-full py-2.5 rounded-full text-xs font-semibold text-white cursor-pointer hover:opacity-95 transition-opacity">
           Mulai Pantau (<span id="welcomeCountdownText">15</span>d)
         </button>
       </div>
@@ -290,7 +275,7 @@
   <!-- ========================================================================
        1. TOP HEADER BAR
        ======================================================================== -->
-  <header class="sticky top-0 z-30 border-b backdrop-blur-xl" style="background-color: var(--bg-navbar); border-color: var(--border-line);">
+  <header class="sticky top-0 z-30 border-b" style="background-color: var(--bg-navbar); border-color: var(--border-line);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="#beranda" id="brandLogoBtn" class="flex items-center gap-2.5 min-w-0">
         <div id="headerLogoVector" class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden"></div>
@@ -582,7 +567,7 @@
   <!-- ========================================================================
        FLOATING BOTTOM TAB BAR (5 MENU PILL SAAS ELEGAN)
        ======================================================================== -->
-  <nav aria-label="Menu Navigasi Bawah Mengambang" class="floating-bottom-bar fixed bottom-3.5 left-3 right-3 mx-auto max-w-lg z-40 rounded-full border backdrop-blur-xl p-1.5 grid grid-cols-5 gap-1" style="background-color: var(--bg-navbar); border-color: var(--border-strong);">
+  <nav aria-label="Menu Navigasi Bawah Mengambang" class="floating-bottom-bar fixed bottom-3.5 left-3 right-3 mx-auto max-w-lg z-40 rounded-full border p-1.5 grid grid-cols-5 gap-1" style="background-color: var(--bg-navbar); border-color: var(--border-strong);">
     <button type="button" id="navTabHome" class="saas-primary-glow min-w-0 py-2 px-1.5 rounded-full flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-[10px] sm:text-xs font-semibold text-white cursor-pointer transition-all">
       <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
@@ -624,7 +609,7 @@
   <!-- ========================================================================
        MODAL PLAYER LAYAR PENUH (POPUP VIDEO CCTV)
        ======================================================================== -->
-  <div id="playerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm">
+  <div id="playerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/75">
     <div class="atcs-card w-full max-w-4xl rounded-2xl overflow-hidden flex flex-col max-h-[92vh]">
       <div class="px-4 py-3 border-b flex items-center justify-between gap-3" style="border-color: var(--border-line);">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -696,7 +681,7 @@
   <!-- ========================================================================
        MODAL LALU LINTAS REAL-TIME & INFORMASI
        ======================================================================== -->
-  <div id="infoDialogModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/70 backdrop-blur-sm">
+  <div id="infoDialogModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/70">
     <div class="atcs-card w-full max-w-2xl rounded-2xl overflow-hidden flex flex-col max-h-[88vh]">
       <div class="px-5 py-3.5 border-b flex items-center justify-between gap-3 flex-shrink-0" style="border-color: var(--border-line);">
         <div>
@@ -720,7 +705,7 @@
   <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs"></div>
 
   <!-- ========================================================================
-       LOGIKA APLIKASI: POP-UP AWAL, CCTV, GOOGLE MAPS TRAFFIC & BERITA PATI
+       LOGIKA APLIKASI: POP-UP AWAL, CCTV (STAGGERED), GOOGLE MAPS & BERITA PATI
        ======================================================================== -->
   <script>
     (function () {
@@ -909,7 +894,7 @@
       }
 
       /* =========================================================================
-         POP-UP SAMBUTAN AWAL (HILANG OTOMATIS 15 DETIK / BISA KLIK CLOSE)
+         POP-UP SAMBUTAN AWAL (AKTIF PALING AWAL & ANTI-MACET)
          ========================================================================= */
       function initWelcomePopup() {
         const modal = document.getElementById("welcomePopupModal");
@@ -922,13 +907,6 @@
         let secondsLeft = 15;
         let closed = false;
 
-        requestAnimationFrame(() => {
-          if (progressBar) {
-            progressBar.style.transitionDuration = "15000ms";
-            progressBar.style.width = "0%";
-          }
-        });
-
         const closeWelcomeModal = () => {
           if (closed) return;
           closed = true;
@@ -936,10 +914,21 @@
           clearTimeout(autoCloseTimer);
           modal.style.opacity = "0";
           setTimeout(() => {
+            modal.style.display = "none";
             modal.classList.add("hidden");
             modal.classList.remove("flex");
-          }, 280);
+          }, 220);
         };
+
+        if (btnCloseX) btnCloseX.addEventListener("click", closeWelcomeModal);
+        if (btnCloseMain) btnCloseMain.addEventListener("click", closeWelcomeModal);
+
+        setTimeout(() => {
+          if (progressBar) {
+            progressBar.style.transitionDuration = "15000ms";
+            progressBar.style.width = "0%";
+          }
+        }, 50);
 
         const countdownInterval = setInterval(() => {
           secondsLeft -= 1;
@@ -952,12 +941,6 @@
         }, 1000);
 
         const autoCloseTimer = setTimeout(closeWelcomeModal, 15000);
-
-        if (btnCloseX) btnCloseX.addEventListener("click", closeWelcomeModal);
-        if (btnCloseMain) btnCloseMain.addEventListener("click", closeWelcomeModal);
-        modal.addEventListener("click", (e) => {
-          if (e.target.id === "welcomePopupModal") closeWelcomeModal();
-        });
       }
 
       const PRIVATE_STREAM_VAULT = new Map([
@@ -1355,7 +1338,6 @@
           } catch (_) {}
         }
 
-        // Cadangan proxy jika file berita-pati.json belum bisa diakses
         if (!fetchedItems || fetchedItems.length === 0) {
           const rssWithDailyStamp = `${GOOGLE_NEWS_RSS_BASE}&_day=${todayKey}&_t=${Date.now()}`;
           try {
@@ -1725,6 +1707,8 @@
          4. PEMUTAR STREAM CCTV KABUPATEN PATI (HLS .M3U8 & IFRAME WRAPPER)
          ========================================================================= */
       const activeBindings = new WeakMap();
+      let gridObserver = null;
+      let gridQueueTimers = [];
       let hasModalHistoryEntry = false;
 
       function pushSingleModalHistory() {
@@ -1891,6 +1875,7 @@
 
         const freshIframe = document.createElement("iframe");
         freshIframe.className = "w-full h-full border-0";
+        freshIframe.setAttribute("loading", "lazy");
         freshIframe.setAttribute("scrolling", "no");
         freshIframe.setAttribute("allow", "autoplay; fullscreen");
         freshIframe.setAttribute("allowfullscreen", "");
@@ -1970,8 +1955,8 @@
           if (window.Hls && window.Hls.isSupported()) {
             let mediaRecoveryAttempts = 0;
             const hls = new window.Hls({
-              enableWorker: true,
-              lowLatencyMode: true,
+              enableWorker: false,
+              lowLatencyMode: false,
               manifestLoadingTimeOut: 10000,
               levelLoadingTimeOut: 10000,
             });
@@ -2016,7 +2001,7 @@
       }
 
       /* =========================================================================
-         5. FILTER AREA & RENDER GRID KAMERA
+         5. FILTER AREA & RENDER GRID KAMERA (BERTAHAP AGAR RINGAN & ANTI-HANG)
          ========================================================================= */
       function getFilteredCameras() {
         const keyword = state.search.trim().toLowerCase();
@@ -2062,6 +2047,12 @@
       }
 
       function cleanupGridFrames() {
+        gridQueueTimers.forEach((t) => clearTimeout(t));
+        gridQueueTimers = [];
+        if (gridObserver) {
+          try { gridObserver.disconnect(); } catch (_) {}
+          gridObserver = null;
+        }
         document.querySelectorAll("#cctvGridContainer article").forEach((card) => {
           stopStreamMedia(card.querySelector(".cam-frame-host"), card.querySelector(".cam-video"));
         });
@@ -2084,9 +2075,13 @@
         emptyState.classList.add("hidden");
         container.innerHTML = "";
 
-        filtered.forEach((cam) => {
+        const initHandlers = [];
+
+        // Langkah 1: Gambar seluruh kartu kamera terlebih dahulu secara instan
+        filtered.forEach((cam, index) => {
           const card = document.createElement("article");
           card.className = "atcs-card rounded-2xl overflow-hidden flex flex-col cursor-pointer";
+          card.dataset.camIdx = String(index);
 
           card.innerHTML = `
             <div class="relative w-full aspect-video overflow-hidden select-none" style="background-color: var(--stage-offline);">
@@ -2106,7 +2101,7 @@
 
               <div class="cam-loading absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-950/85 gap-2">
                 <div class="w-6 h-6 rounded-full border-2 border-blue-400/25 border-t-blue-400 animate-spin"></div>
-                <span class="text-[11px] text-slate-400">Menghubungkan...</span>
+                <span class="text-[11px] text-slate-400">Menunggu antrean...</span>
               </div>
 
               <div class="cam-error hidden absolute inset-0 z-10 flex flex-col items-center justify-center p-4 text-center" style="background-color: var(--stage-offline);">
@@ -2156,9 +2151,14 @@
 
           shieldEl.addEventListener("contextmenu", (e) => e.preventDefault());
 
+          let started = false;
           const initCamera = () => {
+            started = true;
             state.camStatus[cam.id] = "loading";
             updateCounters();
+            const loadText = loadEl.querySelector("span");
+            if (loadText) loadText.textContent = "Menghubungkan...";
+
             startStreamMedia(cam.id, frameHostEl, videoEl, {
               onLoading: () => {
                 videoEl.classList.add("hidden");
@@ -2207,8 +2207,39 @@
           });
 
           container.appendChild(card);
-          initCamera();
+          initHandlers.push({ card, initCamera, isStarted: () => started });
         });
+
+        // Langkah 2: Hubungkan stream secara bertahap (staggered) agar browser tetap responsif
+        let queueStep = 0;
+        const scheduleCameraLoad = (entry) => {
+          if (entry.isStarted()) return;
+          const delayMs = 250 + queueStep * 320;
+          queueStep += 1;
+          const tId = setTimeout(() => {
+            if (!entry.isStarted()) entry.initCamera();
+          }, delayMs);
+          gridQueueTimers.push(tId);
+        };
+
+        if ("IntersectionObserver" in window) {
+          gridObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((obsEntry) => {
+                if (obsEntry.isIntersecting) {
+                  const idx = Number(obsEntry.target.dataset.camIdx);
+                  const item = initHandlers[idx];
+                  if (item) scheduleCameraLoad(item);
+                  gridObserver.unobserve(obsEntry.target);
+                }
+              });
+            },
+            { rootMargin: "120px" }
+          );
+          initHandlers.forEach((item) => gridObserver.observe(item.card));
+        } else {
+          initHandlers.forEach((item) => scheduleCameraLoad(item));
+        }
       }
 
       /* =========================================================================
@@ -2218,6 +2249,7 @@
         const cam = CAMERAS.find((c) => c.id === camId);
         if (!cam) return;
 
+        dismissWelcomeOverlayNow();
         pushSingleModalHistory();
         state.modalCamId = cam.id;
         const modal = document.getElementById("playerModal");
@@ -2696,7 +2728,7 @@
             <div class="relative w-full rounded-2xl overflow-hidden border" style="border-color: var(--border-strong);">
               <div id="gmapsTrafficMap"></div>
 
-              <div class="absolute bottom-3 left-3 right-12 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-[500] bg-white/95 backdrop-blur-md text-slate-800 rounded-xl shadow-lg border border-slate-200/90 px-3 py-2 text-[11px] space-y-1.5 min-w-[250px] sm:min-w-[310px]">
+              <div class="absolute bottom-3 left-3 right-12 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-[500] bg-white/95 text-slate-800 rounded-xl shadow-lg border border-slate-200/90 px-3 py-2 text-[11px] space-y-1.5 min-w-[250px] sm:min-w-[310px]">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="font-semibold text-slate-900">Info lalu lintas real time</span>
@@ -2898,6 +2930,7 @@
       }
 
       function openTrafficRealtimeDialog() {
+        dismissWelcomeOverlayNow();
         pushSingleModalHistory();
         state.trafficModalOpen = true;
         document.getElementById("dialogTitle").textContent = "Lalu Lintas Real-Time (Google Maps Traffic)";
@@ -2911,6 +2944,7 @@
       }
 
       function openDialog(title, htmlContent) {
+        dismissWelcomeOverlayNow();
         pushSingleModalHistory();
         state.trafficModalOpen = false;
         destroyTrafficMapInstance();
@@ -2935,16 +2969,15 @@
       }
 
       function init() {
-        setupNusantaraLogoAndFavicon();
+        // 1. Aktifkan UI & kontrol interaktif lebih dulu sebelum jaringan/video
         initWelcomePopup();
+        setupNusantaraLogoAndFavicon();
         applyTheme(state.theme);
         updateCounters();
         renderAreaChips();
-        fetchGpsRealtimeWeather(false);
+
         const topWibClockEl = document.getElementById("topWibClock");
         if (topWibClockEl) topWibClockEl.textContent = getWibShort();
-        renderGrid();
-        loadGoogleNewsPati(false);
 
         const brandLogoBtn = document.getElementById("brandLogoBtn");
         if (brandLogoBtn) {
@@ -2974,24 +3007,6 @@
             el.textContent = fullTime;
           });
         }, 1000);
-
-        setInterval(() => fetchGpsRealtimeWeather(false), 5 * 60 * 1000);
-
-        setInterval(() => {
-          const currentDayKey = getWibDateKey();
-          if (state.newsLastFetchDay && state.newsLastFetchDay !== currentDayKey) {
-            loadGoogleNewsPati(false);
-          }
-        }, 60 * 1000);
-
-        document.addEventListener("visibilitychange", () => {
-          if (document.visibilityState === "visible") {
-            const currentDayKey = getWibDateKey();
-            if (state.newsLastFetchDay && state.newsLastFetchDay !== currentDayKey) {
-              loadGoogleNewsPati(false);
-            }
-          }
-        });
 
         const btnRefreshGps = document.getElementById("btnRefreshGps");
         if (btnRefreshGps) {
@@ -3178,9 +3193,37 @@
         });
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape") {
+            dismissWelcomeOverlayNow();
             if (state.modalCamId) closePlayerModal(false);
             const dlg = document.getElementById("infoDialogModal");
             if (dlg && !dlg.classList.contains("hidden")) closeDialog(false);
+          }
+        });
+
+        // 2. Render seluruh 11 kartu kamera ke layar terlebih dahulu
+        renderGrid();
+
+        // 3. Jalankan cuaca GPS & berita setelah tampilan utama siap
+        setTimeout(() => {
+          fetchGpsRealtimeWeather(false);
+          loadGoogleNewsPati(false);
+        }, 120);
+
+        setInterval(() => fetchGpsRealtimeWeather(false), 5 * 60 * 1000);
+
+        setInterval(() => {
+          const currentDayKey = getWibDateKey();
+          if (state.newsLastFetchDay && state.newsLastFetchDay !== currentDayKey) {
+            loadGoogleNewsPati(false);
+          }
+        }, 60 * 1000);
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") {
+            const currentDayKey = getWibDateKey();
+            if (state.newsLastFetchDay && state.newsLastFetchDay !== currentDayKey) {
+              loadGoogleNewsPati(false);
+            }
           }
         });
       }
