@@ -2,8 +2,8 @@ name: Update Berita Kabupaten Pati
 
 on:
   schedule:
-    - cron: '0 */1 * * *' # Jalan otomatis setiap 6 jam sekali
-  workflow_dispatch:      # Bisa dijalankan manual dari tab Actions di GitHub
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -20,12 +20,16 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Jalankan Script Google News
+      - name: Ambil Berita Kabupaten Pati
         run: python update_berita.py
 
-      - name: Simpan dan Push berita-pati.json
+      - name: Commit dan Push berita-pati.json
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add berita-pati.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update berita Kabupaten Pati otomatis" && git push)
+          if ! git diff --staged --quiet; then
+            git commit -m "Update berita Kabupaten Pati otomatis"
+            git pull --rebase origin HEAD
+            git push
+          fi
