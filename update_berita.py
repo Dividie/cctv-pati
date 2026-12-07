@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-    "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+    "Accept": "application/rss+xml, application/xml, text/xml, application/json;q=0.9, */*;q=0.8",
     "Accept-Language": "id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 
@@ -19,21 +19,31 @@ BING_RSS_URL = f"https://www.bing.com/news/search?q={urllib.parse.quote(BING_QUE
 
 GOOGLE_QUERY = '"Kabupaten Pati" OR "Berita Pati" OR InfoPati OR PatiTerkini OR BeritaPati'
 GOOGLE_RSS_URL = f"https://news.google.com/rss/search?q={urllib.parse.quote(GOOGLE_QUERY)}&hl=id&gl=ID&ceid=ID:id"
+RSS2JSON_URL = f"https://api.rss2json.com/v1/api.json?rss_url={urllib.parse.quote(GOOGLE_RSS_URL)}"
 
 REGIONAL_FEEDS = [
     "https://jateng.antaranews.com/rss/terkini.xml",
     "https://www.suaramerdeka.com/rss/muria",
 ]
 
-PATI_KEYWORDS = ("pati", "juwana", "tayu", "margorejo", "trangkil", "kayen", "sukolilo", "infopati", "patiterkini", "beritapati")
+PATI_KEYWORDS = (
+    "pati", "juwana", "tayu", "margorejo", "trangkil",
+    "kayen", "sukolilo", "infopati", "patiterkini", "beritapati"
+)
 
 
 def clean_html(raw_html):
     if not raw_html:
         return ""
-    text = re.sub(r"<[^>]+>", " ", raw_html)
+    text = re.sub(r"<[^>]+>", " ", str(raw_html))
     text = html.unescape(text)
     return re.sub(r"\s+", " ", text).strip()
+
+
+def sanitize_xml(xml_bytes):
+    text = xml_bytes.decode("utf-8", errors="ignore")
+    text = re.sub(r"[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]", "", text)
+    return text.encode("utf-8")
 
 
 def extract_direct_url(link):
@@ -50,15 +60,15 @@ def extract_direct_url(link):
     return link
 
 
-def fetch_xml(url, timeout=20):
+def fetch_bytes(url, timeout=20):
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read()
 
 
 def parse_bing_rss():
-    xml_data = fetch_xml(BING_RSS_URL)
-    root = ET.fromstring(xml_data)
+    raw_xml = sanitize_xml(fetch_bytes(BING_RSS_URL))
+    root = ET.fromstring(raw_xml)
     articles = []
 
     for item in root.findall("./channel/item"):
@@ -80,57 +90,44 @@ def parse_bing_rss():
             except Exception:
                 source_name = "Berita Pati"
 
-        if not title:
-            continue
-        if not desc:
-            desc = "Klik untuk membaca berita lengkap seputar Kabupaten Pati."
-
-        articles.append({
-            "title": title,
-            "source": source_name,
-            "pubDate": pub_date,
-            "link": link,
-            "snippet": desc,
-        })
-
-    return articles
-
-
-def parse_google_rss():
-    xml_data = fetch_xml(GOOGLE_RSS_URL)
-    root = ET.fromstring(xml_data)
-    articles = []
-
-    for item in root.findall("./channel/item"):
-        raw_title = (item.findtext("title") or "").strip()
-        link = (item.findtext("link") or "").strip()
-        pub_date = (item.findtext("pubDate") or "").strip()
-        desc_raw = item.findtext("description") or ""
-        source_el = item.find("source")
-        source_name = (source_el.text or "").strip() if source_el is not None else "Google News"
-
-        if " - " in raw_title:
-            title = raw_title.rsplit(" - ", 1)[0].strip()
-            if not source_name:
-                source_name = raw_title.rsplit(" - ", 1)[1].strip()
-        else:
-            title = raw_title
-
-        snippet = clean_html(desc_raw)
-        if snippet.startswith(title):
-            snippet = snippet[len(title):].lstrip(" -–—").strip()
-        if not snippet:
-            snippet = "Klik untuk membaca berita lengkap seputar Kabupaten Pati."
-
         if title:
             articles.append({
                 "title": title,
                 "source": source_name,
                 "pubDate": pub_date,
                 "link": link,
-                "snippet": snippet,
+                "snippet": desc or "Klik untuk membaca berita lengkap seputar Kabupaten Pati.",
             })
+    return articles
 
+
+def parse_rss2json_google():
+    raw_json = fetch_bytes(RSS2JSON_URL, timeout=20).decode("utf-8", errors="ignore")
+    data = json.loads(raw_json)
+    articles = []
+    for item in data.get("items", []):
+        raw_title = clean_html(item.get("title", ""))
+        source_name = clean_html(item.get("author", "")) or "Berita Pati"
+        if " - " in raw_title:
+            title, trailing = raw_title.rsplit(" - ", 1)
+            title = title.strip()
+            if source_name == "Berita Pati" and trailing.strip():
+                source_name = trailing.strip()
+        else:
+            title = raw_title
+
+        snippet = clean_html(item.get("description") or item.get("content") or "")
+        if snippet.startswith(title):
+            snippet = snippet[len(title):].lstrip(" -–—").strip()
+
+        if title:
+            articles.append({
+                "title": title,
+                "source": source_name,
+                "pubDate": (item.get("pubDate") or "").strip(),
+                "link": (item.get("link") or "").strip(),
+                "snippet": snippet or "Klik untuk membaca berita lengkap seputar Kabupaten Pati.",
+            })
     return articles
 
 
@@ -138,8 +135,8 @@ def parse_regional_feeds():
     articles = []
     for feed_url in REGIONAL_FEEDS:
         try:
-            xml_data = fetch_xml(feed_url, timeout=15)
-            root = ET.fromstring(xml_data)
+            raw_xml = sanitize_xml(fetch_bytes(feed_url, timeout=15))
+            root = ET.fromstring(raw_xml)
             domain = urllib.parse.urlparse(feed_url).netloc.replace("www.", "")
             source_name = "ANTARA Jateng" if "antara" in domain else "Suara Merdeka Muria"
 
@@ -150,7 +147,7 @@ def parse_regional_feeds():
                 desc = clean_html(item.findtext("description") or "")
                 haystack = f"{title} {desc}".lower()
 
-                if any(kw in haystack for kw in PATI_KEYWORDS):
+                if title and any(kw in haystack for kw in PATI_KEYWORDS):
                     articles.append({
                         "title": title,
                         "source": source_name,
@@ -177,7 +174,6 @@ def deduplicate(articles):
 def main():
     collected = []
 
-    # 1. Coba Bing News RSS (paling stabil di GitHub Actions)
     try:
         bing_items = parse_bing_rss()
         print(f"[OK] Bing News RSS: {len(bing_items)} artikel")
@@ -185,16 +181,14 @@ def main():
     except Exception as e:
         print(f"[WARN] Bing News RSS gagal: {e}")
 
-    # 2. Tambah dari Google News RSS jika tidak kena 429
     try:
-        time.sleep(1.5)
-        google_items = parse_google_rss()
-        print(f"[OK] Google News RSS: {len(google_items)} artikel")
-        collected.extend(google_items)
+        time.sleep(1)
+        g_items = parse_rss2json_google()
+        print(f"[OK] Google News Bridge: {len(g_items)} artikel")
+        collected.extend(g_items)
     except Exception as e:
-        print(f"[WARN] Google News RSS dilewati ({e})")
+        print(f"[WARN] Google News Bridge dilewati: {e}")
 
-    # 3. Tambah dari feed regional Jateng/Muria jika jumlah berita masih sedikit
     if len(collected) < 8:
         collected.extend(parse_regional_feeds())
 
@@ -202,9 +196,9 @@ def main():
 
     if not final_articles:
         if os.path.exists("berita-pati.json"):
-            print("[INFO] Tidak ada data baru, mempertahankan berita-pati.json yang sudah ada.")
+            print("[INFO] Mempertahankan berita-pati.json yang sudah ada.")
             return
-        print("[WARN] Tidak ada artikel yang berhasil diambil saat ini.")
+        print("[WARN] Belum ada artikel baru yang didapat.")
         return
 
     wib = timezone(timedelta(hours=7))
@@ -216,7 +210,7 @@ def main():
     with open("berita-pati.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
 
-    print(f"[SUKSES] Tersimpan {len(final_articles)} berita Kabupaten Pati ke berita-pati.json")
+    print(f"[SUKSES] Tersimpan {len(final_articles)} berita ke berita-pati.json")
 
 
 if __name__ == "__main__":
