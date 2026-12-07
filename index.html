@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Dolan Pati — Pantau Arus Lalu Lintas &amp; Info Warga Pati</title>
   <meta name="description" content="Dolan Pati — Pantau Arus Lalu Lintas Kabupaten Pati, CCTV Ruang Publik, dan Berita Terkini Kabupaten Pati secara real-time." />
+  <meta name="keywords" content="Dolan Pati, CCTV Pati, ATCS Pati, Lalu Lintas Pati, Kabupaten Pati, Pati, InfoPati, PatiTerkini, BeritaPati" />
 
   <!-- Favicon Nusantara Dolan Pati -->
   <link id="appFavicon" rel="icon" type="image/png" href="logo.png" />
@@ -821,8 +822,8 @@
         },
       ];
 
-      const GOOGLE_NEWS_SEARCH_URL = "https://news.google.com/search?q=Kabupaten+Pati&hl=id&gl=ID&ceid=ID%3Aid";
-      const GOOGLE_NEWS_RSS_BASE = "https://news.google.com/rss/search?q=Kabupaten+Pati&hl=id&gl=ID&ceid=ID:id";
+      const GOOGLE_NEWS_SEARCH_URL = "https://news.google.com/search?q=Kabupaten+Pati+OR+InfoPati+OR+PatiTerkini+OR+BeritaPati&hl=id&gl=ID&ceid=ID%3Aid";
+      const GOOGLE_NEWS_RSS_BASE = "https://news.google.com/rss/search?q=Kabupaten+Pati+OR+InfoPati+OR+PatiTerkini+OR+BeritaPati&hl=id&gl=ID&ceid=ID:id";
 
       const FALLBACK_NEWS_DATA = [
         {
@@ -1136,6 +1137,10 @@
 
         const topics = [
           { id: "all", label: "Semua Berita" },
+          { id: "pati", label: "#Pati" },
+          { id: "infopati", label: "#InfoPati" },
+          { id: "patiterkini", label: "#PatiTerkini" },
+          { id: "beritapati", label: "#BeritaPati" },
           { id: "pemkab", label: "Pemkab & Layanan" },
           { id: "lalulintas", label: "Lalu Lintas" },
           { id: "juwana", label: "Juwana & Pesisir" },
@@ -1177,7 +1182,15 @@
         const filtered = state.newsData.filter((item) => {
           const haystack = `${item.title} ${item.snippet} ${item.source}`.toLowerCase();
           if (topic !== "all") {
-            if (topic === "pemkab") {
+            if (topic === "pati") {
+              if (!/\bpati\b/.test(haystack)) return false;
+            } else if (topic === "infopati") {
+              if (!/(infopati|info pati|kabupaten pati|warga pati)/.test(haystack)) return false;
+            } else if (topic === "patiterkini") {
+              if (!/(patiterkini|pati terkini|hari ini|terbaru|kabupaten pati)/.test(haystack)) return false;
+            } else if (topic === "beritapati") {
+              if (!/(beritapati|berita pati|kabar pati|kabupaten pati)/.test(haystack)) return false;
+            } else if (topic === "pemkab") {
               if (!/(pemkab|bupati|dinas|dprd|pemerintah|layanan|desa|kecamatan|infrastruktur)/.test(haystack)) return false;
             } else if (topic === "lalulintas") {
               if (!/(lalu lintas|lalulintas|macet|pantura|lingkar|jalan|kendaraan|laka|kecelakaan|polresta|satlantas)/.test(haystack)) return false;
