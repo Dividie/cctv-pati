@@ -1309,17 +1309,19 @@
         };
       }
 
-      function getGitHubRawJsonUrl() {
+      function getGitHubRawJsonUrls() {
+        const urls = [];
         try {
           const host = window.location.hostname || "";
           const pathParts = (window.location.pathname || "/").split("/").filter(Boolean);
           if (host.endsWith(".github.io")) {
             const owner = host.replace(".github.io", "");
             const repo = pathParts[0] || "cctv-pati";
-            return `https://raw.githubusercontent.com/${owner}/${repo}/main/berita-pati.json?t=${Date.now()}`;
+            urls.push(`https://raw.githubusercontent.com/${owner}/${repo}/main/berita-pati.json?t=${Date.now()}`);
+            urls.push(`https://raw.githubusercontent.com/${owner}/${repo}/master/berita-pati.json?t=${Date.now()}`);
           }
         } catch (_) {}
-        return "";
+        return urls;
       }
 
       async function loadGoogleNewsPati(isManual) {
@@ -1338,9 +1340,8 @@
         const candidateUrls = [
           `./berita-pati.json?t=${Date.now()}`,
           `berita-pati.json?t=${Date.now()}`,
+          ...getGitHubRawJsonUrls(),
         ];
-        const rawGhUrl = getGitHubRawJsonUrl();
-        if (rawGhUrl) candidateUrls.push(rawGhUrl);
 
         for (const candidate of candidateUrls) {
           try {
