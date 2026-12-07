@@ -13,6 +13,9 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- HLS.js untuk memutar stream .m3u8 secara langsung -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js" crossorigin="anonymous"></script>
+
   <!-- Leaflet CSS & JS untuk Layer Google Maps Real-Time Traffic -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous"></script>
@@ -406,7 +409,7 @@
       <div class="flex items-center justify-between sm:justify-end gap-2 border-t sm:border-t-0 pt-2.5 sm:pt-0" style="border-color: var(--border-line);">
         <div class="flex items-center gap-1.5 text-xs">
           <button type="button" data-quick-status="all" class="quick-stat-btn px-3 py-1 rounded-full font-semibold cursor-pointer transition-colors" style="background-color: var(--bg-pill-soft); color: var(--text-pill-soft);">
-            Total <span id="countTotal">10</span>
+            Total <span id="countTotal">11</span>
           </button>
           <button type="button" data-quick-status="live" class="quick-stat-btn px-3 py-1 rounded-full font-semibold bg-emerald-500/12 text-emerald-600 cursor-pointer hover:opacity-85">
             Live <span id="countLive">0</span>
@@ -712,7 +715,7 @@
         },
         {
           id: "pa-pati-parkir",
-          name: "Halaman Parkir Pengadilan Agama Pati",
+          name: "Mushola/Halaman Parkir Pengadilan Agama Pati",
           district: "Pati Kota",
           address: "Jl. Panglima Sudirman No. 67, Ngarus, Kec. Pati",
           lat: -6.7508193110493995,
@@ -725,6 +728,14 @@
           address: "Jl. Panglima Sudirman No. 67, Ngarus, Kec. Pati",
           lat: -6.75087,
           lng: 111.03159,
+        },
+        {
+          id: "pa-pati-3",
+          name: "Pengadilan Agama Pati 3",
+          district: "Pati Kota",
+          address: "Jl. Panglima Sudirman No. 67, Ngarus, Kec. Pati",
+          lat: -6.75092,
+          lng: 111.03165,
         },
         {
           id: "simpang-sokokulon",
@@ -924,8 +935,9 @@
       const PRIVATE_STREAM_VAULT = new Map([
         ["pati-alun-1", "https://streaming.patikab.go.id/8eff05af-b414-41ef-b9fb-45102439095d.html"],
         ["pati-alun-2", "https://streaming.patikab.go.id/b7b5a673-ec48-4dff-b842-918f639d0b4a.html"],
-        ["pa-pati-parkir", "https://papati.cctvbadilag2.my.id/400967PAPATI/play.html?name=983828681419099467046478"],
-        ["pa-pati-sidang", "https://papati.cctvbadilag2.my.id/400967PAPATI/play.html?name=666174141875669052394405"],
+        ["pa-pati-parkir", "https://papati.cctvbadilag2.my.id/400967PAPATI/streams/983828681419099467046478.m3u8"],
+        ["pa-pati-sidang", "https://papati.cctvbadilag2.my.id/400967PAPATI/streams/666174141875669052394405.m3u8"],
+        ["pa-pati-3", "https://papati.cctvbadilag2.my.id/400967PAPATI/streams/686883041341152442438053.m3u8"],
         ["simpang-sokokulon", "https://streaming.patikab.go.id/6f10803d-871d-4da2-91d8-90c92c498a1e.html"],
         ["simpang-widorokandang", "https://streaming.patikab.go.id/9d17fb99-d964-445f-8861-09ed7c56626a.html"],
         ["terminal-sleko-1", "https://streaming.patikab.go.id/dfd316df-7293-40d8-b523-0b2b7ddb79df.html"],
@@ -1365,7 +1377,6 @@
 
         if (locTitleEl) locTitleEl.textContent = labelName;
 
-        // Sumber 1: Open-Meteo (format current_weather universal)
         try {
           const url1 = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current_weather=true&hourly=relative_humidity_2m&timezone=auto`;
           const data1 = await fetchWithTimeout(url1, 7000);
@@ -1387,7 +1398,6 @@
           }
         } catch (_) {}
 
-        // Sumber 2 (Cadangan): wttr.in JSON API
         try {
           const url2 = `https://wttr.in/${Number(lat).toFixed(3)},${Number(lon).toFixed(3)}?format=j1`;
           const data2 = await fetchWithTimeout(url2, 7000);
@@ -1403,7 +1413,6 @@
           }
         } catch (_) {}
 
-        // Sumber 3 (Cadangan Terakhir): Estimasi iklim lokal Kabupaten Pati berdasarkan jam WIB
         const wibHour = getWibTimeParts().hour;
         const estTemp = wibHour >= 10 && wibHour <= 15 ? 32 : wibHour >= 16 && wibHour <= 19 ? 29 : 26;
         const estDesc = wibHour >= 6 && wibHour <= 17 ? "Cerah Berawan" : "Cerah Malam";
@@ -1416,7 +1425,6 @@
         let placeLabel = `Koordinat GPS (${lat.toFixed(3)}, ${lon.toFixed(3)})`;
         let resolved = false;
 
-        // Sumber lokasi 1: BigDataCloud Reverse Geocode (bebas rate-limit browser)
         try {
           const bdcUrl = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&localityLanguage=id`;
           const info = await fetchWithTimeout(bdcUrl, 6000);
@@ -1433,7 +1441,6 @@
           }
         } catch (_) {}
 
-        // Sumber lokasi 2 (Cadangan): Nominatim OpenStreetMap
         if (!resolved) {
           try {
             const geoUrl = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&zoom=14&accept-language=id`;
@@ -1483,7 +1490,7 @@
       }
 
       /* =========================================================================
-         4. PEMUTAR STREAM CCTV KABUPATEN PATI & MANAJEMEN RIWAYAT BACK HP
+         4. PEMUTAR STREAM CCTV KABUPATEN PATI (HLS .M3U8 & IFRAME WRAPPER)
          ========================================================================= */
       const activeBindings = new WeakMap();
       let hasModalHistoryEntry = false;
@@ -1572,11 +1579,16 @@
             if (binding.controller) {
               try { binding.controller.abort(); } catch (_) {}
             }
+            if (binding.hls) {
+              try { binding.hls.destroy(); } catch (_) {}
+            }
             activeBindings.delete(keyEl);
           }
         }
         if (videoEl) {
           try {
+            videoEl.onplaying = null;
+            videoEl.onerror = null;
             videoEl.pause();
             videoEl.removeAttribute("src");
             videoEl.load();
@@ -1595,24 +1607,10 @@
         }
       }
 
-      function startStreamMedia(camId, iframeHostEl, videoEl, { onLoading, onLive, onError }) {
-        stopStreamMedia(iframeHostEl, videoEl);
-        if (onLoading) onLoading();
-
-        const wrapperUrl = PRIVATE_STREAM_VAULT.get(camId);
-        if (!wrapperUrl || !iframeHostEl) {
-          state.camStatus[camId] = "error";
-          updateCounters();
-          if (onError) onError();
-          return;
-        }
-
+      function loadIframeWrapper(camId, wrapperUrl, iframeHostEl, videoEl, binding, { onLive, onError }) {
         let resolved = false;
         let iframeLoaded = false;
         let healthConfirmed = true;
-        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-        const binding = { timer: null, controller };
-        activeBindings.set(iframeHostEl, binding);
 
         const markLive = () => {
           if (resolved) return;
@@ -1643,7 +1641,7 @@
           }
         }, 15000);
 
-        checkWrapperStreamHealth(wrapperUrl, controller ? controller.signal : undefined).then((isHealthy) => {
+        checkWrapperStreamHealth(wrapperUrl, binding.controller ? binding.controller.signal : undefined).then((isHealthy) => {
           if (resolved) {
             if (!isHealthy) {
               resolved = false;
@@ -1685,6 +1683,94 @@
 
         freshIframe.src = wrapperUrl;
         iframeHostEl.appendChild(freshIframe);
+      }
+
+      function startStreamMedia(camId, iframeHostEl, videoEl, { onLoading, onLive, onError }) {
+        stopStreamMedia(iframeHostEl, videoEl);
+        if (onLoading) onLoading();
+
+        const streamUrl = PRIVATE_STREAM_VAULT.get(camId);
+        if (!streamUrl || (!iframeHostEl && !videoEl)) {
+          state.camStatus[camId] = "error";
+          updateCounters();
+          if (onError) onError();
+          return;
+        }
+
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const binding = { timer: null, controller, hls: null };
+        activeBindings.set(iframeHostEl || videoEl, binding);
+
+        // Jika stream berupa file HLS (.m3u8), putar via HLS.js / Video tag terlebih dahulu
+        if (streamUrl.toLowerCase().includes(".m3u8") && videoEl) {
+          let hlsResolved = false;
+
+          const handleHlsLive = () => {
+            if (hlsResolved) return;
+            hlsResolved = true;
+            clearTimeout(binding.timer);
+            state.camStatus[camId] = "live";
+            updateCounters();
+            if (onLive) onLive("video");
+          };
+
+          const handleHlsFailure = () => {
+            if (hlsResolved) return;
+            hlsResolved = true;
+            clearTimeout(binding.timer);
+            if (binding.hls) {
+              try { binding.hls.destroy(); } catch (_) {}
+              binding.hls = null;
+            }
+            // Cadangan otomatis jika domain Badilag memblokir CORS pada .m3u8: buka via play.html
+            const badilagMatch = streamUrl.match(/^(https?:\/\/[^/]+\/[^/]+)\/streams\/([^/.]+)\.m3u8/i);
+            if (badilagMatch && iframeHostEl) {
+              const fallbackWrapper = `${badilagMatch[1]}/play.html?name=${badilagMatch[2]}`;
+              loadIframeWrapper(camId, fallbackWrapper, iframeHostEl, videoEl, binding, { onLive, onError });
+              return;
+            }
+            stopStreamMedia(iframeHostEl, videoEl);
+            state.camStatus[camId] = "error";
+            updateCounters();
+            if (onError) onError();
+          };
+
+          binding.timer = setTimeout(handleHlsFailure, 14000);
+
+          if (window.Hls && window.Hls.isSupported()) {
+            const hls = new window.Hls({
+              enableWorker: true,
+              lowLatencyMode: true,
+              manifestLoadingTimeOut: 10000,
+              levelLoadingTimeOut: 10000,
+            });
+            binding.hls = hls;
+            hls.loadSource(streamUrl);
+            hls.attachMedia(videoEl);
+            hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
+              videoEl.muted = true;
+              videoEl.play().then(handleHlsLive).catch(() => {
+                handleHlsLive();
+              });
+            });
+            hls.on(window.Hls.Events.ERROR, (_, data) => {
+              if (data && data.fatal) {
+                handleHlsFailure();
+              }
+            });
+          } else if (videoEl.canPlayType("application/vnd.apple.mpegurl")) {
+            videoEl.src = streamUrl;
+            videoEl.onplaying = handleHlsLive;
+            videoEl.onerror = handleHlsFailure;
+            videoEl.play().catch(() => {});
+          } else {
+            handleHlsFailure();
+          }
+          return;
+        }
+
+        // Mode iframe untuk URL halaman player (.html / play.html)
+        loadIframeWrapper(camId, streamUrl, iframeHostEl, videoEl, binding, { onLive, onError });
       }
 
       /* =========================================================================
@@ -2008,7 +2094,7 @@
             conditionText = "Persimpangan depan RSUD RAA Soewondo terpantau lancar tanpa antrean berarti.";
             adviceText = "Tetap waspada terhadap kendaraan yang keluar-masuk gerbang rumah sakit.";
           }
-        } else if (cam.id === "pa-pati-parkir" || cam.id === "pa-pati-sidang") {
+        } else if (cam.id === "pa-pati-parkir" || cam.id === "pa-pati-sidang" || cam.id === "pa-pati-3") {
           roadContext = "Koridor Jl. Panglima Sudirman (jalur utama penghubung Pati Kota menuju arah Kudus).";
           if ((timeDecimal >= 7.0 && timeDecimal <= 9.0) || (timeDecimal >= 16.0 && timeDecimal <= 18.0)) {
             level = "ramai";
