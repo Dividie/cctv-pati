@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Dolan Pati — Pantau Arus Lalu Lintas &amp; Info Warga Pati</title>
-  <meta name="description" content="Dolan Pati — Pantau Arus Lalu Lintas Kabupaten Pati, CCTV Ruang Publik, dan Jadwal Pemadaman Listrik PLN secara real-time." />
+  <meta name="description" content="Dolan Pati — Pantau Arus Lalu Lintas Kabupaten Pati, CCTV Ruang Publik, dan Berita Terkini Kabupaten Pati secara real-time." />
 
   <!-- Favicon Nusantara Dolan Pati -->
   <link id="appFavicon" rel="icon" type="image/png" href="logo.png" />
@@ -262,7 +262,7 @@
             </li>
             <li class="flex items-center gap-2">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-500 flex-shrink-0"></span>
-              <span><strong>Cek Jadwal PLN:</strong> Info pemeliharaan &amp; pemadaman listrik per desa.</span>
+              <span><strong>Berita Kabupaten Pati:</strong> Kabar terkini peristiwa &amp; informasi warga Pati.</span>
             </li>
             <li class="flex items-center gap-2">
               <span class="w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0"></span>
@@ -459,66 +459,108 @@
   </main>
 
   <!-- ========================================================================
-       2B. HALAMAN MENU BARU: CEK JADWAL PLN PATI
+       2B. HALAMAN MENU: BERITA TERKINI KABUPATEN PATI (GOOGLE NEWS)
        ======================================================================== -->
-  <section id="plnSection" class="hidden relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-8 space-y-6">
+  <section id="newsSection" class="hidden relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-8 space-y-6">
     <div class="text-center max-w-2xl mx-auto pt-1 pb-1 space-y-2.5">
       <div class="saas-pill-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium" style="color: var(--text-sub);">
-        <span class="w-2 h-2 rounded-full bg-amber-500 live-dot"></span>
-        <span>Info Pemeliharaan Jaringan Listrik · Kabupaten Pati</span>
+        <span class="w-2 h-2 rounded-full bg-blue-500 live-dot"></span>
+        <span>Google News Feed · Update Otomatis Harian · Kabupaten Pati</span>
       </div>
 
       <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.18]">
-        <span class="block" style="color: var(--text-main);">Cek Jadwal PLN</span>
-        <span class="block" style="color: var(--brand-blue);">Pemeliharaan &amp; Pemadaman Pati</span>
+        <span class="block" style="color: var(--text-main);">Berita Kabupaten Pati</span>
+        <span class="block" style="color: var(--brand-blue);">Kabar Terkini &amp; Info Warga Pati</span>
       </h1>
 
       <p class="text-xs sm:text-sm max-w-lg mx-auto leading-relaxed" style="color: var(--text-sub);">
-        Ketik nama desa, kelurahan, atau kecamatan di Kabupaten Pati untuk mengecek rencana pemadaman listrik sementara dari PLN.
+        Kumpulan berita terbaru seputar Kabupaten Pati—mulai dari pemerintahan, layanan publik, ekonomi, hingga lalu lintas yang diperbarui otomatis setiap hari dari Google News.
       </p>
     </div>
 
-    <div id="plnDataNotice" class="hidden atcs-card rounded-2xl px-4 py-3 text-xs flex items-center justify-between gap-3">
+    <div id="newsDataNotice" class="hidden atcs-card rounded-2xl px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
-        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-600">DATA CONTOH</span>
-        <span style="color: var(--text-sub);">Menampilkan data simulasi. Tambahkan file <code class="font-mono font-semibold" style="color: var(--text-main);">jadwal-pln.json</code> di GitHub untuk pembaruan otomatis.</span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-600">MODE CADANGAN</span>
+        <span style="color: var(--text-sub);">Menampilkan ringkasan berita sementara. Klik tombol di samping untuk membuka indeks berita langsung di Google News.</span>
       </div>
+      <a
+        href="https://news.google.com/search?q=Kabupaten+Pati&hl=id&gl=ID&ceid=ID%3Aid"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-3 py-1.5 rounded-full text-[11px] font-semibold text-white saas-primary-glow flex-shrink-0"
+      >
+        Buka Google News ↗
+      </a>
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-      <div class="relative w-full md:max-w-md">
-        <svg class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-sub);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
-        <input
-          id="plnSearchInput"
-          type="search"
-          placeholder="Cari nama desa / kecamatan... (misal: Juwana, Winong, Tayu)"
-          class="w-full h-11 pl-10 pr-4 rounded-full border text-xs sm:text-sm outline-none transition-all"
-          style="background-color: var(--bg-input); border-color: var(--border-line); color: var(--text-main); box-shadow: 0 0 0 3px var(--card-halo);"
-        />
+      <div class="flex items-center gap-2 w-full md:max-w-md">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-sub);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            id="newsSearchInput"
+            type="search"
+            placeholder="Cari berita Pati... (misal: Pemkab, Juwana, Pantura, Wisata)"
+            class="w-full h-11 pl-10 pr-4 rounded-full border text-xs sm:text-sm outline-none transition-all"
+            style="background-color: var(--bg-input); border-color: var(--border-line); color: var(--text-main); box-shadow: 0 0 0 3px var(--card-halo);"
+          />
+        </div>
+        <button
+          id="btnRefreshNews"
+          type="button"
+          class="h-11 px-4 rounded-full border text-xs font-semibold flex items-center gap-1.5 flex-shrink-0 cursor-pointer hover:opacity-85"
+          style="background-color: var(--bg-card); border-color: var(--border-line); color: var(--text-main);"
+          title="Muat ulang berita terbaru Kabupaten Pati dari Google News"
+        >
+          <svg id="newsRefreshIcon" class="w-3.5 h-3.5 transition-transform duration-300" style="color: var(--brand-blue);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+            <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
+          </svg>
+          <span class="hidden sm:inline">Segarkan</span>
+        </button>
       </div>
 
-      <div id="plnUlpChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+      <div id="newsTopicChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
     </div>
 
-    <div id="plnListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    <div id="newsLoadingState" class="hidden grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="atcs-card rounded-2xl p-5 space-y-3 animate-pulse">
+        <div class="h-4 w-28 rounded-full bg-slate-400/20"></div>
+        <div class="h-5 w-full rounded bg-slate-400/20"></div>
+        <div class="h-4 w-3/4 rounded bg-slate-400/20"></div>
+      </div>
+      <div class="atcs-card rounded-2xl p-5 space-y-3 animate-pulse">
+        <div class="h-4 w-28 rounded-full bg-slate-400/20"></div>
+        <div class="h-5 w-full rounded bg-slate-400/20"></div>
+        <div class="h-4 w-3/4 rounded bg-slate-400/20"></div>
+      </div>
+    </div>
 
-    <div id="plnEmptyState" class="hidden atcs-card rounded-2xl p-10 text-center space-y-2.5">
-      <p class="text-sm font-semibold">Tidak ada jadwal pemadaman ditemukan</p>
-      <p id="plnEmptyText" class="text-xs" style="color: var(--text-sub);">Wilayah yang Anda cari tidak terdaftar dalam jadwal pemeliharaan saat ini.</p>
-      <button id="btnResetPlnFilter" type="button" class="saas-primary-glow px-5 py-2 rounded-full text-xs font-semibold text-white cursor-pointer">
-        Tampilkan Semua Jadwal PLN
+    <div id="newsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+    <div id="newsEmptyState" class="hidden atcs-card rounded-2xl p-10 text-center space-y-2.5">
+      <p class="text-sm font-semibold">Berita tidak ditemukan</p>
+      <p id="newsEmptyText" class="text-xs" style="color: var(--text-sub);">Tidak ada artikel yang cocok dengan kata kunci pencarian Anda.</p>
+      <button id="btnResetNewsFilter" type="button" class="saas-primary-glow px-5 py-2 rounded-full text-xs font-semibold text-white cursor-pointer">
+        Tampilkan Semua Berita
       </button>
     </div>
 
     <div class="atcs-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
       <div class="space-y-0.5">
-        <div class="font-bold" style="color: var(--text-main);">Mengalami padam di luar jadwal pemeliharaan?</div>
-        <div style="color: var(--text-sub);">Laporkan gangguan listrik secara langsung melalui aplikasi <strong>PLN Mobile</strong> atau Call Center <strong>123</strong>.</div>
+        <div class="font-bold" style="color: var(--text-main);">Ingin melihat indeks berita lengkap Kabupaten Pati di Google News?</div>
+        <div id="newsLastUpdatedInfo" style="color: var(--text-sub);">Diperbarui otomatis setiap hari mengikuti artikel terbaru di Google News.</div>
       </div>
-      <a href="tel:123" class="px-4 py-2 rounded-full font-semibold text-center border flex-shrink-0 hover:opacity-85" style="background-color: var(--bg-pill-soft); border-color: var(--border-strong); color: var(--text-pill-soft);">
-        Hubungi PLN 123
+      <a
+        href="https://news.google.com/search?q=Kabupaten+Pati&hl=id&gl=ID&ceid=ID%3Aid"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-4 py-2 rounded-full font-semibold text-center border flex-shrink-0 hover:opacity-85"
+        style="background-color: var(--bg-pill-soft); border-color: var(--border-strong); color: var(--text-pill-soft);"
+      >
+        Google News Pati ↗
       </a>
     </div>
   </section>
@@ -552,12 +594,12 @@
       </svg>
       <span class="truncate max-w-full">Kamera</span>
     </button>
-
-    <button type="button" id="navTabPln" class="min-w-0 py-2 px-1.5 rounded-full flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-[10px] sm:text-xs font-semibold cursor-pointer transition-all hover:opacity-85" style="color: var(--text-sub);">
+    <button type="button" id="navTabNews" class="min-w-0 py-2 px-1.5 rounded-full flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-[10px] sm:text-xs font-semibold cursor-pointer transition-all hover:opacity-85" style="color: var(--text-sub);">
       <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+        <path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>
       </svg>
-      <span class="truncate max-w-full">Jadwal PLN</span>
+      <span class="truncate max-w-full">Berita</span>
     </button>
 
     <button type="button" id="navTabTraffic" class="min-w-0 py-2 px-1.5 rounded-full flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-[10px] sm:text-xs font-semibold cursor-pointer transition-colors hover:opacity-85" style="color: var(--text-sub);">
@@ -779,47 +821,37 @@
         },
       ];
 
-      const FALLBACK_PLN_DATA = [
+      const GOOGLE_NEWS_SEARCH_URL = "https://news.google.com/search?q=Kabupaten+Pati&hl=id&gl=ID&ceid=ID%3Aid";
+      const GOOGLE_NEWS_RSS_BASE = "https://news.google.com/rss/search?q=Kabupaten+Pati&hl=id&gl=ID&ceid=ID:id";
+
+      const FALLBACK_NEWS_DATA = [
         {
-          ulp: "ULP Pati Kota",
-          tanggal: new Date().toISOString().split("T")[0],
-          waktu: "09.00 - 14.00 WIB",
-          wilayah: [
-            "Kelurahan Pati Kidul",
-            "Desa Winong",
-            "Desa Sidokerto",
-            "Desa Ngepungrojo",
-            "Sekitar Alun-Alun Pati"
-          ],
-          keperluan: "Pemeliharaan jaringan distribusi & perabasan pohon dekat jaringan SUTM 20 kV",
-          flyer_url: ""
+          title: "Pemkab Pati Tingkatkan Layanan Publik Digital dan Infrastruktur Wilayah Kecamatan",
+          source: "Google News Pati",
+          pubDate: new Date().toISOString(),
+          link: GOOGLE_NEWS_SEARCH_URL,
+          snippet: "Pemerintah Kabupaten Pati terus memperkuat kualitas pelayanan masyarakat serta percepatan pembangunan infrastruktur di berbagai kecamatan."
         },
         {
-          ulp: "ULP Juwana",
-          tanggal: new Date(Date.now() + 86400000).toISOString().split("T")[0],
-          waktu: "10.00 - 15.00 WIB",
-          wilayah: [
-            "Desa Bajomulyo",
-            "Desa Bendar",
-            "Desa Growong Lor",
-            "Desa Kudukeras",
-            "Kawasan Pelabuhan Juwana"
-          ],
-          keperluan: "Pemasangan konstruksi tiang baru dan peningkatan keandalan penyulang",
-          flyer_url: ""
+          title: "Pantauan Arus Lalu Lintas Jalur Pantura Pati–Juwana Terpantau Ramai Lancar",
+          source: "Google News Pati",
+          pubDate: new Date(Date.now() - 3 * 3600000).toISOString(),
+          link: GOOGLE_NEWS_SEARCH_URL,
+          snippet: "Arus kendaraan logistik dan pribadi di koridor Pantura Timur Kabupaten Pati mengalir tertib dengan pengawasan petugas di lapangan."
         },
         {
-          ulp: "ULP Tayu",
-          tanggal: new Date(Date.now() + 2 * 86400000).toISOString().split("T")[0],
-          waktu: "09.30 - 14.30 WIB",
-          wilayah: [
-            "Desa Tayuwetan",
-            "Desa Sambiroto",
-            "Desa Keboromo",
-            "Kecamatan Margoyoso sebagian"
-          ],
-          keperluan: "Pemeliharaan gardu distribusi & penggantian isolator",
-          flyer_url: ""
+          title: "Geliat Ekonomi Lokal dan Potensi UMKM di Kabupaten Pati Terus Berkembang",
+          source: "Google News Pati",
+          pubDate: new Date(Date.now() - 7 * 3600000).toISOString(),
+          link: GOOGLE_NEWS_SEARCH_URL,
+          snippet: "Pelaku usaha lokal di wilayah Pati Kota, Juwana, hingga Tayu mendapatkan dukungan pemasaran dan pembinaan berkelanjutan."
+        },
+        {
+          title: "Info Cuaca dan Kesiapsiagaan Wilayah Pesisir serta Pegunungan Kendeng Kabupaten Pati",
+          source: "Google News Pati",
+          pubDate: new Date(Date.now() - 12 * 3600000).toISOString(),
+          link: GOOGLE_NEWS_SEARCH_URL,
+          snippet: "Masyarakat Kabupaten Pati diimbau tetap memantau pembaruan prakiraan cuaca harian dan menjaga keselamatan saat beraktivitas."
         }
       ];
 
@@ -959,9 +991,10 @@
         district: "all",
         statusFilter: "all",
         camStatus: {},
-        plnData: [],
-        plnSearch: "",
-        plnUlpFilter: "all",
+        newsData: [],
+        newsSearch: "",
+        newsTopicFilter: "all",
+        newsLastFetchDay: "",
         weatherState: {
           temp: 30,
           code: 1,
@@ -987,94 +1020,134 @@
       });
 
       /* =========================================================================
-         NAVIGASI ANTAR HALAMAN (KAMERA CCTV vs CEK JADWAL PLN)
+         NAVIGASI ANTAR HALAMAN (KAMERA CCTV vs BERITA LALU LINTAS PATI)
          ========================================================================= */
       function switchMainPage(pageName) {
         state.activePage = pageName;
         const berandaEl = document.getElementById("beranda");
-        const plnEl = document.getElementById("plnSection");
+        const newsEl = document.getElementById("newsSection");
         const tabHome = document.getElementById("navTabHome");
-        const tabPln = document.getElementById("navTabPln");
+        const tabNews = document.getElementById("navTabNews");
 
-        if (pageName === "pln") {
+        if (pageName === "berita") {
           berandaEl.classList.add("hidden");
-          plnEl.classList.remove("hidden");
+          newsEl.classList.remove("hidden");
 
-          tabPln.className = "saas-primary-glow min-w-0 py-2 px-1.5 rounded-full flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-[10px] sm:text-xs font-semibold text-white cursor-pointer transition-all";
-          tabPln.style.color = "";
+          tabNews.className = "saas-primary-glow min-w-0 py-2 px-1.5 rounded-full flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-[10px] sm:text-xs font-semibold text-white cursor-pointer transition-all";
+          tabNews.style.color = "";
 
           tabHome.className = "min-w-0 py-2 px-1.5 rounded-full flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-[10px] sm:text-xs font-semibold cursor-pointer transition-all hover:opacity-85";
           tabHome.style.color = "var(--text-sub)";
         } else {
-          plnEl.classList.add("hidden");
+          newsEl.classList.add("hidden");
           berandaEl.classList.remove("hidden");
 
           tabHome.className = "saas-primary-glow min-w-0 py-2 px-1.5 rounded-full flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-[10px] sm:text-xs font-semibold text-white cursor-pointer transition-all";
           tabHome.style.color = "";
 
-          tabPln.className = "min-w-0 py-2 px-1.5 rounded-full flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-[10px] sm:text-xs font-semibold cursor-pointer transition-all hover:opacity-85";
-          tabPln.style.color = "var(--text-sub)";
+          tabNews.className = "min-w-0 py-2 px-1.5 rounded-full flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-[10px] sm:text-xs font-semibold cursor-pointer transition-all hover:opacity-85";
+          tabNews.style.color = "var(--text-sub)";
         }
 
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       /* =========================================================================
-         FITUR CEK JADWAL PEMADAMAN LISTRIK PLN PATI
+         FITUR BERITA TERKINI LALU LINTAS DI PATI (GOOGLE NEWS RSS)
          ========================================================================= */
-      function getTodayWibIsoDate() {
-        try {
-          const parts = new Intl.DateTimeFormat("en-CA", {
-            timeZone: "Asia/Jakarta",
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit",
-          }).format(new Date());
-          return parts;
-        } catch (_) {
-          return new Date().toISOString().split("T")[0];
-        }
+      function stripHtmlTags(rawHtml) {
+        if (!rawHtml) return "";
+        const tmp = document.createElement("div");
+        tmp.innerHTML = rawHtml;
+        return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
       }
 
-      function formatPlnDate(dateStr) {
+      function escapeHtml(text) {
+        return String(text || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatNewsRelativeTime(dateStr) {
         try {
-          const [y, m, d] = dateStr.split("-").map(Number);
-          const dt = new Date(Date.UTC(y, m - 1, d));
+          const dt = new Date(dateStr);
+          if (Number.isNaN(dt.getTime())) return "Terkini";
+          const diffMs = Date.now() - dt.getTime();
+          const diffMins = Math.floor(diffMs / 60000);
+          if (diffMins >= 0 && diffMins < 60) {
+            return diffMins <= 1 ? "Baru saja" : `${diffMins} menit lalu`;
+          }
+          const diffHours = Math.floor(diffMins / 60);
+          if (diffHours >= 1 && diffHours < 24) {
+            return `${diffHours} jam lalu`;
+          }
           return dt.toLocaleDateString("id-ID", {
-            timeZone: "UTC",
-            weekday: "long",
+            timeZone: "Asia/Jakarta",
             day: "numeric",
-            month: "long",
+            month: "short",
             year: "numeric",
           });
         } catch (_) {
-          return dateStr;
+          return "Terkini";
         }
       }
 
-      function getPlnStatusBadge(dateStr) {
-        const today = getTodayWibIsoDate();
-        if (dateStr === today) {
-          return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-600"><span class="w-1.5 h-1.5 rounded-full bg-rose-500 live-dot"></span>Hari Ini</span>`;
-        }
-        if (dateStr > today) {
-          return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-600"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Akan Datang</span>`;
-        }
-        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-500/15 text-slate-500">Selesai</span>`;
+      function parseGoogleNewsXml(xmlText) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(xmlText, "text/xml");
+        const items = Array.from(doc.querySelectorAll("item"));
+        return items.map((item) => {
+          const rawTitle = (item.querySelector("title")?.textContent || "").trim();
+          const sourceTag = (item.querySelector("source")?.textContent || "").trim();
+          let cleanTitle = rawTitle;
+          let sourceName = sourceTag || "Google News";
+
+          const dashIdx = rawTitle.lastIndexOf(" - ");
+          if (dashIdx > 10) {
+            cleanTitle = rawTitle.slice(0, dashIdx).trim();
+            if (!sourceTag) {
+              sourceName = rawTitle.slice(dashIdx + 3).trim();
+            }
+          }
+
+          const link = (item.querySelector("link")?.textContent || GOOGLE_NEWS_SEARCH_URL).trim();
+          const pubDate = (item.querySelector("pubDate")?.textContent || "").trim();
+          const descRaw = item.querySelector("description")?.textContent || "";
+          let snippet = stripHtmlTags(descRaw);
+          if (snippet.startsWith(cleanTitle)) {
+            snippet = snippet.slice(cleanTitle.length).replace(/^[\s\-–]+/, "").trim();
+          }
+
+          return {
+            title: cleanTitle,
+            source: sourceName,
+            pubDate,
+            link,
+            snippet: snippet || "Klik untuk membaca berita lengkap seputar Kabupaten Pati di Google News.",
+          };
+        });
       }
 
-      function renderPlnUlpChips() {
-        const container = document.getElementById("plnUlpChips");
+      function renderNewsTopicChips() {
+        const container = document.getElementById("newsTopicChips");
         if (!container) return;
 
-        const ulps = ["all", ...new Set(state.plnData.map((d) => d.ulp))];
+        const topics = [
+          { id: "all", label: "Semua Berita" },
+          { id: "pemkab", label: "Pemkab & Layanan" },
+          { id: "lalulintas", label: "Lalu Lintas" },
+          { id: "juwana", label: "Juwana & Pesisir" },
+          { id: "ekonomi", label: "Ekonomi & Warga" },
+        ];
         container.innerHTML = "";
 
-        ulps.forEach((ulpName) => {
-          const isActive = state.plnUlpFilter === ulpName;
+        topics.forEach((topic) => {
+          const isActive = state.newsTopicFilter === topic.id;
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.textContent = ulpName === "all" ? "Semua ULP" : ulpName;
+          btn.textContent = topic.label;
           btn.className = `px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer transition-all ${
             isActive ? "saas-primary-glow text-white" : "border hover:opacity-85"
           }`;
@@ -1084,31 +1157,40 @@
             btn.style.color = "var(--text-sub)";
           }
           btn.addEventListener("click", () => {
-            state.plnUlpFilter = ulpName;
-            renderPlnUlpChips();
-            renderPlnSchedule();
+            state.newsTopicFilter = topic.id;
+            renderNewsTopicChips();
+            renderNewsList();
           });
           container.appendChild(btn);
         });
       }
 
-      function renderPlnSchedule() {
-        const container = document.getElementById("plnListContainer");
-        const emptyState = document.getElementById("plnEmptyState");
-        const emptyText = document.getElementById("plnEmptyText");
+      function renderNewsList() {
+        const container = document.getElementById("newsListContainer");
+        const emptyState = document.getElementById("newsEmptyState");
+        const emptyText = document.getElementById("newsEmptyText");
         if (!container || !emptyState) return;
 
-        const q = state.plnSearch.trim().toLowerCase();
+        const q = state.newsSearch.trim().toLowerCase();
+        const topic = state.newsTopicFilter;
 
-        const filtered = state.plnData.filter((item) => {
-          const matchUlp = state.plnUlpFilter === "all" || item.ulp === state.plnUlpFilter;
-          if (!matchUlp) return false;
+        const filtered = state.newsData.filter((item) => {
+          const haystack = `${item.title} ${item.snippet} ${item.source}`.toLowerCase();
+          if (topic !== "all") {
+            if (topic === "pemkab") {
+              if (!/(pemkab|bupati|dinas|dprd|pemerintah|layanan|desa|kecamatan|infrastruktur)/.test(haystack)) return false;
+            } else if (topic === "lalulintas") {
+              if (!/(lalu lintas|lalulintas|macet|pantura|lingkar|jalan|kendaraan|laka|kecelakaan|polresta|satlantas)/.test(haystack)) return false;
+            } else if (topic === "juwana") {
+              if (!/(juwana|tayu|margoyoso|trangkil|wedarijaksa|pesisir|nelayan|pelabuhan|banjir)/.test(haystack)) return false;
+            } else if (topic === "ekonomi") {
+              if (!/(umkm|ekonomi|pasar|harga|pertanian|panen|wisata|budaya|warga|pendidikan|sekolah)/.test(haystack)) return false;
+            } else if (!haystack.includes(topic)) {
+              return false;
+            }
+          }
           if (!q) return true;
-
-          const inWilayah = Array.isArray(item.wilayah) && item.wilayah.some((w) => w.toLowerCase().includes(q));
-          const inUlp = (item.ulp || "").toLowerCase().includes(q);
-          const inKeperluan = (item.keperluan || "").toLowerCase().includes(q);
-          return inWilayah || inUlp || inKeperluan;
+          return haystack.includes(q);
         });
 
         if (filtered.length === 0) {
@@ -1116,8 +1198,8 @@
           emptyState.classList.remove("hidden");
           if (emptyText) {
             emptyText.textContent = q
-              ? `Tidak ditemukan jadwal pemadaman untuk wilayah "${state.plnSearch}".`
-              : "Belum ada jadwal pemadaman terdaftar untuk kategori ini.";
+              ? `Tidak ditemukan berita Kabupaten Pati dengan kata kunci "${state.newsSearch}".`
+              : "Belum ada artikel berita untuk kategori topik ini.";
           }
           return;
         }
@@ -1125,47 +1207,41 @@
         emptyState.classList.add("hidden");
         container.innerHTML = filtered
           .map((item) => {
-            const wilayahTags = (item.wilayah || [])
-              .map((w) => {
-                const isMatch = q && w.toLowerCase().includes(q);
-                return isMatch
-                  ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-300 text-amber-950 shadow-xs">${w}</span>`
-                  : `<span class="px-2.5 py-1 rounded-lg text-xs font-medium" style="background-color: var(--bg-pill-soft); color: var(--text-pill-soft);">${w}</span>`;
-              })
-              .join("");
-
-            const flyerBtn = item.flyer_url
-              ? `<a href="${item.flyer_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold hover:underline" style="color: var(--brand-blue);">Lihat Flyer Asli PLN ↗</a>`
-              : `<span class="text-[11px]" style="color: var(--text-sub);">Sumber: Info Pemeliharaan PLN Pati</span>`;
-
             return `
               <article class="atcs-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="font-display text-sm sm:text-base font-extrabold" style="color: var(--brand-blue);">${item.ulp}</span>
-                    ${getPlnStatusBadge(item.tanggal)}
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="background-color: var(--bg-pill-soft); color: var(--text-pill-soft);">
+                      <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--brand-blue);"></span>
+                      ${escapeHtml(item.source)}
+                    </span>
+                    <span class="text-[11px] font-medium flex-shrink-0" style="color: var(--text-sub);">
+                      🕒 ${formatNewsRelativeTime(item.pubDate)}
+                    </span>
                   </div>
 
-                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium" style="color: var(--text-sub);">
-                    <span>📅 ${formatPlnDate(item.tanggal)}</span>
-                    <span>⏰ ${item.waktu}</span>
-                  </div>
+                  <h2 class="font-display text-sm sm:text-base font-bold leading-snug line-clamp-2" style="color: var(--text-main);">
+                    <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="hover:underline">
+                      ${escapeHtml(item.title)}
+                    </a>
+                  </h2>
 
-                  <div class="pt-1">
-                    <div class="text-[11px] font-semibold mb-1.5" style="color: var(--text-sub);">Wilayah Terdampak:</div>
-                    <div class="flex flex-wrap gap-1.5">
-                      ${wilayahTags}
-                    </div>
-                  </div>
+                  <p class="text-xs leading-relaxed line-clamp-3" style="color: var(--text-sub);">
+                    ${escapeHtml(item.snippet)}
+                  </p>
                 </div>
 
-                <div class="space-y-2.5 pt-2 border-t" style="border-color: var(--border-line);">
-                  <div class="p-2.5 rounded-xl text-xs" style="background-color: var(--bg-subtle); color: var(--text-main);">
-                    <strong style="color: var(--text-sub);">Keperluan:</strong> ${item.keperluan}
-                  </div>
-                  <div class="flex items-center justify-between">
-                    ${flyerBtn}
-                  </div>
+                <div class="pt-2.5 border-t flex items-center justify-between gap-2" style="border-color: var(--border-line);">
+                  <span class="text-[11px]" style="color: var(--text-sub);">Google News · Kabupaten Pati</span>
+                  <a
+                    href="${escapeHtml(item.link)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-xs font-semibold hover:underline"
+                    style="color: var(--brand-blue);"
+                  >
+                    Baca Selengkapnya ↗
+                  </a>
                 </div>
               </article>
             `;
@@ -1173,23 +1249,103 @@
           .join("");
       }
 
-      async function loadPlnScheduleData() {
-        const noticeEl = document.getElementById("plnDataNotice");
+      function getWibDateKey() {
         try {
-          const res = await fetch(`jadwal-pln.json?t=${Date.now()}`, { cache: "no-store" });
-          if (!res.ok) throw new Error("JSON not found");
-          const json = await res.json();
-          if (!Array.isArray(json) || json.length === 0) throw new Error("Empty JSON");
-
-          state.plnData = json.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
-          if (noticeEl) noticeEl.classList.add("hidden");
+          return new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Jakarta",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+          }).format(new Date());
         } catch (_) {
-          state.plnData = FALLBACK_PLN_DATA.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
-          if (noticeEl) noticeEl.classList.remove("hidden");
+          return new Date().toISOString().split("T")[0];
+        }
+      }
+
+      function getWibFullDateLabel() {
+        try {
+          return new Date().toLocaleDateString("id-ID", {
+            timeZone: "Asia/Jakarta",
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          });
+        } catch (_) {
+          return getWibDateKey();
+        }
+      }
+
+      async function loadGoogleNewsPati(isManual) {
+        const noticeEl = document.getElementById("newsDataNotice");
+        const loadingEl = document.getElementById("newsLoadingState");
+        const listEl = document.getElementById("newsListContainer");
+        const updatedInfoEl = document.getElementById("newsLastUpdatedInfo");
+
+        if (loadingEl) loadingEl.classList.remove("hidden");
+        if (listEl) listEl.classList.add("hidden");
+
+        const todayKey = getWibDateKey();
+        const rssWithDailyStamp = `${GOOGLE_NEWS_RSS_BASE}&_day=${todayKey}&_t=${Date.now()}`;
+        let fetchedItems = null;
+
+        // 1. Sumber utama via rss2json API
+        try {
+          const api1 = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssWithDailyStamp)}`;
+          const data1 = await fetchWithTimeout(api1, 8000);
+          if (data1 && data1.status === "ok" && Array.isArray(data1.items) && data1.items.length > 0) {
+            fetchedItems = data1.items.map((it) => {
+              const rawTitle = (it.title || "").trim();
+              const dashIdx = rawTitle.lastIndexOf(" - ");
+              const cleanTitle = dashIdx > 10 ? rawTitle.slice(0, dashIdx).trim() : rawTitle;
+              const sourceName = dashIdx > 10 ? rawTitle.slice(dashIdx + 3).trim() : (it.author || "Google News");
+              let snippet = stripHtmlTags(it.description || it.content || "");
+              if (snippet.startsWith(cleanTitle)) {
+                snippet = snippet.slice(cleanTitle.length).replace(/^[\s\-–]+/, "").trim();
+              }
+              return {
+                title: cleanTitle,
+                source: sourceName,
+                pubDate: it.pubDate || "",
+                link: it.link || GOOGLE_NEWS_SEARCH_URL,
+                snippet: snippet || "Klik untuk membaca berita lengkap seputar Kabupaten Pati di Google News.",
+              };
+            });
+          }
+        } catch (_) {}
+
+        // 2. Cadangan via AllOrigins XML Proxy
+        if (!fetchedItems || fetchedItems.length === 0) {
+          try {
+            const api2 = `https://api.allorigins.win/get?url=${encodeURIComponent(rssWithDailyStamp)}`;
+            const data2 = await fetchWithTimeout(api2, 8000);
+            if (data2 && data2.contents) {
+              const parsed = parseGoogleNewsXml(data2.contents);
+              if (parsed.length > 0) fetchedItems = parsed;
+            }
+          } catch (_) {}
         }
 
-        renderPlnUlpChips();
-        renderPlnSchedule();
+        if (loadingEl) loadingEl.classList.add("hidden");
+        if (listEl) listEl.classList.remove("hidden");
+
+        state.newsLastFetchDay = todayKey;
+        if (updatedInfoEl) {
+          updatedInfoEl.textContent = `Sinkronisasi harian: ${getWibFullDateLabel()} (${getWibShort()}) · Diperbarui otomatis setiap hari dari Google News.`;
+        }
+
+        if (fetchedItems && fetchedItems.length > 0) {
+          state.newsData = fetchedItems.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+          if (noticeEl) noticeEl.classList.add("hidden");
+          if (isManual) showToast("Berita terkini Kabupaten Pati dari Google News diperbarui");
+        } else {
+          state.newsData = FALLBACK_NEWS_DATA;
+          if (noticeEl) noticeEl.classList.remove("hidden");
+          if (isManual) showToast("Menampilkan data cadangan berita Kabupaten Pati");
+        }
+
+        renderNewsTopicChips();
+        renderNewsList();
       }
 
       /* =========================================================================
@@ -2693,17 +2849,21 @@
         updateCounters();
         renderAreaChips();
         fetchGpsRealtimeWeather(false);
-        document.getElementById("topWibClock").textContent = getWibShort();
+        const topWibClockEl = document.getElementById("topWibClock");
+        if (topWibClockEl) topWibClockEl.textContent = getWibShort();
         renderGrid();
-        loadPlnScheduleData();
+        loadGoogleNewsPati(false);
 
-        document.getElementById("brandLogoBtn").addEventListener("click", (e) => {
-          e.preventDefault();
-          if (state.modalCamId) closePlayerModal(false);
-          const dlg = document.getElementById("infoDialogModal");
-          if (dlg && !dlg.classList.contains("hidden")) closeDialog(false);
-          switchMainPage("kamera");
-        });
+        const brandLogoBtn = document.getElementById("brandLogoBtn");
+        if (brandLogoBtn) {
+          brandLogoBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            if (state.modalCamId) closePlayerModal(false);
+            const dlg = document.getElementById("infoDialogModal");
+            if (dlg && !dlg.classList.contains("hidden")) closeDialog(false);
+            switchMainPage("kamera");
+          });
+        }
 
         window.addEventListener("popstate", () => {
           if (hasModalHistoryEntry) {
@@ -2715,7 +2875,8 @@
         });
 
         setInterval(() => {
-          document.getElementById("topWibClock").textContent = getWibShort();
+          const clockEl = document.getElementById("topWibClock");
+          if (clockEl) clockEl.textContent = getWibShort();
           const fullTime = getWibFull();
           document.querySelectorAll(".live-wib-clock").forEach((el) => {
             el.textContent = fullTime;
@@ -2724,26 +2885,57 @@
 
         setInterval(() => fetchGpsRealtimeWeather(false), 5 * 60 * 1000);
 
-        document.getElementById("btnRefreshGps").addEventListener("click", () => {
-          fetchGpsRealtimeWeather(true);
-        });
-        document.getElementById("btnMobileGps").addEventListener("click", () => {
-          fetchGpsRealtimeWeather(true);
+        // Cek pergantian hari WIB setiap menit & perbarui feed berita Google News otomatis setiap hari
+        setInterval(() => {
+          const currentDayKey = getWibDateKey();
+          if (state.newsLastFetchDay && state.newsLastFetchDay !== currentDayKey) {
+            loadGoogleNewsPati(false);
+          }
+        }, 60 * 1000);
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") {
+            const currentDayKey = getWibDateKey();
+            if (state.newsLastFetchDay && state.newsLastFetchDay !== currentDayKey) {
+              loadGoogleNewsPati(false);
+            }
+          }
         });
 
-        document.getElementById("btnThemeSwitch").addEventListener("click", () => {
-          const next = state.theme === "dark" ? "light" : "dark";
-          applyTheme(next);
-          showToast(next === "dark" ? "Tema Semi-Dark aktif" : "Tema Light aktif");
-        });
+        const btnRefreshGps = document.getElementById("btnRefreshGps");
+        if (btnRefreshGps) {
+          btnRefreshGps.addEventListener("click", () => {
+            fetchGpsRealtimeWeather(true);
+          });
+        }
+        const btnMobileGps = document.getElementById("btnMobileGps");
+        if (btnMobileGps) {
+          btnMobileGps.addEventListener("click", () => {
+            fetchGpsRealtimeWeather(true);
+          });
+        }
 
-        document.getElementById("btnRefreshAll").addEventListener("click", () => {
-          const icon = document.getElementById("refreshIcon");
-          icon.style.transform = "rotate(360deg)";
-          setTimeout(() => { icon.style.transform = ""; }, 350);
-          showToast("Menyegarkan seluruh kamera CCTV Pati...");
-          renderGrid();
-        });
+        const btnThemeSwitch = document.getElementById("btnThemeSwitch");
+        if (btnThemeSwitch) {
+          btnThemeSwitch.addEventListener("click", () => {
+            const next = state.theme === "dark" ? "light" : "dark";
+            applyTheme(next);
+            showToast(next === "dark" ? "Tema Semi-Dark aktif" : "Tema Light aktif");
+          });
+        }
+
+        const btnRefreshAll = document.getElementById("btnRefreshAll");
+        if (btnRefreshAll) {
+          btnRefreshAll.addEventListener("click", () => {
+            const icon = document.getElementById("refreshIcon");
+            if (icon) {
+              icon.style.transform = "rotate(360deg)";
+              setTimeout(() => { icon.style.transform = ""; }, 350);
+            }
+            showToast("Menyegarkan seluruh kamera CCTV Pati...");
+            renderGrid();
+          });
+        }
 
         document.querySelectorAll(".quick-stat-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -2752,31 +2944,46 @@
           });
         });
 
-        document.getElementById("searchInput").addEventListener("input", (e) => {
-          state.search = e.target.value;
-          renderGrid();
+        const searchInput = document.getElementById("searchInput");
+        if (searchInput) {
+          searchInput.addEventListener("input", (e) => {
+            state.search = e.target.value;
+            renderGrid();
+          });
+        }
+
+        const btnResetFilter = document.getElementById("btnResetFilter");
+        if (btnResetFilter) {
+          btnResetFilter.addEventListener("click", () => {
+            state.search = "";
+            state.district = "all";
+            state.statusFilter = "all";
+            if (searchInput) searchInput.value = "";
+            renderAreaChips();
+            renderGrid();
+          });
+        }
+
+        document.getElementById("newsSearchInput").addEventListener("input", (e) => {
+          state.newsSearch = e.target.value;
+          renderNewsList();
         });
 
-        document.getElementById("btnResetFilter").addEventListener("click", () => {
-          state.search = "";
-          state.district = "all";
-          state.statusFilter = "all";
-          document.getElementById("searchInput").value = "";
-          renderAreaChips();
-          renderGrid();
+        document.getElementById("btnRefreshNews").addEventListener("click", () => {
+          const icon = document.getElementById("newsRefreshIcon");
+          if (icon) {
+            icon.style.transform = "rotate(360deg)";
+            setTimeout(() => { icon.style.transform = ""; }, 350);
+          }
+          loadGoogleNewsPati(true);
         });
 
-        document.getElementById("plnSearchInput").addEventListener("input", (e) => {
-          state.plnSearch = e.target.value;
-          renderPlnSchedule();
-        });
-
-        document.getElementById("btnResetPlnFilter").addEventListener("click", () => {
-          state.plnSearch = "";
-          state.plnUlpFilter = "all";
-          document.getElementById("plnSearchInput").value = "";
-          renderPlnUlpChips();
-          renderPlnSchedule();
+        document.getElementById("btnResetNewsFilter").addEventListener("click", () => {
+          state.newsSearch = "";
+          state.newsTopicFilter = "all";
+          document.getElementById("newsSearchInput").value = "";
+          renderNewsTopicChips();
+          renderNewsList();
         });
 
         document.getElementById("navTabHome").addEventListener("click", () => {
@@ -2786,11 +2993,15 @@
           switchMainPage("kamera");
         });
 
-        document.getElementById("navTabPln").addEventListener("click", () => {
+        document.getElementById("navTabNews").addEventListener("click", () => {
           if (state.modalCamId) closePlayerModal(false);
           const dlg = document.getElementById("infoDialogModal");
           if (dlg && !dlg.classList.contains("hidden")) closeDialog(false);
-          switchMainPage("pln");
+          const currentDayKey = getWibDateKey();
+          if (state.newsLastFetchDay !== currentDayKey) {
+            loadGoogleNewsPati(false);
+          }
+          switchMainPage("berita");
         });
 
         document.getElementById("navTabTraffic").addEventListener("click", () => {
@@ -2808,7 +3019,7 @@
           openDialog(
             "Informasi Dolan Pati",
             `
-              <p>Portal <strong>Dolan Pati</strong> dibuat oleh <strong>@dvthq</strong> dengan memadukan layer siaran CCTV publik resmi dari <strong>Diskominfo Kabupaten Pati</strong>, pemantauan kepadatan jalan real-time dari <strong>Google Maps Traffic</strong>, serta informasi <strong>Jadwal Pemeliharaan Listrik PLN</strong> wilayah Pati.</p>
+              <p>Portal <strong>Dolan Pati</strong> dibuat oleh <strong>@dvthq</strong> dengan memadukan layer siaran CCTV publik resmi dari <strong>Diskominfo Kabupaten Pati</strong>, pemantauan kepadatan jalan real-time dari <strong>Google Maps Traffic</strong>, serta indeks <strong>Berita Terkini Kabupaten Pati</strong> yang diperbarui otomatis setiap hari dari <strong>Google News</strong>.</p>
               <div class="p-3 rounded-xl border space-y-1" style="border-color: var(--border-line);">
                 <div class="font-bold">Kontak Layanan Darurat Kabupaten Pati:</div>
                 <div>• Call Center Darurat Nasional: <strong>112</strong></div>
