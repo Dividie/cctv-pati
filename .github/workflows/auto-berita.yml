@@ -2,7 +2,7 @@ name: Update Berita Kabupaten Pati
 
 on:
   schedule:
-    - cron: '0 */6 * * *' # Jalan otomatis setiap 6 jam sekali
+    - cron: '0 */1 * * *' # Jalan otomatis setiap 6 jam sekali
   workflow_dispatch:      # Bisa dijalankan manual dari tab Actions di GitHub
 
 permissions:
