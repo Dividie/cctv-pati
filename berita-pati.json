@@ -1,155 +1,215 @@
 {
-  "updated_at": "2026-12-07 21:24 WIB",
+  "updated_at": "07 Dec 2026, 21:34 WIB",
   "articles": [
     {
-      "title": "Plt Bupati Pati Temui BPS, Perjuangkan Mutasi Hafid",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOT1kyMy1FMHFvaTl2MEROQXhyNS1BakF5UG40cGhwNnhtcEZoU2ZfeVJ0M0JpeUpUaTRxX0hMN0NSVHdyeUdWdVNzRkFGQjd4VVVBMjhJc0NkaHJ1cVp0RHl5NnpwTDgyOTNKNGl4Uk9zYVJ0WmtSU2x5STNrSllDdGwycEZ5R1M3Slh1NjM5S3BNbUxW?oc=5",
-      "pubDate": "Fri, 04 Dec 2026 14:32:55 GMT",
-      "source": "Diskominfo Pati"
-    },
-    {
-      "title": "Hafid Minta Pindah ke BPS Pati usai Orang Tua dan Adiknya Jadi Korban Kerusuhan di Jayapura, Wakil Kepala BPS RI: Akan Kami Perhatikan",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxONWlKeXhIVnFwVWtFS2M2Qm83bmNnSm0yVlVmeERnVW9lS0VMdUswMnd1NVFYT3dRaUVBZmI0TE9oV05NVGpjME1rQVcyaW5VSFNRTnM0X001NFVtM0prdEhiVEdSU1hUeERWLXNWV3h3emVzN0cySHpSMkphY0FJcWNISVFKYTMzVFhobzg5TmhqSzY3VjNKYUwyczhfeW9sc3RiU2lMRUtXelh1OUkyNk1VYVFjVG84dFRCMGpVTDQ?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 12:37:00 GMT",
-      "source": "Kompas.com"
-    },
-    {
-      "title": "Santri Pati Bawa Misi Zero Waste ke India",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQcXEzOWV6SGs1R2UxSlU2dVI1cVdWSEtUT2RLb1pDLWRNSVJySXFDNV9WMTNmRUw2Nk5kN3RCVXdWdVJ1VHlkckgwTE5kbVFmRVplbGVVRHZxVDNZdG1iSkVVVFlmSlloZEQ4eW9JeDlLTnFzQzYzUnFSX2pMaFlzUS1FQ195SmlPOGVmcnN3?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 14:16:38 GMT",
-      "source": "Humas Kabupaten Pati"
-    },
-    {
       "title": "Humas Kabupaten Pati",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQdkhrT3JQX2JnaW1oa1I2dUVSa2RfN1lIVUtyc3kxOWZWWEFhNE9OOExZdU9vTlAwaVVlU1R4ekNUYnJhUzNwM0FjX3R6Q1R3dVd1aUxSblFWbnFiR1gydzFkSDIxM0Q4V1VGUFRETWplVDNOWGZqZHFrZEVLanlYUXZzUFFxX2lvMmZaVmdB?oc=5",
+      "source": "Humas Kabupaten Pati",
       "pubDate": "Mon, 07 Dec 2026 14:06:17 GMT",
-      "source": "Humas Kabupaten Pati"
-    },
-    {
-      "title": "Aliansi PPPK Paruh Waktu Geruduk Kantor Bupati Pati, Pertanyakan Kepastian Status Penuh Waktu",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOZDd6aFhRTHRfX0VGaVg4MFVQTGJmOWJUZW5ZZWRuWWhTSGJQVFQyLU1CQVBubmpMemZKRHVPY2xnVUZ4UHZnZWt6OFRham0td2syeVhITWduWnRoWE9MSG1kUUU5RjBWRFBiUDlsbWo2WV83c3FwelZPVzI0T2UyaHktaGlIM2NDMU43SWNhMHJVcEYxb3NHcUg4UTJHMTlhX0Rmd3d4U1FNRmNhUGxZR0thOEFVaEpGbVBxdmgtNEQ?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 09:41:32 GMT",
-      "source": "mantranews"
-    },
-    {
-      "title": "Copet Beraksi di Konser Pati, Belasan HP Penonton Raib",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOa2t5UzZqNXdvUzkyWlBQRUI0Z2JsMVFOcnVuOVJNOFFHcmw2cjg3WnBSeE9lRlNlSE0yVVRvWElwSWNuYzVpaXVXcWZxQTZ0c01jVnpoa0hCV2FpV3JzZlZjSzR2ZlA2b0JOdURWV1Z6U2FHVFRrMFNONGh3dmw4UndhTC12aWtNTk1md01iQVE5Z0thSFpSeUVGNHV0NjBEbkxzTURR0gGYAUFVX3lxTE8ybUQyQ19pUjE2ZlRfOGxkWFdrS2phVzBacHVpNmUwWFNMa2F1RF9tbGE5b0VLYlNnODZqUERERUdLak8zWTVjOFZmVVY1R0tGNFMzeVZ0ZXFvZ09ETjNSal8wcWVUT2lrdzhTUldwVnVmbzBxRnE0MnVqZDMwc0F4UVBKNHdodGNUX3R0eldtTjlILXVUZFZk?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 04:04:01 GMT",
-      "source": "Liputan6.com"
-    },
-    {
-      "title": "Pati Trending: Tiket Terakhir Keluarga Yasmani Korban Rusuh Papua",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRno0NVVCSngweDdmUWpfaDFNOG9UdlVibjUzeWtBNVFhNzlWZFBkWjkwbzZmV3hnVHZZRzR4Rmp3aHRLMHBuWU1jVUlscW90TEh2VDh2aUJlSVRSVTF6TXgxTGRLb3VuakxVT2dSdmg2bUVqbmFOamE2cGxLSFZnZjVfMUM1WlJWNXpoSmxVQWRtdWh3MWx2c2VSSkdmZzdGUDlpYmFrZHA0X0ZsbE1V0gG0AUFVX3lxTE1BcUgycHNGVWVIblVPcW9IUkd6VEgtOFY4akUyYUpyOVotM2RtbUJMQ0FXYUhLb0kwbFRjVDZiUU45RDBKUjBQNWtmdFBhOE93aVh6LTNTTHpLQl91Rmdra3gtM2tmY2dwaHJlR1c3Mll5TWxELUNVOWtCQXJJZFUwcWxSVjhJNTl6QlhGNTFVWHd3bUtUbHl3bVBjcWVsenE3THNpLXJFeWdpeUpfcUVtYUFreA?oc=5",
-      "pubDate": "Sat, 05 Dec 2026 06:05:00 GMT",
-      "source": "detikcom"
-    },
-    {
-      "title": "Humas Kabupaten Pati",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNSkN4bGh0VTlvREYyMjdhYUFJSDJYVlFVOWYyeHVub3Zpb2pPZXI5YXJuOThFY09jYml5R0xxdGxsVktvSUxaSGdGQlZ2N3JRR2Q0SW13eWF4Qng1b3N2bEVRNzNBdnN5VGl6U3ZycWhRN09XSnBlWlBpUUVzMlRBZUVZZTNqektYU0hJMkJ3?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 13:41:28 GMT",
-      "source": "Humas Kabupaten Pati"
-    },
-    {
-      "title": "Chandra Koordinasikan Perlindungan Warga Pati di Papua",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcTAwekhqT3Y4by1tZjNpbk9zY3h0OEVTSkt3VS0wUm9hb1l3RTBLQ0E1QjRVSG1nT2V4QW5uTmFsczNJWFhyelFhcGJVY2lqenZaMnFpVmdNakZLNm1ZNEJJVTR0dDk3dWY5MFJpc1c5b182RXRIREJtM3JZYUpzdVM5d2VvR3BfOVBGUGFqXy1sVWJT?oc=5",
-      "pubDate": "Fri, 04 Dec 2026 14:27:52 GMT",
-      "source": "Diskominfo Pati"
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQdkhrT3JQX2JnaW1oa1I2dUVSa2RfN1lIVUtyc3kxOWZWWEFhNE9OOExZdU9vTlAwaVVlU1R4ekNUYnJhUzNwM0FjX3R6Q1R3dVd1aUxSblFWbnFiR1gydzFkSDIxM0Q4V1VGUFRETWplVDNOWGZqZHFrZEVLanlYUXZzUFFxX2lvMmZaVmdB?oc=5",
+      "snippet": "Humas Kabupaten Pati"
     },
     {
       "title": "Rencanakan Bangun Destinasi Wisata Edukasi, Kabupaten Pati Integrasikan Perpustakaan dan Museum",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNYUNRMklKM0lVN2xCNlJRWDEwYXZ3eWRMRDdYZDZLRFFtTlJTX1JRRFNYdkU5QTJDU1pBTHRIWjBVN3lwZFZPZkpXUXZETWtGR19SdHk4ZEJjNXBKTU96VGtjQ0U2RTdwNFg2TUtjTGp0aGU5YVY3eWJqTjhXQm5qYVlLR2p5NWpPYzEtaDMwYjVnMTg5ODNuZl9OTGpjRW44ZEs1YXdGRHRQR0RRNXFzQkZ2VFFsZzVyV2hsel9FclRVd1U?oc=5",
+      "source": "Perpusnas",
       "pubDate": "Thu, 03 Dec 2026 08:11:42 GMT",
-      "source": "Perpusnas"
-    },
-    {
-      "title": "Kades di Pati Ini Sambat Bantuan Keuangan Kabupaten Tak Kunjung Cair Menjelang Pergantian Tahun",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNYkNvR20wZ0hnaXM4bldEek5kSThWbE9rT21xMU1LNmx4cmZOOXQ2YTF6b1Qxb1d0QUxWOUtZd3NPanpxcDRqSklpdXlSbVZvVkxXVlhqZE1iR0E5VVF6d0NtdjI2eGF3VVhRTzc4eGJxZzEtNnoyZ2pSMFBmSlRscVljSjFtc2pSOHlib2xxeFJBYmhPUWh5Wk1ROU1TRVFGZFpwTTVnUVR2eTZqdnJQZ2E4N1VITnRHQ1FDOXgtVUluYnVs?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 10:27:09 GMT",
-      "source": "mantranews"
-    },
-    {
-      "title": "Pemkab Pati Pelajari Strategi Pemkot Bandung dalam Optimalisasi Aset Daerah",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZ1NzMnA4Tm5ydUdKeHdid1lXU1g5M1dOMV9xX29tSmVkZnVRM2NzS1hGVVM0WHltU0psanowLV9YdW1Vdy1lT21HRW1qa3pwbmdWUFpmeWVXWmtXYWlpRXBrZUJRQlN3UlVSd0pyenBsd3cyMjR0dGt3NGRKWkMwWm1uRDJmc2l4Q3VBRXNjUEpfalRMQVB2bUtFV3owSHV2eHlNSWRPeHVSSE9sNGxxMTdn?oc=5",
-      "pubDate": "Fri, 04 Dec 2026 00:05:57 GMT",
-      "source": "Jabarprov"
-    },
-    {
-      "title": "Operasional Pabrik Garam Pati Perlu Libatkan Masyarakat",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOVzhPYW5xZGdEWjRCN29sNGZfaUtkYzJNb01QUExCa2FiN3cxd3ZibTdpYTRLOE5LdTZ5dnNYVGVyZmtqbFZ0eldMbVNyUEsxcWw4Wk1xQ2FiMDduY2V0LXZWX0tveVkxdkpJcWgxeGhMa3Q2MEVSbVRHLW1PYXl0TzNEV3lCM2h5a212THk3ZWNTU0FNaXNHcQ?oc=5",
-      "pubDate": "Fri, 04 Dec 2026 11:15:00 GMT",
-      "source": "Pemerintah Provinsi Jawa Tengah"
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNYUNRMklKM0lVN2xCNlJRWDEwYXZ3eWRMRDdYZDZLRFFtTlJTX1JRRFNYdkU5QTJDU1pBTHRIWjBVN3lwZFZPZkpXUXZETWtGR19SdHk4ZEJjNXBKTU96VGtjQ0U2RTdwNFg2TUtjTGp0aGU5YVY3eWJqTjhXQm5qYVlLR2p5NWpPYzEtaDMwYjVnMTg5ODNuZl9OTGpjRW44ZEs1YXdGRHRQR0RRNXFzQkZ2VFFsZzVyV2hsel9FclRVd1U?oc=5",
+      "snippet": "Perpusnas"
     },
     {
       "title": "BMKG: Waspada Hujan Lebat Disertai Petir di Kabupaten Grobogan dan Kabupaten Pati Malam Ini, Mulai Pukul 21.00 WIB",
-      "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQVEh4TVVieFFGRmZJQjk1TXFIZXhBb3Jxb1ZaVmZyVXhSNlVDUmhiZ0dsX1o1aXUtZkRHTDY1MThRSmhnRXcyWFozYU12WjByLVlGYUFFRm9fZEpRMGdSRkZlX3h5UDVnMGhqVF9hY2FZUHkyczA0dzlVbmpuUzhqaDJEWDBocS1iOGtqcGVleFZYODliM1o2ZFJ2dVMxM0RkdUJaZXoyLTBnRERhODhka01IR284TUk4VnpQNVBrQnhpV1kwbDA2ZHNudjlUaDZNYW93bDl1NkVrMW9pM1pRUnVZbVlKdmZGZFR0MUtmXzc0aE5aajlISmRxd1F5YXI3NUhlaV9BUFFxT3VVU1E?oc=5",
+      "source": "Databoks",
       "pubDate": "Fri, 04 Dec 2026 07:54:15 GMT",
-      "source": "Databoks"
+      "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQVEh4TVVieFFGRmZJQjk1TXFIZXhBb3Jxb1ZaVmZyVXhSNlVDUmhiZ0dsX1o1aXUtZkRHTDY1MThRSmhnRXcyWFozYU12WjByLVlGYUFFRm9fZEpRMGdSRkZlX3h5UDVnMGhqVF9hY2FZUHkyczA0dzlVbmpuUzhqaDJEWDBocS1iOGtqcGVleFZYODliM1o2ZFJ2dVMxM0RkdUJaZXoyLTBnRERhODhka01IR284TUk4VnpQNVBrQnhpV1kwbDA2ZHNudjlUaDZNYW93bDl1NkVrMW9pM1pRUnVZbVlKdmZGZFR0MUtmXzc0aE5aajlISmRxd1F5YXI3NUhlaV9BUFFxT3VVU1E?oc=5",
+      "snippet": "Databoks"
+    },
+    {
+      "title": "Santri Pati Bawa Misi Zero Waste ke India",
+      "source": "Humas Kabupaten Pati",
+      "pubDate": "Mon, 07 Dec 2026 14:16:38 GMT",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQcXEzOWV6SGs1R2UxSlU2dVI1cVdWSEtUT2RLb1pDLWRNSVJySXFDNV9WMTNmRUw2Nk5kN3RCVXdWdVJ1VHlkckgwTE5kbVFmRVplbGVVRHZxVDNZdG1iSkVVVFlmSlloZEQ4eW9JeDlLTnFzQzYzUnFSX2pMaFlzUS1FQ195SmlPOGVmcnN3?oc=5",
+      "snippet": "Humas Kabupaten Pati"
     },
     {
       "title": "BMKG: Waspada Hujan Lebat Disertai Petir di Kabupaten Pati Sore Ini, Mulai Pukul 15.10 WIB",
-      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQNWRPbnNwSVMzbjRjZE9qcTI2d1A5c2RIRDI3dFhTLWZzamhsUWV6cmJISXdMamVkM3pPMWdwNWhFUE05R19rVHpQYWU5TS02S1JhVUVYenJCcDdiNExtOXVGZXZTTmFPN2R1UUwyUFJLY043angyck54UGV1Y2NGeGFZdHBaak1SVWd2ajM4NjNsZ05GYjZQV1pQOXNJMVN3bG1DR01MOGhMb3EwTTMtRnBGSE1OajFoR1Zjc0EwYjY3RFdaak1aY25MOVp4WjI1enRoNDZJcDNRWEJFcmpmcHNJNHZPcTM0MUxUcmhR?oc=5",
+      "source": "Databoks",
       "pubDate": "Fri, 04 Dec 2026 02:48:18 GMT",
-      "source": "Databoks"
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQNWRPbnNwSVMzbjRjZE9qcTI2d1A5c2RIRDI3dFhTLWZzamhsUWV6cmJISXdMamVkM3pPMWdwNWhFUE05R19rVHpQYWU5TS02S1JhVUVYenJCcDdiNExtOXVGZXZTTmFPN2R1UUwyUFJLY043angyck54UGV1Y2NGeGFZdHBaak1SVWd2ajM4NjNsZ05GYjZQV1pQOXNJMVN3bG1DR01MOGhMb3EwTTMtRnBGSE1OajFoR1Zjc0EwYjY3RFdaak1aY25MOVp4WjI1enRoNDZJcDNRWEJFcmpmcHNJNHZPcTM0MUxUcmhR?oc=5",
+      "snippet": "Databoks"
     },
     {
       "title": "BMKG: Waspada Hujan Lebat Disertai Petir di Kabupaten Pati Malam Tadi, Mulai Pukul 22.25 WIB",
-      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNVWRROFF2NGswck1vOGpUNW94N0pTSTlHNGl2b0duaXlJMjNhVjhHakdteS1pMzFxZHE4RmhGeGp1TWVyVzd6Zkw1V0JtSVBZUWFVZXFPLVRSblFIN1FEMjhIOFlzNmV2ZDdUSVFJdDRZa1N4a1FsRHBDdXFjVWpzQ2VHU2VEN2xDWE90SWJvN1JlYXQ4bUd3RWFlMU1fR2NRVEROUzIxcFJNYi1SZnJzNGt3X1FmSFRVbjNRanVEeUVKcUxkYXRXZThmTUFod2p4c0hHOUU2NUwwV3dqTm1nd2ZwNzV1MFBIZWZOUmRSd3I?oc=5",
+      "source": "Databoks",
       "pubDate": "Fri, 04 Dec 2026 10:00:20 GMT",
-      "source": "Databoks"
+      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNVWRROFF2NGswck1vOGpUNW94N0pTSTlHNGl2b0duaXlJMjNhVjhHakdteS1pMzFxZHE4RmhGeGp1TWVyVzd6Zkw1V0JtSVBZUWFVZXFPLVRSblFIN1FEMjhIOFlzNmV2ZDdUSVFJdDRZa1N4a1FsRHBDdXFjVWpzQ2VHU2VEN2xDWE90SWJvN1JlYXQ4bUd3RWFlMU1fR2NRVEROUzIxcFJNYi1SZnJzNGt3X1FmSFRVbjNRanVEeUVKcUxkYXRXZThmTUFod2p4c0hHOUU2NUwwV3dqTm1nd2ZwNzV1MFBIZWZOUmRSd3I?oc=5",
+      "snippet": "Databoks"
     },
     {
-      "title": "Jelang Keberangkatan ke KPK-RI, Germap Siapkan Sejumlah Alat Peraga Desak Pengusutan Dugaan Korupsi",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOLUc5M2NwVWVpXzBZQ0VDb1kzWHp5ZER3VFNUczB4OUpoTksyX25HYklFczJUd283bmE2NjU2VUhLbkh2a0NwRUVvYnA4Vl9uVWlPSDhnMlRDYnlqNkZNZEtqQjZEU2ozQlJRNlNSLWg4ZzNHMEE4Wl94Qm9HODRuUEhqZHlwaDZ5ZGxnUklZTHBDU0dJN2RranNIeVZfUlVSZ2tsZDAwT1NmaXpRWkZaUi1pRTgybzhZdDdHN0FiNlNya3FUVHZCag?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 12:31:04 GMT",
-      "source": "mantranews"
+      "title": "Peringatan BMKG: Kabupaten Pati Akan Diguyur Hujan Lebat Disertai Petir Dini Hari Ini, Mulai Pukul 01.35 WIB",
+      "source": "Databoks",
+      "pubDate": "Sun, 29 Nov 2026 11:34:11 GMT",
+      "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNMlhSb0hUWlZndmNzMVVfWUNOTjZoQmQwUldPdVg2Z25WekRnWGtVaUhfd0wwcVNrR2M0MU9vRnljSk5kLXY3X2JnRWpITzN3MXZ4V3k0cGFTUDFCVjVoMEJFNk1ueW1PeGs3WHQ4MzNUQ0tfMFRZMFFyV3gwRjJ1X0hySzBBQXoyTFJscEhDSzNUc3dpZ094OVRMWlpSLW1HQ1RsZmlNVjBWOEI4a3FKTEJXUEt3UGFGVThPZjRzcG1NWmF6OHJORmc4YkVIUWNKUFpuZ3RtT0JfOWlQNm9WY0c4ODNlZmxVYzhFTVgzZEVNQTFyVE1TNW5KcUMtSjdfeEVWdlZB?oc=5",
+      "snippet": "Databoks"
     },
     {
-      "title": "Humas Kabupaten Pati",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPT1Q0MnUyMEtmem5RWVhfZVlMa2hvT0dLSVY1QjFJZWUtOGxRQUREMTh0WUZVSkZHQ01TellDcm1TRGgtZlgwRl83S2pIeWdBUUpFdFhWQkhjbmNMcnFYbmU1VXlCV2N5NjNSUWs5M19BRVdIZUM4V0p6V09KVk9mc0EtRXN0em1JeEV1UHpB?oc=5",
-      "pubDate": "Sat, 05 Dec 2026 14:47:12 GMT",
-      "source": "Humas Kabupaten Pati"
+      "title": "Plt Bupati Pati Temui BPS, Perjuangkan Mutasi Hafid",
+      "source": "Diskominfo Pati",
+      "pubDate": "Fri, 04 Dec 2026 14:32:55 GMT",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOT1kyMy1FMHFvaTl2MEROQXhyNS1BakF5UG40cGhwNnhtcEZoU2ZfeVJ0M0JpeUpUaTRxX0hMN0NSVHdyeUdWdVNzRkFGQjd4VVVBMjhJc0NkaHJ1cVp0RHl5NnpwTDgyOTNKNGl4Uk9zYVJ0WmtSU2x5STNrSllDdGwycEZ5R1M3Slh1NjM5S3BNbUxW?oc=5",
+      "snippet": "Diskominfo Pati"
     },
     {
-      "title": "Humas Kabupaten Pati",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOY1VhUWJ0azVFcnNtVWw5dHNwRHZES0oyLXp2S05qcjZXRDZRempEc3IxQ2NWSng4SjBrLXlyN2ZwcEk4a1pIT01OSXVUdmFSWUxhRU16N2pnOWkxbmk0ZFhhQlJ3Zm05VXpuSjJjYURLMk5xVnNrMFRheHM4QmtBN0l2SllRRnpIQUYzalhB?oc=5",
-      "pubDate": "Sat, 05 Dec 2026 14:52:14 GMT",
-      "source": "Humas Kabupaten Pati"
-    },
-    {
-      "title": "Humas Kabupaten Pati",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNLWxzVTNWSkVYQzQwUDdWNVFfbEtxZmRoVjNQeFNoZWNlZlMwMF9objZRSU9YMnhhX0dmc1BVTEYwYTBCMDZ0bGo3c1U1blA1Qmh4UjFUVGFUS1J2ZGZpaGVMdTBsdjZZbm1NX2ZYamtJM2RzVkZUeGJvdlQ4T1pxbGxtODU5TzUzdENYbFp3?oc=5",
-      "pubDate": "Sat, 05 Dec 2026 07:54:24 GMT",
-      "source": "Humas Kabupaten Pati"
+      "title": "Chandra Koordinasikan Perlindungan Warga Pati di Papua",
+      "source": "Diskominfo Pati",
+      "pubDate": "Fri, 04 Dec 2026 14:27:52 GMT",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcTAwekhqT3Y4by1tZjNpbk9zY3h0OEVTSkt3VS0wUm9hb1l3RTBLQ0E1QjRVSG1nT2V4QW5uTmFsczNJWFhyelFhcGJVY2lqenZaMnFpVmdNakZLNm1ZNEJJVTR0dDk3dWY5MFJpc1c5b182RXRIREJtM3JZYUpzdVM5d2VvR3BfOVBGUGFqXy1sVWJT?oc=5",
+      "snippet": "Diskominfo Pati"
     },
     {
       "title": "103 ASN Pati Terima SK Pensiun",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQZHNadFZmdDVXVHZRVkRqV2Y5Wk5mWXJVTDgyaDY2M0hwZW5KQ0duTmprcjJJamRpYVMxVDBpbVB5elZpSlI0T2hIbE5lYUpJRzJKajZ5dnBzcURxRVpGWER3SFBTVlhxWk41YTZiaGMzY0pHZTltMnNoSzYzVHkyZ3QyYndaLTR5OFhGd2Zn?oc=5",
+      "source": "Humas Kabupaten Pati",
       "pubDate": "Fri, 27 Nov 2026 08:15:09 GMT",
-      "source": "Humas Kabupaten Pati"
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQZHNadFZmdDVXVHZRVkRqV2Y5Wk5mWXJVTDgyaDY2M0hwZW5KQ0duTmprcjJJamRpYVMxVDBpbVB5elZpSlI0T2hIbE5lYUpJRzJKajZ5dnBzcURxRVpGWER3SFBTVlhxWk41YTZiaGMzY0pHZTltMnNoSzYzVHkyZ3QyYndaLTR5OFhGd2Zn?oc=5",
+      "snippet": "Humas Kabupaten Pati"
     },
     {
       "title": "Pati Genjot PAD Tanpa Bebani Warga",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcFAzYkY2VWlkS3pXdzlrTEFfQXdDSmFZaG1VWjNXTmxIdkVBMzR3Z2x6N3g2RmlXQjdtNmpCOXBpY3h1S0E4dTdNNlNKS3YxdURPVUthZVdLdkhwNnhmclhNT3Vpa2EwMXh5cTlzWk9ZVGo2ek1oUU1UZmtTYnFKM2hfSGJjN0txNHYwZUd0UHRIQTJ0?oc=5",
+      "source": "Diskominfo Pati",
       "pubDate": "Tue, 01 Dec 2026 00:38:39 GMT",
-      "source": "Diskominfo Pati"
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcFAzYkY2VWlkS3pXdzlrTEFfQXdDSmFZaG1VWjNXTmxIdkVBMzR3Z2x6N3g2RmlXQjdtNmpCOXBpY3h1S0E4dTdNNlNKS3YxdURPVUthZVdLdkhwNnhmclhNT3Vpa2EwMXh5cTlzWk9ZVGo2ek1oUU1UZmtTYnFKM2hfSGJjN0txNHYwZUd0UHRIQTJ0?oc=5",
+      "snippet": "Diskominfo Pati"
     },
     {
-      "title": "Jelang Akhir Tahun, Harga Tepung Tapioka di Pati Tembus Rp16 Ribu, Dinas Ungkap Penyebabnya",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNek95WXpXb0xpbUh1eFc0dmJrcENwdlBSRE5RaE1nUVhCalZGd1lOZ1kxMXdlR2R5dlUzMURYTHdVdjZuVldWMGozY0ZwUVI2SWJXZ0h1dEdmQm5TRGxSZWF6b2lMS2x0NkRCZFE5TjRRcGlBeUhXem5ybmp1X1VkbVZpMDl5dWFLZXlxaWMxVENZcVlwR2N5YVpRVkFRaUxYT2g0blhBTTA4OEs4MGNMalRzQkEzc3FzcjQtVw?oc=5",
-      "pubDate": "Mon, 07 Dec 2026 04:17:35 GMT",
-      "source": "mantranews"
+      "title": "Chandra Dorong Kolaborasi Pati–Pasuruan demi Kesejahteraan Warga",
+      "source": "Diskominfo Pati",
+      "pubDate": "Mon, 30 Nov 2026 17:21:37 GMT",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQNGNmN3lyYVRvWFFXVldmSHVyenBSdHl6dFRYX1V5VUNMQzRjVXJfZkVpNklIaUs3SFZ3bk9IbU92eU9BbWF6RmdNRmU4aUFJUGVhd18tV2RVcWdXa1ZrRjZTVXNRYjYycUYtVHBwbHVzSHI3SmRkMEVORXdXdWF4SlhmRlNQT1JUUUFVWDZmT0ZRcS12?oc=5",
+      "snippet": "Diskominfo Pati"
     },
     {
-      "title": "Humas Kabupaten Pati",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQNmgtQUJ6UVh6WGNkVVBhVFhRSWxGN2ZPZFRFTWdhRWJtc09qQ3lEeGFsckZVVEk2Tlh6MEJPSDlHdTIyM25NZWZZTU5FMjg2MGtkampEd3BUemQ5RlRzN25zV2x3c1owNXZHbVJleGw1QkxSX0tSZXRRLXJ3aTR6c0tYdm5MaXFLQ0VoUU53?oc=5",
-      "pubDate": "Wed, 25 Nov 2026 13:45:41 GMT",
-      "source": "Humas Kabupaten Pati"
+      "title": "Diskominfo Kabupaten Pati",
+      "source": "Diskominfo Pati",
+      "pubDate": "Tue, 17 Nov 2026 08:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQT2hvczk0ZG84dG5Kcm9DMTdEMjM1NkdPMXBuZ1dWX3lEMUVRYThRQTJQaUFCS1djOUw5S2NxQVMtQzFKdW9IMDB6dUFYS3pEcVFxem01MkZEMnRWdlAxc2NxWGdHNzJQWjMwYWpLVmk1LWVlcU5GVUluWTE0Z0h3MzhESTQ1V216NjlkSVRMREJzX2Qy?oc=5",
+      "snippet": "Diskominfo Pati"
     },
     {
       "title": "Peringatan Cuaca BMKG: Hujan Lebat Disertai Petir Mengancam Kabupaten Pati, Kabupaten Cilacap, Kabupaten Kendal, dan Sekitarnya Siang Ini, Mulai Pukul 14.00 WIB",
-      "link": "https://news.google.com/rss/articles/CBMixwJBVV95cUxQc3ZhSWVubm11a3pzRlNOd1dJNXFMMmlGa0tpamZ2TEphVHgxMENoTm5ycmNVaGQ3emZPWml5dnh6N0JQWmNqQnhGcW4wTmN3NXFobWxuRWNueG5VaW9lN3dkVjFyM0N1bUE2eEsxRW1GUTc0N3luZEVFdzBISGZDaXFEb1FCeTBuVFJJR0l2NzA1T0JoX1lLTkt1d3oyUm1PVGZpUzlnNmk5cjU3aU1uS0pWSm56bXg4VHFsU01SczYwa0RQbzF2NjJtclR0NF8wS04zMEZWdFdYaFpZdHBkSXNaNWJNQUhKbF9BVHRtamRoSTM1WENjV0lybFpmRmlBaUxrclNTazlrUWdfcklUekNKekdNUmtUWHFpUnc2Q0dHLTlrN2UtVkRZN292ZmFxMDVfdUJ3cDBfb1JPU2lVSVpaLVlsZGM?oc=5",
+      "source": "Databoks",
       "pubDate": "Mon, 30 Nov 2026 23:49:21 GMT",
-      "source": "Databoks"
+      "link": "https://news.google.com/rss/articles/CBMixwJBVV95cUxQc3ZhSWVubm11a3pzRlNOd1dJNXFMMmlGa0tpamZ2TEphVHgxMENoTm5ycmNVaGQ3emZPWml5dnh6N0JQWmNqQnhGcW4wTmN3NXFobWxuRWNueG5VaW9lN3dkVjFyM0N1bUE2eEsxRW1GUTc0N3luZEVFdzBISGZDaXFEb1FCeTBuVFJJR0l2NzA1T0JoX1lLTkt1d3oyUm1PVGZpUzlnNmk5cjU3aU1uS0pWSm56bXg4VHFsU01SczYwa0RQbzF2NjJtclR0NF8wS04zMEZWdFdYaFpZdHBkSXNaNWJNQUhKbF9BVHRtamRoSTM1WENjV0lybFpmRmlBaUxrclNTazlrUWdfcklUekNKekdNUmtUWHFpUnc2Q0dHLTlrN2UtVkRZN292ZmFxMDVfdUJ3cDBfb1JPU2lVSVpaLVlsZGM?oc=5",
+      "snippet": "Databoks"
+    },
+    {
+      "title": "Perhutani Dukung Kesiapsiagaan Bencana Hidrometeorologi di Kabupaten Pati",
+      "source": "Perhutani",
+      "pubDate": "Thu, 19 Nov 2026 08:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNLUppbzhIQV9mOWZDS0ZLV0RLdTJSSGc5bjJ3RVNRTURROEpfaUxpeGpTcC1HSm5NcXg3MGJ4aWdzWm9nT1ZsWjJZbnAzYUozcjVXUDA2amFHNVpqMEZyc1hsekhTbVpnUzd3blgwaXhQU2Y4REJuV0NzU3U5Tm5XaVJSNGxzQ3VDX2RtQmZYM25JckNSNEYyb1Y1d3JzOVNsTjlnSA?oc=5",
+      "snippet": "Perhutani"
+    },
+    {
+      "title": "Semangat Pahlawan, Energi Baru Membangun Pati",
+      "source": "Diskominfo Pati",
+      "pubDate": "Wed, 11 Nov 2026 09:14:07 GMT",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOYUNzQnZfLTVYV2lKbG53VmNmTHNYcTVDd1pCSzAyaVREX2NuOEFwTWhkdWJUTGJWZjVSSzVZN0lOX2EzTmtEZGdxT01IVDU5dndfcVY1VDNNU2p5Zjh5VVJpa1lNUTJ6MEE5WkZJVXpwSzFqVDdqdFZqaEdEQVlvc0h3S21EUldITm9RSDlDYWlTUnJY?oc=5",
+      "snippet": "Diskominfo Pati"
+    },
+    {
+      "title": "BMKG: Waspada Hujan Lebat Disertai Petir di Kabupaten Pati dan Kabupaten Grobogan Dini Hari Ini, Mulai Pukul 03.20 WIB",
+      "source": "Databoks",
+      "pubDate": "Fri, 27 Nov 2026 13:17:20 GMT",
+      "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxQWHVCWGxobzd5NVNUQjRMTjhQODV0Nl9lNXhBVkJSV1pMRmRCeWZqX3JvMnZnczRxQ3BGUVFTTmZ1d1BIM3RBNEZrYzBfZ2dRSlkwT3liMDhGUXZkOTlCUFFub1ViMUtaR3NVTDl5MDJibERia0xaM205ZG9kRHBTTnFmMjZOeXZSSWw1c0hYc1VDWjY0eHAxczcxOTZRNXVOSmhxR25kQWw1TTBLc2xyZUw1bGhzY251NkoxLWMweElLUWhCYXExaHV6bzEzRUo2Y2J4S2lPeXlSek9ZZjZZN21VejlmU3hiczl2WEFWWS0xM3gxS20zeHNPVXRTRXZUa3JxNVFTZTlUUmxSdHh1WV9PVQ?oc=5",
+      "snippet": "Databoks"
+    },
+    {
+      "title": "Penanganan Eceng Gondok di Sungai Juana Kabupaten Pati",
+      "source": "Ditjen SDA",
+      "pubDate": "Sun, 08 Nov 2026 08:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQUllTck55ZE9GZzN3bFRmQjhhTkJEeHhZOUhUbjdtUWtocnpjNzhiM2xCT3pPRjNzd19GbHhDZ00wUEJ0Qm44TXNJcVdncEhMUlpPNWN4VlpDZE5lRjNzdzMweVpaNmppVlJHZ19JLWo5eTFMNW1EUXZSTHdYdW5UeFRsVy1SYzVTQVV3SmF3MHY1LWRDOWMyZ25vNFIzZ1VXTmd6SWk2bVpNVHNwZWc?oc=5",
+      "snippet": "Ditjen SDA"
+    },
+    {
+      "title": "PPDI Merah Putih Desak Pemkab dan DPRD Pati Rampungkan Regulasi Perangkat Desa",
+      "source": "Lingkar TV",
+      "pubDate": "Sun, 06 Dec 2026 13:08:29 GMT",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5GMXNqZG9XNE5XbGhOcktSczA2M2dkU3ZkWmVBc0MwVUR1emlHanJwdndTTWFjR2VWbUF6dlNSeWdnSTRxZTFSYU1yODBZaFg4NHd3S0lWSWNhcTBIVmp2cEwzcnE3aG1RX0xPRXNNNnpUeGh0?oc=5",
+      "snippet": "Lingkar TV"
+    },
+    {
+      "title": "Bupati Cup Bakal Jadi Agenda Tahunan, Stadion Joyokusumo Disiapkan Naik Kelas",
+      "source": "Seputar Muria",
+      "pubDate": "Fri, 04 Dec 2026 13:48:58 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOaGQwRHBWQTBHd1hpQmFmM0hWUGpCLVhnbDE2OFkyUUJXSXotbjJZY2JiQ3pEUmI5UmszbEthSTcwaVVDT2JKS3phUXBJSDE4TzRneTVOTEhGWDNZamJ1Z1FIbzF3S3JBbEJyNlRvOGVsRzZtbHJxZUp6YXo4cGRFTml6dV9qYmVCVkVCTHZ2OU0yd2FSN0lreVV1a2VWOUt6ZDJ2bGx6bjFOZw?oc=5",
+      "snippet": "Seputar Muria"
+    },
+    {
+      "title": "Road to Kilau Raya Jadi Puncak Kemeriahan Hari Jadi Pati",
+      "source": "Diskominfo Pati",
+      "pubDate": "Sun, 30 Aug 2026 07:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPR19OQjZ1cUcyTVdTazVpSFFmcXNab21FVHJMamktM05MT1FwdS1kRXY4OTZRaEhSMGd5QzQwcTAwYVVUNEphc3hIM1c1RUZBR3ZEVTBYMWdlbE91eGg3aWNXLTdyNjFmN0FBUndIVFVTT3dFSWRJejg3eVRGMFlPVDB2REt0OUk5eXJTUllSLTVZOXpO?oc=5",
+      "snippet": "Diskominfo Pati"
+    },
+    {
+      "title": "Pompanisasi Dukung Kebutuhan Air Sawah - Penanganan Kekeringan di Desa SInoman Kabupaten Pati",
+      "source": "Ditjen SDA",
+      "pubDate": "Thu, 05 Nov 2026 08:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPb1FJNm5wNEpXS3Aza0ZwY0NtbnJLWTA4eng2WXpzMzlXOVUtT2dTM0Iyc01hRkU0YXhNdnhwVVJJSXZiTkNnQ2s0UGFYZl8tcjFuYXozZ1VkTGZTUjZEcUVTVTF3Vi1JOVo3WkVBMG9MdzRjeWZBMTVUNlhRM2dTY3hfTnVOazRnc2dyaFZFQ1VuMjJRNmd4eXM0YjRVd3dqeUxyMnJPMUxZNGV1UDBJSWlXbHFrVk91azJTWjBsV2dMWUkybFVBQ0ZHRXB2WEZpc3RubEVpdlRTekpsbzdBSXVVcUZTN0o3Q3BIdFlR?oc=5",
+      "snippet": "Ditjen SDA"
+    },
+    {
+      "title": "Juara IFC U-17, Persib Pati Dibidik ke Level Internasional",
+      "source": "Diskominfo Pati",
+      "pubDate": "Mon, 12 Oct 2026 07:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPR0U0ZktIRXN3MUIwUVZjUTh5a2pDNjVTQm1mWmNaeXV2UXNrQzZYcWl5dGZyM09tMmtSX0tEMGVZdDNYbkFkNTNwZWtCSkZmc1ZKZTZYcl9wSXFuWVZTZ1NiWEQ5TTRjMUpvM0VxNGJKbnlUS281a3lQeHp6bUtMUW5HZ3hfVF91Rm0zSkd0eVhDV05o?oc=5",
+      "snippet": "Diskominfo Pati"
+    },
+    {
+      "title": "Rapat Forum SDI Bahas Renaksi Satu Data Indonesia Kabupaten Pati 2026-2029",
+      "source": "Diskominfo Pati",
+      "pubDate": "Wed, 14 Oct 2026 07:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNU0o4NmpKbGVaWFRfck5SM1EtUUlTT0N3VkxNcVA3NlA4LWg2QkdQaUVRZDFTQlp0VllSQi1lcUhybUxISk9MY3lHb00tNWh1Z0Y5aE54T1RkT0xoX25oSUpiVVkzbDFnTFZtejFKbXoteHRzbTQyaTR3RlQ5T1MzMkJ5RFRKcHFxREdpZHJfdV9VOVJu?oc=5",
+      "snippet": "Diskominfo Pati"
+    },
+    {
+      "title": "Pati Dibidik Investor, Chandra Minta Dukungan Ulama dan Santri",
+      "source": "Diskominfo Pati",
+      "pubDate": "Sun, 01 Nov 2026 07:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZDJ3VWNETjA5OV9CQUZ5amRQOUFlYzZOb3ZTVzFTYTFSX3kzTWNrQU11UC1HY0NONjhqWjVhdFJNZWlGT0JySG14ZkxHaGE1djBVelp1OGxURkpuR3BDYjFENnFKYlhqME5NNnJFc29hVDNCLUpDNm9NckM1ZjJrS1pjZmNnRkJHRGhXRXR2UmlFWEY3?oc=5",
+      "snippet": "Diskominfo Pati"
+    },
+    {
+      "title": "Surakarta, Kabupaten Cilacap, Kabupaten Pati, dan Sekitarnya Berpotensi Diguyur Hujan Lebat Disertai Petir Siang Ini, BMKG Terbitkan Peringatan Dini, Mulai Pukul 14.30 WIB",
+      "source": "Databoks",
+      "pubDate": "Wed, 25 Nov 2026 00:48:29 GMT",
+      "link": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxPai01R0JqVng5dmo3OWpUcjFISzFkdUprNDJyZl9pWXlEU01DTVNQVkh5MDc5VVRyTzNiLXZQb3AtU1RNTGhvSm5ESWtCdDdtenZySVZXd2ktOW1qT0pCVTMtUFR2YmxyMGNOLUdQN21oRVVKSy12Y0tfSC1lUzU0TEE4b3M3aXcxUEM5UzY3eGZiTC1jSzVJUXJRWG5YSEE0emVsMDVZbEptbFRKTGs5eUhBSVlUWnU1Z0M4T2FmVklhWmZYSmRyOWtSYkpCcmZqeVBJMHZSQmpaNWNFNWFiWXdlZHhlcWtDVEV1VHU2NzRCNVRyN1RRVWprUFdhel9peDFpRGxFUlVyUEJ4cVJxaTdzRVJtcTBZLV94b1JPRGFKNldRZzBBZUFCOGI0dU0zdlVWaGdEMlRtZmhwU040YVVHeG5XWlQ5dF9IaEtfV3dhRTFwbHc?oc=5",
+      "snippet": "Databoks"
+    },
+    {
+      "title": "Koramil 19/Gabus Bersama Warga Gelar Karya Bhakti, Bantu Korban Rumah Roboh Akibat Cuaca Ekstrem di Kabupaten Pati",
+      "source": "Bratapos.com",
+      "pubDate": "Fri, 04 Dec 2026 17:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQTjFrR3Z3U0VnN1NPMmg2MFNTaGV1WTExMlRHOFc2bjQtRjZ3SzAtTzViWkV5SjRERERJVFNMR1NJSTRRZFYwNll6cmdwZUFaS0JodzZrdnJ0YmNBVHNCT1hJVVBzUVoxck91NjBNZUQxbUZJX01CLWVnR0hTYmRnMEVNU0dhTUJWcC1ncWVmN0tOWmZ4S1JDZW4xZzRNenBPUTVIcndEZDM5ZTk5Ym1nbU4ySzgyT2llZmh3bTJtVXR6amhSVkZIQlFGZTJQNkdENGxlVDlJa0cwNHdCTUE?oc=5",
+      "snippet": "Bratapos.com"
+    },
+    {
+      "title": "Dari Doa Santri, Chandra Kawal Masa Depan Investasi Pati",
+      "source": "Humas Kabupaten Pati",
+      "pubDate": "Sat, 31 Oct 2026 17:10:49 GMT",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNd0VyYm5GeWRocFEtLWdQQUk3RlRXc1ozSDBDODEta3lwNmZmRjFPbW9FMDdxNVVncjZicTQ1T0NfRkxWVXNTUVIwcFd6NHFDSHRiY29YRWVQS2VzbnBwUE9DSWdha1lDbnBOZmlqbWI4NlpUYlY2NDY1aWJrUE9hNTh4LUlqc2dLdW9VR1hn?oc=5",
+      "snippet": "Humas Kabupaten Pati"
+    },
+    {
+      "title": "Chandra Pacu Kontingen Pati Lampaui Prestasi Porprov Sebelumnya",
+      "source": "Diskominfo Pati",
+      "pubDate": "Sat, 17 Oct 2026 07:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPWTJ5LXJCTGlxMzYxd1AyY1hqcldFcXhCQWtYS2E5bEIyZG9fS21NU0VVanBfeUZkMU9rM3c3NEpwLWhROUg5Z2l0RUQ3cmJzSUlTY1R6eEQ1X2pXV0pGY0xDa2JTNHE1YmZab0dMM0VRRVYyNXplZFl4UlRqUFJicWpjYldVYWF2Y3ZUQWVQS01xQV9H?oc=5",
+      "snippet": "Diskominfo Pati"
+    },
+    {
+      "title": "250 Talenta Ramaikan Putra Putri Budaya Kabupaten Pati",
+      "source": "Diskominfo Pati",
+      "pubDate": "Tue, 08 Sep 2026 07:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZFRRRGg3aFdIRmVlUVgtcExISkd5RVNKQVduOU5DVHRwX0ZZd2ZGMXJ6VjZQbDZCRmpZU0VRd2lCSlhmdUVZSGRoWjB5cklaQTNtOW8xMHh1aENwRWVfRHFKWG1WS3JaTEU2V01ScHEwZS1kcVVSZkhFcjFkWkRfMGpBeGFEaUlxUWJMb3R6eTdTY05F?oc=5",
+      "snippet": "Diskominfo Pati"
     }
   ]
 }
