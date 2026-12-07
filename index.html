@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Dolan Pati — Pantau Arus Lalu Lintas &amp; Info Warga Pati</title>
+  <title>Dolan Pati — Pantau Arus Lalu Lintas & Info Warga Pati</title>
   <meta name="description" content="Dolan Pati — Pantau Arus Lalu Lintas Kabupaten Pati, CCTV Ruang Publik, dan Berita Terkini Kabupaten Pati secara real-time." />
-  <meta name="keywords" content="Dolan Pati, CCTV Pati, ATCS Pati, Lalu Lintas Pati, Kabupaten Pati, Pati, InfoPati, PatiTerkini, BeritaPati" />
+  <meta name="keywords" content="Dolan Pati, CCTV Pati, ATCS Pati, Pati, InfoPati, PatiTerkini, BeritaPati, Kabupaten Pati, Lalu Lintas Pati" />
 
   <!-- Favicon Nusantara Dolan Pati -->
   <link id="appFavicon" rel="icon" type="image/png" href="logo.png" />
@@ -224,13 +224,11 @@
        ======================================================================== -->
   <div id="welcomePopupModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm transition-opacity duration-300">
     <div class="atcs-card w-full max-w-md rounded-2xl overflow-hidden relative shadow-2xl" style="transform: none;">
-      <!-- Progress Bar Hitung Mundur 15 Detik -->
       <div class="w-full h-1.5 bg-slate-200/30 overflow-hidden">
         <div id="welcomeProgressBar" class="h-full transition-all ease-linear" style="width: 100%; background-color: var(--brand-blue);"></div>
       </div>
 
       <div class="p-5 sm:p-6 space-y-4">
-        <!-- Header Pop-up -->
         <div class="flex items-start justify-between gap-3">
           <div class="flex items-center gap-3">
             <div id="welcomeLogoVector" class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden"></div>
@@ -251,7 +249,6 @@
           </button>
         </div>
 
-        <!-- Isi Informasi Fitur Website -->
         <div class="space-y-2 text-xs leading-relaxed" style="color: var(--text-sub);">
           <p>
             Website ini dirancang ringan dan cepat untuk membantu warga Kabupaten Pati memantau kondisi lapangan secara <em>real-time</em>:
@@ -263,16 +260,15 @@
             </li>
             <li class="flex items-center gap-2">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-500 flex-shrink-0"></span>
-              <span><strong>Berita Kabupaten Pati:</strong> Kabar terkini peristiwa &amp; informasi warga Pati.</span>
+              <span><strong>Berita Kabupaten Pati:</strong> Kabar terkini peristiwa & informasi warga Pati.</span>
             </li>
             <li class="flex items-center gap-2">
               <span class="w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0"></span>
-              <span><strong>Lalu Lintas &amp; Cuaca:</strong> Peta kepadatan jalan &amp; cuaca berbasis GPS.</span>
+              <span><strong>Lalu Lintas & Cuaca:</strong> Peta kepadatan jalan & cuaca berbasis GPS.</span>
             </li>
           </ul>
         </div>
 
-        <!-- Kotak Kredit Pembuat & Sumber Diskominfo -->
         <div class="p-3 rounded-xl border text-[11px] space-y-1" style="background-color: var(--bg-subtle); border-color: var(--border-line);">
           <div class="flex items-center justify-between">
             <span style="color: var(--text-sub);">Dikembangkan oleh:</span>
@@ -284,7 +280,6 @@
           </div>
         </div>
 
-        <!-- Tombol Tutup dengan Hitung Mundur -->
         <button id="btnCloseWelcomeMain" type="button" class="saas-primary-glow w-full py-2.5 rounded-full text-xs font-semibold text-white cursor-pointer hover:opacity-95 transition-opacity">
           Mulai Pantau (<span id="welcomeCountdownText">15</span>d)
         </button>
@@ -308,7 +303,7 @@
             </span>
           </div>
           <p class="text-[11px] truncate" style="color: var(--text-sub);">
-            Pantau Lalu Lintas &amp; Info Warga Pati
+            Pantau Lalu Lintas & Info Warga Pati
           </p>
         </div>
       </a>
@@ -363,7 +358,7 @@
     <section class="text-center max-w-2xl mx-auto pt-1 pb-1 space-y-2.5">
       <div class="saas-pill-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium" style="color: var(--text-sub);">
         <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
-        <span>Dolan Pati · Terhubung ke Jaringan CCTV &amp; Google Maps Traffic</span>
+        <span>Dolan Pati · Terhubung ke Jaringan CCTV & Google Maps Traffic</span>
       </div>
 
       <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.18]">
@@ -460,29 +455,29 @@
   </main>
 
   <!-- ========================================================================
-       2B. HALAMAN MENU: BERITA TERKINI KABUPATEN PATI (GOOGLE NEWS)
+       2B. HALAMAN MENU: BERITA TERKINI KABUPATEN PATI
        ======================================================================== -->
   <section id="newsSection" class="hidden relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-8 space-y-6">
     <div class="text-center max-w-2xl mx-auto pt-1 pb-1 space-y-2.5">
       <div class="saas-pill-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium" style="color: var(--text-sub);">
         <span class="w-2 h-2 rounded-full bg-blue-500 live-dot"></span>
-        <span>Google News Feed · Update Otomatis Harian · Kabupaten Pati</span>
+        <span>Berita Pati · InfoPati · PatiTerkini · BeritaPati</span>
       </div>
 
       <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.18]">
         <span class="block" style="color: var(--text-main);">Berita Kabupaten Pati</span>
-        <span class="block" style="color: var(--brand-blue);">Kabar Terkini &amp; Info Warga Pati</span>
+        <span class="block" style="color: var(--brand-blue);">Kabar Terkini & Info Warga Pati</span>
       </h1>
 
       <p class="text-xs sm:text-sm max-w-lg mx-auto leading-relaxed" style="color: var(--text-sub);">
-        Kumpulan berita terbaru seputar Kabupaten Pati—mulai dari pemerintahan, layanan publik, ekonomi, hingga lalu lintas yang diperbarui otomatis setiap hari dari Google News.
+        Kumpulan berita terbaru seputar Kabupaten Pati—mulai dari pemerintahan, layanan publik, ekonomi, hingga lalu lintas yang diperbarui otomatis setiap hari.
       </p>
     </div>
 
     <div id="newsDataNotice" class="hidden atcs-card rounded-2xl px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-600">MODE CADANGAN</span>
-        <span style="color: var(--text-sub);">Menampilkan ringkasan berita sementara. Klik tombol di samping untuk membuka indeks berita langsung di Google News.</span>
+        <span style="color: var(--text-sub);">Sedang menyinkronkan data dari <code class="font-mono font-semibold" style="color: var(--text-main);">berita-pati.json</code>. Klik Segarkan untuk memuat ulang.</span>
       </div>
       <a
         href="https://news.google.com/search?q=Kabupaten+Pati&hl=id&gl=ID&ceid=ID%3Aid"
@@ -503,7 +498,7 @@
           <input
             id="newsSearchInput"
             type="search"
-            placeholder="Cari berita Pati... (misal: Pemkab, Juwana, Pantura, Wisata)"
+            placeholder="Cari berita Pati, InfoPati, Juwana, Pantura..."
             class="w-full h-11 pl-10 pr-4 rounded-full border text-xs sm:text-sm outline-none transition-all"
             style="background-color: var(--bg-input); border-color: var(--border-line); color: var(--text-main); box-shadow: 0 0 0 3px var(--card-halo);"
           />
@@ -513,7 +508,7 @@
           type="button"
           class="h-11 px-4 rounded-full border text-xs font-semibold flex items-center gap-1.5 flex-shrink-0 cursor-pointer hover:opacity-85"
           style="background-color: var(--bg-card); border-color: var(--border-line); color: var(--text-main);"
-          title="Muat ulang berita terbaru Kabupaten Pati dari Google News"
+          title="Muat ulang berita terbaru Kabupaten Pati"
         >
           <svg id="newsRefreshIcon" class="w-3.5 h-3.5 transition-transform duration-300" style="color: var(--brand-blue);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
@@ -552,7 +547,7 @@
     <div class="atcs-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
       <div class="space-y-0.5">
         <div class="font-bold" style="color: var(--text-main);">Ingin melihat indeks berita lengkap Kabupaten Pati di Google News?</div>
-        <div id="newsLastUpdatedInfo" style="color: var(--text-sub);">Diperbarui otomatis setiap hari mengikuti artikel terbaru di Google News.</div>
+        <div id="newsLastUpdatedInfo" style="color: var(--text-sub);">Diperbarui otomatis setiap hari mengikuti artikel terbaru seputar Kabupaten Pati.</div>
       </div>
       <a
         href="https://news.google.com/search?q=Kabupaten+Pati&hl=id&gl=ID&ceid=ID%3Aid"
@@ -574,7 +569,7 @@
       <div id="footerLogoVector" class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden"></div>
       <div>
         <p class="font-semibold" style="color: var(--text-main);">
-          Dolan Pati — Pantau Arus Lalu Lintas &amp; Info Warga Pati
+          Dolan Pati — Pantau Arus Lalu Lintas & Info Warga Pati
         </p>
         <p class="text-[11px]">
           Oleh <strong>@dvthq</strong> · Sumber Data Resmi <strong>Diskominfo Kabupaten Pati</strong>
@@ -725,7 +720,7 @@
   <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs"></div>
 
   <!-- ========================================================================
-       LOGIKA APLIKASI: POP-UP AWAL, CCTV, GOOGLE MAPS TRAFFIC & JADWAL PLN
+       LOGIKA APLIKASI: POP-UP AWAL, CCTV, GOOGLE MAPS TRAFFIC & BERITA PATI
        ======================================================================== -->
   <script>
     (function () {
@@ -823,33 +818,33 @@
       ];
 
       const GOOGLE_NEWS_SEARCH_URL = "https://news.google.com/search?q=Kabupaten+Pati+OR+InfoPati+OR+PatiTerkini+OR+BeritaPati&hl=id&gl=ID&ceid=ID%3Aid";
-      const GOOGLE_NEWS_RSS_BASE = "https://news.google.com/rss/search?q=Kabupaten+Pati+OR+InfoPati+OR+PatiTerkini+OR+BeritaPati&hl=id&gl=ID&ceid=ID:id";
+      const GOOGLE_NEWS_RSS_BASE = "https://news.google.com/rss/search?q=%22Kabupaten+Pati%22+OR+%22Berita+Pati%22+OR+InfoPati+OR+PatiTerkini+OR+BeritaPati&hl=id&gl=ID&ceid=ID:id";
 
       const FALLBACK_NEWS_DATA = [
         {
           title: "Pemkab Pati Tingkatkan Layanan Publik Digital dan Infrastruktur Wilayah Kecamatan",
-          source: "Google News Pati",
+          source: "InfoPati",
           pubDate: new Date().toISOString(),
           link: GOOGLE_NEWS_SEARCH_URL,
           snippet: "Pemerintah Kabupaten Pati terus memperkuat kualitas pelayanan masyarakat serta percepatan pembangunan infrastruktur di berbagai kecamatan."
         },
         {
           title: "Pantauan Arus Lalu Lintas Jalur Pantura Pati–Juwana Terpantau Ramai Lancar",
-          source: "Google News Pati",
+          source: "PatiTerkini",
           pubDate: new Date(Date.now() - 3 * 3600000).toISOString(),
           link: GOOGLE_NEWS_SEARCH_URL,
           snippet: "Arus kendaraan logistik dan pribadi di koridor Pantura Timur Kabupaten Pati mengalir tertib dengan pengawasan petugas di lapangan."
         },
         {
           title: "Geliat Ekonomi Lokal dan Potensi UMKM di Kabupaten Pati Terus Berkembang",
-          source: "Google News Pati",
+          source: "BeritaPati",
           pubDate: new Date(Date.now() - 7 * 3600000).toISOString(),
           link: GOOGLE_NEWS_SEARCH_URL,
           snippet: "Pelaku usaha lokal di wilayah Pati Kota, Juwana, hingga Tayu mendapatkan dukungan pemasaran dan pembinaan berkelanjutan."
         },
         {
           title: "Info Cuaca dan Kesiapsiagaan Wilayah Pesisir serta Pegunungan Kendeng Kabupaten Pati",
-          source: "Google News Pati",
+          source: "InfoPati",
           pubDate: new Date(Date.now() - 12 * 3600000).toISOString(),
           link: GOOGLE_NEWS_SEARCH_URL,
           snippet: "Masyarakat Kabupaten Pati diimbau tetap memantau pembaruan prakiraan cuaca harian dan menjaga keselamatan saat beraktivitas."
@@ -1021,7 +1016,7 @@
       });
 
       /* =========================================================================
-         NAVIGASI ANTAR HALAMAN (KAMERA CCTV vs BERITA LALU LINTAS PATI)
+         NAVIGASI ANTAR HALAMAN (KAMERA CCTV vs BERITA KABUPATEN PATI)
          ========================================================================= */
       function switchMainPage(pageName) {
         state.activePage = pageName;
@@ -1054,7 +1049,7 @@
       }
 
       /* =========================================================================
-         FITUR BERITA TERKINI LALU LINTAS DI PATI (GOOGLE NEWS RSS)
+         FITUR BERITA TERKINI KABUPATEN PATI (MEMBACA BERITA-PATI.JSON)
          ========================================================================= */
       function stripHtmlTags(rawHtml) {
         if (!rawHtml) return "";
@@ -1065,16 +1060,17 @@
 
       function escapeHtml(text) {
         return String(text || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+          .replace(/&/g, "&")
+          .replace(/</g, "<")
+          .replace(/>/g, ">")
+          .replace(/"/g, """);
       }
 
       function formatNewsRelativeTime(dateStr) {
+        if (!dateStr) return "Terkini";
         try {
           const dt = new Date(dateStr);
-          if (Number.isNaN(dt.getTime())) return "Terkini";
+          if (Number.isNaN(dt.getTime())) return String(dateStr);
           const diffMs = Date.now() - dt.getTime();
           const diffMins = Math.floor(diffMs / 60000);
           if (diffMins >= 0 && diffMins < 60) {
@@ -1103,7 +1099,7 @@
           const rawTitle = (item.querySelector("title")?.textContent || "").trim();
           const sourceTag = (item.querySelector("source")?.textContent || "").trim();
           let cleanTitle = rawTitle;
-          let sourceName = sourceTag || "Google News";
+          let sourceName = sourceTag || "Berita Pati";
 
           const dashIdx = rawTitle.lastIndexOf(" - ");
           if (dashIdx > 10) {
@@ -1126,7 +1122,7 @@
             source: sourceName,
             pubDate,
             link,
-            snippet: snippet || "Klik untuk membaca berita lengkap seputar Kabupaten Pati di Google News.",
+            snippet: snippet || "Klik untuk membaca berita lengkap seputar Kabupaten Pati.",
           };
         });
       }
@@ -1144,7 +1140,6 @@
           { id: "pemkab", label: "Pemkab & Layanan" },
           { id: "lalulintas", label: "Lalu Lintas" },
           { id: "juwana", label: "Juwana & Pesisir" },
-          { id: "ekonomi", label: "Ekonomi & Warga" },
         ];
         container.innerHTML = "";
 
@@ -1182,22 +1177,14 @@
         const filtered = state.newsData.filter((item) => {
           const haystack = `${item.title} ${item.snippet} ${item.source}`.toLowerCase();
           if (topic !== "all") {
-            if (topic === "pati") {
-              if (!/\bpati\b/.test(haystack)) return false;
-            } else if (topic === "infopati") {
-              if (!/(infopati|info pati|kabupaten pati|warga pati)/.test(haystack)) return false;
-            } else if (topic === "patiterkini") {
-              if (!/(patiterkini|pati terkini|hari ini|terbaru|kabupaten pati)/.test(haystack)) return false;
-            } else if (topic === "beritapati") {
-              if (!/(beritapati|berita pati|kabar pati|kabupaten pati)/.test(haystack)) return false;
+            if (topic === "pati" || topic === "infopati" || topic === "patiterkini" || topic === "beritapati") {
+              if (!haystack.includes("pati")) return false;
             } else if (topic === "pemkab") {
               if (!/(pemkab|bupati|dinas|dprd|pemerintah|layanan|desa|kecamatan|infrastruktur)/.test(haystack)) return false;
             } else if (topic === "lalulintas") {
               if (!/(lalu lintas|lalulintas|macet|pantura|lingkar|jalan|kendaraan|laka|kecelakaan|polresta|satlantas)/.test(haystack)) return false;
             } else if (topic === "juwana") {
               if (!/(juwana|tayu|margoyoso|trangkil|wedarijaksa|pesisir|nelayan|pelabuhan|banjir)/.test(haystack)) return false;
-            } else if (topic === "ekonomi") {
-              if (!/(umkm|ekonomi|pasar|harga|pertanian|panen|wisata|budaya|warga|pendidikan|sekolah)/.test(haystack)) return false;
             } else if (!haystack.includes(topic)) {
               return false;
             }
@@ -1226,7 +1213,7 @@
                   <div class="flex items-center justify-between gap-2">
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="background-color: var(--bg-pill-soft); color: var(--text-pill-soft);">
                       <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--brand-blue);"></span>
-                      ${escapeHtml(item.source)}
+                      ${escapeHtml(item.source || "Berita Pati")}
                     </span>
                     <span class="text-[11px] font-medium flex-shrink-0" style="color: var(--text-sub);">
                       🕒 ${formatNewsRelativeTime(item.pubDate)}
@@ -1234,7 +1221,7 @@
                   </div>
 
                   <h2 class="font-display text-sm sm:text-base font-bold leading-snug line-clamp-2" style="color: var(--text-main);">
-                    <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="hover:underline">
+                    <a href="${escapeHtml(item.link || GOOGLE_NEWS_SEARCH_URL)}" target="_blank" rel="noopener noreferrer" class="hover:underline">
                       ${escapeHtml(item.title)}
                     </a>
                   </h2>
@@ -1245,9 +1232,9 @@
                 </div>
 
                 <div class="pt-2.5 border-t flex items-center justify-between gap-2" style="border-color: var(--border-line);">
-                  <span class="text-[11px]" style="color: var(--text-sub);">Google News · Kabupaten Pati</span>
+                  <span class="text-[11px]" style="color: var(--text-sub);">InfoPati · Kabupaten Pati</span>
                   <a
-                    href="${escapeHtml(item.link)}"
+                    href="${escapeHtml(item.link || GOOGLE_NEWS_SEARCH_URL)}"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="inline-flex items-center gap-1 text-xs font-semibold hover:underline"
@@ -1289,6 +1276,52 @@
         }
       }
 
+      async function fetchJsonClean(url, timeoutMs) {
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+        try {
+          const res = await fetch(url, {
+            cache: "no-store",
+            signal: controller ? controller.signal : undefined,
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const rawText = await res.text();
+          const cleanText = rawText.replace(/^\uFEFF/, "").trim();
+          return JSON.parse(cleanText);
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+
+      function normalizeNewsPayload(payload) {
+        if (!payload) return { articles: [], updatedAt: "" };
+        if (Array.isArray(payload)) {
+          return { articles: payload, updatedAt: "" };
+        }
+        const list = Array.isArray(payload.articles)
+          ? payload.articles
+          : Array.isArray(payload.items)
+          ? payload.items
+          : [];
+        return {
+          articles: list,
+          updatedAt: payload.updated_at || payload.updatedAt || "",
+        };
+      }
+
+      function getGitHubRawJsonUrl() {
+        try {
+          const host = window.location.hostname || "";
+          const pathParts = (window.location.pathname || "/").split("/").filter(Boolean);
+          if (host.endsWith(".github.io")) {
+            const owner = host.replace(".github.io", "");
+            const repo = pathParts[0] || "cctv-pati";
+            return `https://raw.githubusercontent.com/${owner}/${repo}/main/berita-pati.json?t=${Date.now()}`;
+          }
+        } catch (_) {}
+        return "";
+      }
+
       async function loadGoogleNewsPati(isManual) {
         const noticeEl = document.getElementById("newsDataNotice");
         const loadingEl = document.getElementById("newsLoadingState");
@@ -1299,39 +1332,34 @@
         if (listEl) listEl.classList.add("hidden");
 
         const todayKey = getWibDateKey();
-        const rssWithDailyStamp = `${GOOGLE_NEWS_RSS_BASE}&_day=${todayKey}&_t=${Date.now()}`;
         let fetchedItems = null;
+        let jsonUpdatedAt = "";
 
-        // 1. Sumber utama via rss2json API
-        try {
-          const api1 = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssWithDailyStamp)}`;
-          const data1 = await fetchWithTimeout(api1, 8000);
-          if (data1 && data1.status === "ok" && Array.isArray(data1.items) && data1.items.length > 0) {
-            fetchedItems = data1.items.map((it) => {
-              const rawTitle = (it.title || "").trim();
-              const dashIdx = rawTitle.lastIndexOf(" - ");
-              const cleanTitle = dashIdx > 10 ? rawTitle.slice(0, dashIdx).trim() : rawTitle;
-              const sourceName = dashIdx > 10 ? rawTitle.slice(dashIdx + 3).trim() : (it.author || "Google News");
-              let snippet = stripHtmlTags(it.description || it.content || "");
-              if (snippet.startsWith(cleanTitle)) {
-                snippet = snippet.slice(cleanTitle.length).replace(/^[\s\-–]+/, "").trim();
-              }
-              return {
-                title: cleanTitle,
-                source: sourceName,
-                pubDate: it.pubDate || "",
-                link: it.link || GOOGLE_NEWS_SEARCH_URL,
-                snippet: snippet || "Klik untuk membaca berita lengkap seputar Kabupaten Pati di Google News.",
-              };
-            });
-          }
-        } catch (_) {}
+        const candidateUrls = [
+          `./berita-pati.json?t=${Date.now()}`,
+          `berita-pati.json?t=${Date.now()}`,
+        ];
+        const rawGhUrl = getGitHubRawJsonUrl();
+        if (rawGhUrl) candidateUrls.push(rawGhUrl);
 
-        // 2. Cadangan via AllOrigins XML Proxy
+        for (const candidate of candidateUrls) {
+          try {
+            const rawJson = await fetchJsonClean(candidate, 6500);
+            const normalized = normalizeNewsPayload(rawJson);
+            if (normalized.articles.length > 0) {
+              fetchedItems = normalized.articles;
+              jsonUpdatedAt = normalized.updatedAt;
+              break;
+            }
+          } catch (_) {}
+        }
+
+        // Cadangan proxy jika file berita-pati.json belum bisa diakses
         if (!fetchedItems || fetchedItems.length === 0) {
+          const rssWithDailyStamp = `${GOOGLE_NEWS_RSS_BASE}&_day=${todayKey}&_t=${Date.now()}`;
           try {
             const api2 = `https://api.allorigins.win/get?url=${encodeURIComponent(rssWithDailyStamp)}`;
-            const data2 = await fetchWithTimeout(api2, 8000);
+            const data2 = await fetchWithTimeout(api2, 7000);
             if (data2 && data2.contents) {
               const parsed = parseGoogleNewsXml(data2.contents);
               if (parsed.length > 0) fetchedItems = parsed;
@@ -1343,21 +1371,36 @@
         if (listEl) listEl.classList.remove("hidden");
 
         state.newsLastFetchDay = todayKey;
-        if (updatedInfoEl) {
-          updatedInfoEl.textContent = `Sinkronisasi harian: ${getWibFullDateLabel()} (${getWibShort()}) · Diperbarui otomatis setiap hari dari Google News.`;
-        }
 
         if (fetchedItems && fetchedItems.length > 0) {
-          state.newsData = fetchedItems.sort((a, b) => {
-            const timeA = Date.parse(a.pubDate) || 0;
-            const timeB = Date.parse(b.pubDate) || 0;
-            return timeB - timeA;
-          });
+          state.newsData = fetchedItems
+            .filter((item) => item && item.title)
+            .map((item) => ({
+              title: String(item.title || "").trim(),
+              source: String(item.source || "Berita Pati").trim(),
+              pubDate: item.pubDate || "",
+              link: String(item.link || GOOGLE_NEWS_SEARCH_URL).trim(),
+              snippet: String(item.snippet || "Klik untuk membaca berita lengkap seputar Kabupaten Pati.").trim(),
+            }))
+            .sort((a, b) => {
+              const tA = Date.parse(a.pubDate) || 0;
+              const tB = Date.parse(b.pubDate) || 0;
+              return tB - tA;
+            });
+
           if (noticeEl) noticeEl.classList.add("hidden");
-          if (isManual) showToast("Berita terkini Kabupaten Pati dari Google News diperbarui");
+          if (updatedInfoEl) {
+            updatedInfoEl.textContent = jsonUpdatedAt
+              ? `Terakhir diperbarui otomatis: ${jsonUpdatedAt}`
+              : `Sinkronisasi harian: ${getWibFullDateLabel()} (${getWibShort()}) · InfoPati & BeritaPati.`;
+          }
+          if (isManual) showToast("Berita terkini Kabupaten Pati berhasil diperbarui");
         } else {
           state.newsData = FALLBACK_NEWS_DATA;
           if (noticeEl) noticeEl.classList.remove("hidden");
+          if (updatedInfoEl) {
+            updatedInfoEl.textContent = "Menampilkan berita cadangan sementara. Pastikan file berita-pati.json tersedia di branch utama.";
+          }
           if (isManual) showToast("Menampilkan data cadangan berita Kabupaten Pati");
         }
 
@@ -1551,7 +1594,7 @@
         if (locTitleEl) locTitleEl.textContent = labelName;
 
         try {
-          const url1 = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current_weather=true&hourly=relative_humidity_2m&timezone=auto`;
+          const url1 = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}¤t_weather=true&hourly=relative_humidity_2m&timezone=auto`;
           const data1 = await fetchWithTimeout(url1, 7000);
           if (data1 && data1.current_weather) {
             const cw = data1.current_weather;
@@ -1889,7 +1932,6 @@
         const binding = { timer: null, controller, hls: null };
         activeBindings.set(iframeHostEl || videoEl, binding);
 
-        // Jika stream berupa file HLS (.m3u8), putar via HLS.js / Video tag terlebih dahulu
         if (streamUrl.toLowerCase().includes(".m3u8") && videoEl) {
           let hlsResolved = false;
 
@@ -1910,7 +1952,6 @@
               try { binding.hls.destroy(); } catch (_) {}
               binding.hls = null;
             }
-            // Cadangan otomatis jika domain Badilag memblokir CORS pada .m3u8: buka via play.html
             const badilagMatch = streamUrl.match(/^(https?:\/\/[^/]+\/[^/]+)\/streams\/([^/.]+)\.m3u8/i);
             if (badilagMatch && iframeHostEl) {
               const fallbackWrapper = `${badilagMatch[1]}/play.html?name=${badilagMatch[2]}`;
@@ -1970,7 +2011,6 @@
           return;
         }
 
-        // Mode iframe untuk URL halaman player (.html / play.html)
         loadIframeWrapper(camId, streamUrl, iframeHostEl, videoEl, binding, { onLive, onError });
       }
 
@@ -2444,7 +2484,7 @@
         const layer = L.tileLayer(tileUrl, {
           subdomains: ["mt0", "mt1", "mt2", "mt3"],
           maxZoom: 20,
-          attribution: "Data peta &copy;2026 Google · Info lalu lintas real time",
+          attribution: "Data peta ©2026 Google · Info lalu lintas real time",
         });
 
         layer.on("tileerror", () => {
@@ -2453,7 +2493,7 @@
             state.trafficMapInstance.removeLayer(layer);
             state.trafficTileLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
               maxZoom: 19,
-              attribution: "&copy; OpenStreetMap contributors",
+              attribution: "© OpenStreetMap contributors",
             }).addTo(state.trafficMapInstance);
           }
         });
@@ -2740,7 +2780,7 @@
                   <div class="flex items-start gap-2 p-2 rounded-xl border" style="background-color: var(--bg-card); border-color: var(--border-line);">
                     <span class="w-3 h-3 rounded-full bg-[#F59E0B] flex-shrink-0 mt-0.5"></span>
                     <div>
-                      <div class="font-bold text-amber-600">Kuning / Oranye — Ramai &amp; Padat</div>
+                      <div class="font-bold text-amber-600">Kuning / Oranye — Ramai & Padat</div>
                       <div class="text-[10px]" style="color: var(--text-sub);">Volume kendaraan meningkat dan laju mulai melambat.</div>
                     </div>
                   </div>
@@ -2936,7 +2976,6 @@
 
         setInterval(() => fetchGpsRealtimeWeather(false), 5 * 60 * 1000);
 
-        // Cek pergantian hari WIB setiap menit & perbarui feed berita Google News otomatis setiap hari
         setInterval(() => {
           const currentDayKey = getWibDateKey();
           if (state.newsLastFetchDay && state.newsLastFetchDay !== currentDayKey) {
@@ -3049,7 +3088,7 @@
           const dlg = document.getElementById("infoDialogModal");
           if (dlg && !dlg.classList.contains("hidden")) closeDialog(false);
           const currentDayKey = getWibDateKey();
-          if (state.newsLastFetchDay !== currentDayKey) {
+          if (state.newsLastFetchDay !== currentDayKey || state.newsData === FALLBACK_NEWS_DATA) {
             loadGoogleNewsPati(false);
           }
           switchMainPage("berita");
@@ -3070,7 +3109,7 @@
           openDialog(
             "Informasi Dolan Pati",
             `
-              <p>Portal <strong>Dolan Pati</strong> dibuat oleh <strong>@dvthq</strong> dengan memadukan layer siaran CCTV publik resmi dari <strong>Diskominfo Kabupaten Pati</strong>, pemantauan kepadatan jalan real-time dari <strong>Google Maps Traffic</strong>, serta indeks <strong>Berita Terkini Kabupaten Pati</strong> yang diperbarui otomatis setiap hari dari <strong>Google News</strong>.</p>
+              <p>Portal <strong>Dolan Pati</strong> dibuat oleh <strong>@dvthq</strong> dengan memadukan layer siaran CCTV publik resmi dari <strong>Diskominfo Kabupaten Pati</strong>, pemantauan kepadatan jalan real-time dari <strong>Google Maps Traffic</strong>, serta indeks <strong>Berita Terkini Kabupaten Pati</strong> yang diperbarui otomatis setiap hari.</p>
               <div class="p-3 rounded-xl border space-y-1" style="border-color: var(--border-line);">
                 <div class="font-bold">Kontak Layanan Darurat Kabupaten Pati:</div>
                 <div>• Call Center Darurat Nasional: <strong>112</strong></div>
@@ -3134,6 +3173,13 @@
           } else {
             const reqFn = stage.requestFullscreen || stage.webkitRequestFullscreen;
             if (reqFn) reqFn.call(stage).catch(() => {});
+          }
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            if (state.modalCamId) closePlayerModal(false);
+            const dlg = document.getElementById("infoDialogModal");
+            if (dlg && !dlg.classList.contains("hidden")) closeDialog(false);
           }
         });
       }
