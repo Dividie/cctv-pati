@@ -212,6 +212,41 @@
     .gmaps-cctv-pin:hover {
       transform: scale(1.14);
     }
+
+    /* Styling khusus Mode Multi-View / Video Wall */
+    #multiViewOverlay {
+      background-color: #05070B;
+      color: #F8FAFC;
+    }
+    .mv-tile {
+      background-color: #0D1117;
+      border: 1.5px solid rgba(148, 163, 184, 0.16);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+    .mv-tile:hover,
+    .mv-tile.mv-active-focus {
+      border-color: #3B82F6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+    }
+    .mv-tile.mv-drag-over {
+      border-color: #10B981;
+      border-style: dashed;
+    }
+    .mv-grid-1x1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .mv-grid-2x2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .mv-grid-3x2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .mv-grid-3x3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mv-grid-4x3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .mv-grid-2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mv-grid-3x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mv-grid-3x3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .mv-grid-4x3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .mv-grid-3x2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .mv-grid-4x3 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body class="antialiased pb-24">
@@ -427,6 +462,20 @@
             <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
             <path d="M8 16H3v5"/>
           </svg>
+        </button>
+
+        <button
+          id="btnOpenMultiViewTop"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold border cursor-pointer transition-all hover:opacity-90 flex-shrink-0"
+          style="background-color: var(--bg-pill-soft); border-color: var(--border-strong); color: var(--text-pill-soft);"
+          title="Pantau beberapa kamera sekaligus dalam satu layar"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/>
+            <rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>
+          </svg>
+          <span class="hidden sm:inline">Multi-View</span>
         </button>
       </div>
     </div>
@@ -686,12 +735,143 @@
           </button>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btnOpenNearbyMultiView"
+            type="button"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold border cursor-pointer hover:opacity-90 inline-flex items-center gap-1.5"
+            style="background-color: var(--bg-pill-soft); border-color: var(--border-strong); color: var(--text-pill-soft);"
+            title="Buka kamera ini bersama kamera terdekat sekaligus"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/>
+              <rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>
+            </svg>
+            Buka dengan Kamera Terdekat
+          </button>
           <button id="btnModalReload" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-medium border cursor-pointer hover:opacity-80" style="border-color: var(--border-line);">
             Muat Ulang
           </button>
           <button id="btnFullscreen" type="button" class="saas-primary-glow px-4 py-1.5 rounded-full text-xs font-semibold text-white cursor-pointer">
             Layar Penuh
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       OVERLAY MULTI-VIEW / VIDEO WALL (BUKA DENGAN KAMERA TERDEKAT)
+       ======================================================================== -->
+  <div id="multiViewOverlay" class="fixed inset-0 z-50 hidden flex-col select-none">
+    <!-- Toolbar Atas Multi-View -->
+    <div class="px-3 py-2 border-b border-slate-800/90 bg-[#0B0F17] flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
+      <!-- Kiri: Counter & Pemilih Layout -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <span id="mvCounterBadge" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-100 text-[11px] font-bold tracking-wide flex-shrink-0">
+          0/12
+        </span>
+
+        <div class="flex items-center gap-1 border-l border-slate-700/80 pl-2" role="group" aria-label="Pilih Layout Grid">
+          <button type="button" data-mv-layout="1x1" class="mv-layout-btn p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer" title="Layout 1×1">
+            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="12" height="12" rx="1.5"/></svg>
+          </button>
+          <button type="button" data-mv-layout="2x2" class="mv-layout-btn p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer" title="Layout 2×2">
+            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor">
+              <rect x="1.5" y="1.5" width="5.8" height="5.8" rx="1"/><rect x="8.7" y="1.5" width="5.8" height="5.8" rx="1"/>
+              <rect x="1.5" y="8.7" width="5.8" height="5.8" rx="1"/><rect x="8.7" y="8.7" width="5.8" height="5.8" rx="1"/>
+            </svg>
+          </button>
+          <button type="button" data-mv-layout="3x2" class="mv-layout-btn p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer" title="Layout 3×2">
+            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor">
+              <rect x="1" y="2.5" width="4" height="4.8" rx="0.8"/><rect x="6" y="2.5" width="4" height="4.8" rx="0.8"/><rect x="11" y="2.5" width="4" height="4.8" rx="0.8"/>
+              <rect x="1" y="8.7" width="4" height="4.8" rx="0.8"/><rect x="6" y="8.7" width="4" height="4.8" rx="0.8"/><rect x="11" y="8.7" width="4" height="4.8" rx="0.8"/>
+            </svg>
+          </button>
+          <button type="button" data-mv-layout="3x3" class="mv-layout-btn p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer" title="Layout 3×3">
+            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor">
+              <rect x="1" y="1" width="3.8" height="3.8" rx="0.6"/><rect x="6.1" y="1" width="3.8" height="3.8" rx="0.6"/><rect x="11.2" y="1" width="3.8" height="3.8" rx="0.6"/>
+              <rect x="1" y="6.1" width="3.8" height="3.8" rx="0.6"/><rect x="6.1" y="6.1" width="3.8" height="3.8" rx="0.6"/><rect x="11.2" y="6.1" width="3.8" height="3.8" rx="0.6"/>
+              <rect x="1" y="11.2" width="3.8" height="3.8" rx="0.6"/><rect x="6.1" y="11.2" width="3.8" height="3.8" rx="0.6"/><rect x="11.2" y="11.2" width="3.8" height="3.8" rx="0.6"/>
+            </svg>
+          </button>
+          <button type="button" data-mv-layout="4x3" class="mv-layout-btn p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer" title="Layout 4×3 (Semua)">
+            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor">
+              <rect x="0.8" y="1.5" width="3" height="3.4" rx="0.5"/><rect x="4.6" y="1.5" width="3" height="3.4" rx="0.5"/><rect x="8.4" y="1.5" width="3" height="3.4" rx="0.5"/><rect x="12.2" y="1.5" width="3" height="3.4" rx="0.5"/>
+              <rect x="0.8" y="6.3" width="3" height="3.4" rx="0.5"/><rect x="4.6" y="6.3" width="3" height="3.4" rx="0.5"/><rect x="8.4" y="6.3" width="3" height="3.4" rx="0.5"/><rect x="12.2" y="6.3" width="3" height="3.4" rx="0.5"/>
+              <rect x="0.8" y="11.1" width="3" height="3.4" rx="0.5"/><rect x="4.6" y="11.1" width="3" height="3.4" rx="0.5"/><rect x="8.4" y="11.1" width="3" height="3.4" rx="0.5"/><rect x="12.2" y="11.1" width="3" height="3.4" rx="0.5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kanan: Pilih Kamera, Simpan Layout, Geser, Fullscreen, Share, Tutup -->
+      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar text-[11px] font-medium">
+        <button id="btnMvSelectCameras" type="button" class="px-2.5 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-100 inline-flex items-center gap-1.5 cursor-pointer flex-shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span>Pilih Kamera</span>
+        </button>
+        <button id="btnMvSaveLayout" type="button" class="px-2.5 py-1.5 rounded-md hover:bg-slate-800 text-slate-300 inline-flex items-center gap-1 cursor-pointer flex-shrink-0" title="Simpan kombinasi kamera & layout saat ini">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+          </svg>
+          <span class="hidden md:inline">Simpan Layout</span>
+        </button>
+        <button id="btnMvDragMode" type="button" class="px-2.5 py-1.5 rounded-md bg-slate-800/80 hover:bg-slate-700 text-slate-200 inline-flex items-center gap-1 cursor-pointer flex-shrink-0" title="Aktifkan mode geser untuk mengatur urutan kamera">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/>
+            <circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/>
+          </svg>
+          <span>Geser</span>
+        </button>
+        <button id="btnMvFullscreen" type="button" class="px-2.5 py-1.5 rounded-md hover:bg-slate-800 text-slate-300 inline-flex items-center gap-1 cursor-pointer flex-shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+          </svg>
+          <span class="hidden sm:inline">Layar Penuh</span>
+        </button>
+        <button id="btnMvShare" type="button" class="px-2.5 py-1.5 rounded-md hover:bg-slate-800 text-slate-300 inline-flex items-center gap-1 cursor-pointer flex-shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          <span class="hidden sm:inline">Share</span>
+        </button>
+        <button id="btnMvCloseAll" type="button" class="px-2.5 py-1.5 rounded-md hover:bg-rose-500/20 text-rose-400 inline-flex items-center gap-1 cursor-pointer flex-shrink-0 font-semibold">
+          <span>✕ Tutup Semua</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Area Grid Kamera Multi-View -->
+    <div id="multiViewGrid" class="flex-1 p-1.5 sm:p-2 grid gap-1.5 sm:gap-2 overflow-y-auto content-start mv-grid-2x2"></div>
+
+    <!-- Panel Drawer Pilih Kamera Kustom -->
+    <div id="mvPickerModal" class="hidden fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm items-center justify-center p-3">
+      <div class="w-full max-w-lg rounded-2xl bg-[#0F172A] border border-slate-700/80 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-white">Pilih Kamera Multi-View</h3>
+            <p class="text-[11px] text-slate-400">Centang kamera yang ingin ditampilkan langsung secara bersamaan.</p>
+          </div>
+          <button id="btnMvPickerClose" type="button" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
+        </div>
+
+        <div class="px-4 py-2.5 border-b border-slate-800 flex flex-wrap items-center gap-1.5 text-[11px]">
+          <button id="btnMvPickAll" type="button" class="px-2.5 py-1 rounded-full bg-blue-600/25 text-blue-300 border border-blue-500/40 font-semibold cursor-pointer hover:bg-blue-600/35">Pilih Semua (12)</button>
+          <button id="btnMvPickNearby4" type="button" class="px-2.5 py-1 rounded-full bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 font-semibold cursor-pointer hover:bg-emerald-600/30">4 Terdekat</button>
+          <button id="btnMvPickSaved" type="button" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-700 font-semibold cursor-pointer hover:bg-slate-700">Muat Tersimpan</button>
+          <button id="btnMvPickClear" type="button" class="px-2.5 py-1 rounded-full bg-rose-600/15 text-rose-300 border border-rose-500/30 font-semibold cursor-pointer hover:bg-rose-600/25">Kosongkan</button>
+        </div>
+
+        <div id="mvPickerList" class="p-3 overflow-y-auto space-y-1.5 flex-1"></div>
+
+        <div class="px-4 py-3 border-t border-slate-800 flex items-center justify-between gap-2 bg-[#0B0F17]">
+          <span id="mvPickerCount" class="text-xs text-slate-400">0 kamera dipilih</span>
+          <button id="btnMvPickerApply" type="button" class="px-4 py-1.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer">
+            Terapkan Kamera
           </button>
         </div>
       </div>
@@ -1023,6 +1203,11 @@
         trafficMarkersLayer: null,
         trafficResizeObserver: null,
         trafficTimers: [],
+        multiViewOpen: false,
+        multiViewIds: [],
+        multiViewLayout: "2x2",
+        multiViewDragMode: false,
+        multiViewOriginId: null,
       };
 
       CAMERAS.forEach((c) => {
@@ -2250,143 +2435,377 @@
       }
 
       /* =========================================================================
-         10. MODAL LALU LINTAS GOOGLE MAPS TRAFFIC, INFORMASI & INISIALISASI
+         6B. FITUR MULTI-VIEW / VIDEO WALL (BUKA DENGAN KAMERA TERDEKAT)
          ========================================================================= */
-      function getWibTimeParts() {
-        try {
-          const wibStr = new Date().toLocaleString("en-US", { timeZone: "Asia/Jakarta" });
-          const d = new Date(wibStr);
-          return {
-            hour: d.getHours(),
-            minute: d.getMinutes(),
-            day: d.getDay(),
-          };
-        } catch (_) {
-          const d = new Date();
-          return { hour: d.getHours(), minute: d.getMinutes(), day: d.getDay() };
+      function calcDistanceKm(lat1, lng1, lat2, lng2) {
+        const R = 6371;
+        const dLat = ((lat2 - lat1) * Math.PI) / 180;
+        const dLng = ((lng2 - lng1) * Math.PI) / 180;
+        const a =
+          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos((lat1 * Math.PI) / 180) *
+            Math.cos((lat2 * Math.PI) / 180) *
+            Math.sin(dLng / 2) *
+            Math.sin(dLng / 2);
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function getNearestCameraIds(originCamId, count) {
+        const origin = CAMERAS.find((c) => c.id === originCamId) || CAMERAS[0];
+        if (!origin) return [];
+        const sorted = [...CAMERAS].sort((a, b) => {
+          const da = calcDistanceKm(origin.lat, origin.lng, a.lat, a.lng);
+          const db = calcDistanceKm(origin.lat, origin.lng, b.lat, b.lng);
+          return da - db;
+        });
+        return sorted.slice(0, Math.min(count, CAMERAS.length)).map((c) => c.id);
+      }
+
+      function cleanupMultiViewFrames() {
+        document.querySelectorAll("#multiViewGrid .mv-tile").forEach((tile) => {
+          stopStreamMedia(tile.querySelector(".mv-frame-host"), tile.querySelector(".mv-video"));
+        });
+      }
+
+      function updateMultiViewToolbarUi() {
+        const counterEl = document.getElementById("mvCounterBadge");
+        if (counterEl) {
+          counterEl.textContent = `${state.multiViewIds.length}/${CAMERAS.length}`;
+        }
+
+        document.querySelectorAll(".mv-layout-btn").forEach((btn) => {
+          const isMatch = btn.getAttribute("data-mv-layout") === state.multiViewLayout;
+          btn.className = `mv-layout-btn p-1.5 rounded-md cursor-pointer transition-colors ${
+            isMatch
+              ? "bg-blue-600 text-white"
+              : "text-slate-400 hover:text-white hover:bg-slate-800"
+          }`;
+        });
+
+        const gridEl = document.getElementById("multiViewGrid");
+        if (gridEl) {
+          gridEl.classList.remove("mv-grid-1x1", "mv-grid-2x2", "mv-grid-3x2", "mv-grid-3x3", "mv-grid-4x3");
+          gridEl.classList.add(`mv-grid-${state.multiViewLayout}`);
+        }
+
+        const dragBtn = document.getElementById("btnMvDragMode");
+        if (dragBtn) {
+          dragBtn.className = state.multiViewDragMode
+            ? "px-2.5 py-1.5 rounded-md bg-blue-600 text-white inline-flex items-center gap-1 cursor-pointer flex-shrink-0 font-semibold"
+            : "px-2.5 py-1.5 rounded-md bg-slate-800/80 hover:bg-slate-700 text-slate-200 inline-flex items-center gap-1 cursor-pointer flex-shrink-0";
         }
       }
 
-      function getIntersectionTrafficDetail(cam) {
-        const { hour, minute, day } = getWibTimeParts();
-        const timeDecimal = hour + minute / 60;
-        const isWeekend = day === 0 || day === 6;
-        const isRaining = state.weatherState && state.weatherState.code >= 51;
+      function renderMultiViewGrid() {
+        cleanupMultiViewFrames();
+        updateMultiViewToolbarUi();
 
-        let level = "lancar";
-        let roadContext = "";
-        let conditionText = "";
-        let adviceText = "";
+        const gridEl = document.getElementById("multiViewGrid");
+        if (!gridEl) return;
+        gridEl.innerHTML = "";
 
-        if (cam.id === "pati-alun-1" || cam.id === "pati-alun-2") {
-          roadContext = "Kawasan pusat kota & Simpang Lima Alun-Alun Pati (pertemuan arus utama dalam kota).";
-          if ((timeDecimal >= 6.5 && timeDecimal <= 8.5) || (timeDecimal >= 15.5 && timeDecimal <= 18.0)) {
-            level = isRaining ? "padat" : "ramai";
-            conditionText = "Arus kendaraan di sekitar bundaran Alun-Alun terpantau ramai oleh aktivitas berangkat/pulang kerja dan sekolah.";
-            adviceText = "Kurangi kecepatan saat memasuki bundaran Simpang Lima dan perhatikan garis kuning/merah pada peta.";
-          } else if (isWeekend && timeDecimal >= 18.5 && timeDecimal <= 22.0) {
-            level = "padat";
-            conditionText = "Kawasan Alun-Alun Pati terpantau padat pengunjung malam akhir pekan dengan laju kendaraan melambat.";
-            adviceText = "Waspadai kendaraan keluar-masuk area parkir dan pejalan kaki di sekitar alun-alun.";
-          } else {
-            level = isRaining ? "ramai" : "lancar";
-            conditionText = isRaining
-              ? "Arus kendaraan mengalir cukup ramai dengan laju lebih hati-hati karena kondisi jalan basah."
-              : "Arus lalu lintas di sekitar Alun-Alun Pati terpantau lancar dari seluruh penjuru simpang.";
-            adviceText = "Kondisi jalan relatif lengang, tetap patuhi rambu dan batas kecepatan dalam kota.";
-          }
-        } else if (cam.id === "simpang-rsu-soewondo") {
-          roadContext = "Persimpangan Jl. Dr. Susanto – Jl. Tunggul Wulung (akses utama RSUD RAA Soewondo & jalur utara kota).";
-          if ((timeDecimal >= 7.0 && timeDecimal <= 13.0) || (timeDecimal >= 15.5 && timeDecimal <= 17.5)) {
-            level = isRaining ? "padat" : "ramai";
-            conditionText = "Volume kendaraan meningkat akibat aktivitas layanan rumah sakit, kendaraan antar-jemput, dan lalu lintas simpang.";
-            adviceText = "Beri prioritas bagi ambulans/kendaraan darurat dan waspadai antrean di lampu lalu lintas.";
-          } else {
-            level = isRaining ? "ramai" : "lancar";
-            conditionText = "Persimpangan depan RSUD RAA Soewondo terpantau lancar tanpa antrean berarti.";
-            adviceText = "Tetap waspada terhadap kendaraan yang keluar-masuk gerbang rumah sakit.";
-          }
-        } else if (cam.id === "pa-pati-parkir" || cam.id === "pa-pati-sidang" || cam.id === "pa-pati-3") {
-          roadContext = "Koridor Jl. Panglima Sudirman (jalur utama penghubung Pati Kota menuju arah Kudus).";
-          if ((timeDecimal >= 7.0 && timeDecimal <= 9.0) || (timeDecimal >= 16.0 && timeDecimal <= 18.0)) {
-            level = "ramai";
-            conditionText = "Arus komuter arah Pati–Kudus terpantau ramai mengalir di kedua lajur Jl. Panglima Sudirman.";
-            adviceText = "Jaga jarak aman antar kendaraan, terutama saat jam pulang kerja.";
-          } else {
-            level = "lancar";
-            conditionText = "Arus lalu lintas di koridor Jl. Panglima Sudirman terpantau lancar dan terkendali.";
-            adviceText = "Laju kendaraan normal, perhatikan kendaraan yang berputar arah.";
-          }
-        } else if (cam.id === "simpang-sokokulon" || cam.id === "simpang-widorokandang") {
-          roadContext = "Simpang Jalur Lingkar Selatan Pati (jalur utama logistik, truk angkutan barang, dan bus antar kota).";
-          if ((timeDecimal >= 6.5 && timeDecimal <= 8.5) || (timeDecimal >= 15.5 && timeDecimal <= 18.5)) {
-            level = isRaining ? "padat" : "ramai";
-            conditionText = "Persimpangan Jalur Lingkar Selatan didominasi kendaraan berat dan arus komuter dengan perlambatan ringan di simpang.";
-            adviceText = "Hindari menyalip di area persimpangan dan waspadai titik buta (blind spot) truk besar.";
-          } else {
-            level = "lancar";
-            conditionText = "Arus kendaraan berat maupun pribadi di Jalur Lingkar Selatan terpantau lancar mengalir.";
-            adviceText = "Tetap waspada di persimpangan sebidang dan perhatikan marka warna pada peta.";
-          }
-        } else if (cam.id === "jembatan-kali-juana") {
-          roadContext = "Jembatan Kali Juwana di Jalur Pantura Timur Pati–Rembang (koridor utama logistik & antar provinsi).";
-          if ((timeDecimal >= 6.5 && timeDecimal <= 9.0) || (timeDecimal >= 15.5 && timeDecimal <= 19.0)) {
-            level = isRaining ? "padat" : "ramai";
-            conditionText = "Arus kendaraan logistik, bus, dan komuter di ruas Jembatan Kali Juwana terpantau ramai mengalir.";
-            adviceText = "Jaga jarak aman, hindari menyalip di atas jembatan, dan pantau antrean dari arah Pati maupun Rembang.";
-          } else {
-            level = isRaining ? "ramai" : "lancar";
-            conditionText = isRaining
-              ? "Lalu lintas di Jembatan Kali Juwana terpantau ramai dengan laju lebih hati-hati akibat kondisi jalan basah."
-              : "Arus lalu lintas di ruas Jembatan Kali Juwana terpantau lancar dari kedua arah.";
-            adviceText = "Tetap patuhi batas kecepatan dan waspadai kendaraan berat di jalur Pantura.";
-          }
-        } else {
-          roadContext = "Kawasan Terminal Bus Sleko / Kembang Joyo (titik keluar-masuk bus, angkutan umum & pasar).";
-          if ((timeDecimal >= 6.0 && timeDecimal <= 9.5) || (timeDecimal >= 15.0 && timeDecimal <= 18.5)) {
-            level = isRaining ? "padat" : "ramai";
-            conditionText = "Aktivitas naik-turun penumpang dan manuver bus di sekitar Terminal Sleko membuat arus kendaraan cukup ramai.";
-            adviceText = "Kurangi kecepatan saat melintas depan pintu keluar terminal dan area Pasar Kembang Joyo.";
-          } else {
-            level = "lancar";
-            conditionText = "Arus lalu lintas di depan Terminal Bus Sleko terpantau lancar dan tertib.";
-            adviceText = "Perhatikan angkutan umum yang berhenti di bahu jalan.";
-          }
+        if (state.multiViewIds.length === 0) {
+          gridEl.innerHTML = `
+            <div class="col-span-full flex flex-col items-center justify-center py-24 text-center space-y-3">
+              <p class="text-sm font-semibold text-slate-200">Belum ada kamera dipilih</p>
+              <p class="text-xs text-slate-400">Klik tombol <strong>Pilih Kamera</strong> di kanan atas untuk menambahkan siaran CCTV.</p>
+              <button id="btnMvEmptyAdd" type="button" class="px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer">
+                + Pilih Kamera Sekarang
+              </button>
+            </div>
+          `;
+          const emptyBtn = document.getElementById("btnMvEmptyAdd");
+          if (emptyBtn) emptyBtn.addEventListener("click", openMultiViewPicker);
+          return;
         }
 
-        if (level === "padat") {
-          return {
-            level,
-            label: "Padat / Tersendat",
-            badgeClass: "bg-rose-500/15 text-rose-600",
-            dotClass: "bg-rose-500",
-            mapColorHint: "Ditandai garis oranye hingga merah pada peta",
-            roadContext,
-            conditionText,
-            adviceText,
+        let draggedIndex = null;
+
+        state.multiViewIds.forEach((camId, idx) => {
+          const cam = CAMERAS.find((c) => c.id === camId);
+          if (!cam) return;
+
+          const tile = document.createElement("div");
+          tile.className = `mv-tile relative aspect-video rounded-lg overflow-hidden group ${
+            state.multiViewDragMode ? "cursor-grab active:cursor-grabbing" : ""
+          }`;
+          tile.setAttribute("draggable", state.multiViewDragMode ? "true" : "false");
+          tile.dataset.mvIndex = String(idx);
+
+          tile.innerHTML = `
+            <video class="mv-video hidden w-full h-full object-cover bg-black pointer-events-none" autoplay muted playsinline></video>
+            <div class="mv-frame-host hidden w-full h-full pointer-events-none"></div>
+            <div class="mv-shield absolute inset-0 z-10 ${state.multiViewDragMode ? "cursor-grab" : "cursor-pointer"}"></div>
+
+            <!-- Nama Kamera Kiri Atas -->
+            <div class="absolute top-1.5 left-1.5 z-20 px-2 py-0.5 rounded bg-black/70 backdrop-blur-sm text-white text-[10px] sm:text-[11px] font-semibold truncate max-w-[70%] inline-flex items-center gap-1.5">
+              <span class="mv-live-dot w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+              <span class="truncate">${cam.name}</span>
+            </div>
+
+            <!-- Tombol Hapus Tile Kanan Atas -->
+            <div class="absolute top-1.5 right-1.5 z-20 flex items-center gap-1 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+              <button type="button" class="mv-btn-remove w-6 h-6 rounded bg-rose-600/90 hover:bg-rose-500 text-white flex items-center justify-center cursor-pointer" title="Hapus dari layar ini">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Tombol Kontrol Bawah -->
+            <div class="absolute bottom-1.5 right-1.5 z-20 flex items-center gap-1 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+              <button type="button" class="mv-btn-reload w-6 h-6 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center cursor-pointer" title="Muat ulang stream">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+                </svg>
+              </button>
+              <button type="button" class="mv-btn-expand w-6 h-6 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center cursor-pointer" title="Perbesar kamera ini">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Loading State -->
+            <div class="mv-loading absolute inset-0 z-[5] flex flex-col items-center justify-center bg-[#0D1117] gap-1.5">
+              <div class="w-5 h-5 rounded-full border-2 border-blue-400/25 border-t-blue-400 animate-spin"></div>
+              <span class="text-[10px] text-slate-400">Menghubungkan...</span>
+            </div>
+
+            <!-- Error State -->
+            <div class="mv-error hidden absolute inset-0 z-[5] flex flex-col items-center justify-center p-3 text-center bg-[#0D1117]">
+              <div class="w-10 h-10 opacity-85">${getCrossedCctvSvg()}</div>
+              <p class="mt-1.5 text-[11px] font-bold tracking-wide text-slate-300 uppercase">${cam.name}</p>
+              <p class="text-[10px] text-slate-500">Umpan tidak tersedia</p>
+            </div>
+
+            ${
+              state.multiViewDragMode
+                ? `<div class="absolute inset-0 z-15 pointer-events-none border-2 border-dashed border-blue-400/50 rounded-lg flex items-center justify-center bg-blue-950/20">
+                    <span class="px-2 py-0.5 rounded bg-blue-600/90 text-white text-[10px] font-semibold">Geser Posisi</span>
+                  </div>`
+                : ""
+            }
+          `;
+
+          const videoEl = tile.querySelector(".mv-video");
+          const frameHostEl = tile.querySelector(".mv-frame-host");
+          const loadEl = tile.querySelector(".mv-loading");
+          const errEl = tile.querySelector(".mv-error");
+          const dotEl = tile.querySelector(".mv-live-dot");
+
+          const initTileStream = () => {
+            startStreamMedia(cam.id, frameHostEl, videoEl, {
+              onLoading: () => {
+                videoEl.classList.add("hidden");
+                frameHostEl.classList.add("hidden");
+                errEl.classList.add("hidden");
+                loadEl.classList.remove("hidden");
+                dotEl.className = "mv-live-dot w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse";
+              },
+              onLive: (mode) => {
+                loadEl.classList.add("hidden");
+                errEl.classList.add("hidden");
+                if (mode === "video") {
+                  frameHostEl.classList.add("hidden");
+                  videoEl.classList.remove("hidden");
+                } else {
+                  videoEl.classList.add("hidden");
+                  frameHostEl.classList.remove("hidden");
+                }
+                dotEl.className = "mv-live-dot w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot";
+              },
+              onError: () => {
+                loadEl.classList.add("hidden");
+                videoEl.classList.add("hidden");
+                frameHostEl.classList.add("hidden");
+                errEl.classList.remove("hidden");
+                dotEl.className = "mv-live-dot w-1.5 h-1.5 rounded-full bg-rose-500";
+              },
+            });
           };
+
+          tile.querySelector(".mv-btn-remove").addEventListener("click", (e) => {
+            e.stopPropagation();
+            state.multiViewIds = state.multiViewIds.filter((id) => id !== cam.id);
+            renderMultiViewGrid();
+          });
+
+          tile.querySelector(".mv-btn-reload").addEventListener("click", (e) => {
+            e.stopPropagation();
+            initTileStream();
+          });
+
+          tile.querySelector(".mv-btn-expand").addEventListener("click", (e) => {
+            e.stopPropagation();
+            closeMultiView(true);
+            openPlayerModal(cam.id);
+          });
+
+          tile.querySelector(".mv-shield").addEventListener("click", () => {
+            if (!state.multiViewDragMode) {
+              closeMultiView(true);
+              openPlayerModal(cam.id);
+            }
+          });
+
+          if (state.multiViewDragMode) {
+            tile.addEventListener("dragstart", () => {
+              draggedIndex = idx;
+              tile.style.opacity = "0.5";
+            });
+            tile.addEventListener("dragend", () => {
+              tile.style.opacity = "";
+              document.querySelectorAll("#multiViewGrid .mv-tile").forEach((t) => t.classList.remove("mv-drag-over"));
+            });
+            tile.addEventListener("dragover", (e) => {
+              e.preventDefault();
+              tile.classList.add("mv-drag-over");
+            });
+            tile.addEventListener("dragleave", () => {
+              tile.classList.remove("mv-drag-over");
+            });
+            tile.addEventListener("drop", (e) => {
+              e.preventDefault();
+              tile.classList.remove("mv-drag-over");
+              if (draggedIndex === null || draggedIndex === idx) return;
+              const moved = state.multiViewIds.splice(draggedIndex, 1)[0];
+              state.multiViewIds.splice(idx, 0, moved);
+              draggedIndex = null;
+              renderMultiViewGrid();
+            });
+          }
+
+          gridEl.appendChild(tile);
+          initTileStream();
+        });
+      }
+
+      function openMultiView(camIds, layout, originId) {
+        if (state.modalCamId) closePlayerModal(true);
+        const dlg = document.getElementById("infoDialogModal");
+        if (dlg && !dlg.classList.contains("hidden")) closeDialog(true);
+
+        state.multiViewOpen = true;
+        state.multiViewOriginId = originId || camIds[0] || CAMERAS[0]?.id || null;
+        state.multiViewIds = Array.isArray(camIds) && camIds.length > 0 ? [...camIds] : getNearestCameraIds(state.multiViewOriginId, 4);
+        if (layout) state.multiViewLayout = layout;
+        state.multiViewDragMode = false;
+
+        pushSingleModalHistory();
+        const overlay = document.getElementById("multiViewOverlay");
+        overlay.classList.remove("hidden");
+        overlay.classList.add("flex");
+        document.body.style.overflow = "hidden";
+
+        renderMultiViewGrid();
+      }
+
+      function closeMultiView(keepHistory) {
+        cleanupMultiViewFrames();
+        state.multiViewOpen = false;
+        state.multiViewDragMode = false;
+        const picker = document.getElementById("mvPickerModal");
+        if (picker) {
+          picker.classList.add("hidden");
+          picker.classList.remove("flex");
         }
-        if (level === "ramai") {
-          return {
-            level,
-            label: "Ramai Mengalir",
-            badgeClass: "bg-amber-500/15 text-amber-600",
-            dotClass: "bg-amber-500",
-            mapColorHint: "Ditandai garis hijau hingga kuning pada peta",
-            roadContext,
-            conditionText,
-            adviceText,
-          };
+        const overlay = document.getElementById("multiViewOverlay");
+        if (overlay) {
+          overlay.classList.add("hidden");
+          overlay.classList.remove("flex");
         }
-        return {
-          level,
-          label: "Lancar",
-          badgeClass: "bg-emerald-500/15 text-emerald-600",
-          dotClass: "bg-emerald-500",
-          mapColorHint: "Ditandai garis hijau pada peta",
-          roadContext,
-          conditionText,
-          adviceText,
+        document.body.style.overflow = "";
+        if (!keepHistory) {
+          popSingleModalHistory(false);
+        }
+      }
+
+      function openMultiViewPicker() {
+        const picker = document.getElementById("mvPickerModal");
+        const listEl = document.getElementById("mvPickerList");
+        const countEl = document.getElementById("mvPickerCount");
+        if (!picker || !listEl) return;
+
+        let tempSelected = new Set(state.multiViewIds);
+
+        const renderList = () => {
+          listEl.innerHTML = "";
+          CAMERAS.forEach((cam) => {
+            const isChecked = tempSelected.has(cam.id);
+            const row = document.createElement("label");
+            row.className = `flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl border cursor-pointer transition-colors ${
+              isChecked
+                ? "bg-blue-600/15 border-blue-500/50 text-white"
+                : "bg-slate-800/40 border-slate-700/60 text-slate-300 hover:bg-slate-800/70"
+            }`;
+            row.innerHTML = `
+              <div class="flex items-center gap-2.5 min-w-0">
+                <input type="checkbox" class="w-4 h-4 accent-blue-500 rounded cursor-pointer flex-shrink-0" ${isChecked ? "checked" : ""} />
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold truncate">${cam.name}</div>
+                  <div class="text-[10px] text-slate-400 truncate">${cam.district} · ${cam.address}</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full flex-shrink-0 ${
+                state.camStatus[cam.id] === "live"
+                  ? "bg-emerald-500/20 text-emerald-400"
+                  : "bg-slate-700/80 text-slate-400"
+              }">${state.camStatus[cam.id] === "live" ? "LIVE" : "CCTV"}</span>
+            `;
+            row.querySelector("input").addEventListener("change", (e) => {
+              if (e.target.checked) tempSelected.add(cam.id);
+              else tempSelected.delete(cam.id);
+              renderList();
+            });
+            listEl.appendChild(row);
+          });
+          if (countEl) countEl.textContent = `${tempSelected.size} kamera dipilih`;
+        };
+
+        renderList();
+        picker.classList.remove("hidden");
+        picker.classList.add("flex");
+
+        document.getElementById("btnMvPickAll").onclick = () => {
+          tempSelected = new Set(CAMERAS.map((c) => c.id));
+          renderList();
+        };
+        document.getElementById("btnMvPickNearby4").onclick = () => {
+          tempSelected = new Set(getNearestCameraIds(state.multiViewOriginId || CAMERAS[0].id, 4));
+          renderList();
+        };
+        document.getElementById("btnMvPickClear").onclick = () => {
+          tempSelected.clear();
+          renderList();
+        };
+        document.getElementById("btnMvPickSaved").onclick = () => {
+          try {
+            const raw = localStorage.getItem("dolan_pati_mv_layout_v1");
+            if (!raw) {
+              showToast("Belum ada layout tersimpan");
+              return;
+            }
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.ids) && parsed.ids.length > 0) {
+              tempSelected = new Set(parsed.ids.filter((id) => CAMERAS.some((c) => c.id === id)));
+              if (parsed.layout) state.multiViewLayout = parsed.layout;
+              renderList();
+              showToast("Layout tersimpan dimuat");
+            }
+          } catch (_) {
+            showToast("Gagal memuat layout tersimpan");
+          }
+        };
+        document.getElementById("btnMvPickerApply").onclick = () => {
+          state.multiViewIds = Array.from(tempSelected);
+          picker.classList.add("hidden");
+          picker.classList.remove("flex");
+          renderMultiViewGrid();
+        };
+        document.getElementById("btnMvPickerClose").onclick = () => {
+          picker.classList.add("hidden");
+          picker.classList.remove("flex");
         };
       }
 
@@ -2941,6 +3360,7 @@
         window.addEventListener("popstate", () => {
           if (hasModalHistoryEntry) {
             hasModalHistoryEntry = false;
+            if (state.multiViewOpen) closeMultiView(true);
             if (state.modalCamId) closePlayerModal(true);
             const dlg = document.getElementById("infoDialogModal");
             if (dlg && !dlg.classList.contains("hidden")) closeDialog(true);
@@ -3158,6 +3578,100 @@
             if (reqFn) reqFn.call(stage).catch(() => {});
           }
         });
+
+        /* Event Listeners Fitur Multi-View / Buka dengan Kamera Terdekat */
+        const btnOpenMultiViewTop = document.getElementById("btnOpenMultiViewTop");
+        if (btnOpenMultiViewTop) {
+          btnOpenMultiViewTop.addEventListener("click", () => {
+            openMultiView(getNearestCameraIds(CAMERAS[0].id, 4), "2x2", CAMERAS[0].id);
+          });
+        }
+
+        const btnOpenNearbyMultiView = document.getElementById("btnOpenNearbyMultiView");
+        if (btnOpenNearbyMultiView) {
+          btnOpenNearbyMultiView.addEventListener("click", () => {
+            const originId = state.modalCamId || CAMERAS[0].id;
+            const nearbyIds = getNearestCameraIds(originId, 4);
+            openMultiView(nearbyIds, "2x2", originId);
+          });
+        }
+
+        document.querySelectorAll(".mv-layout-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.multiViewLayout = btn.getAttribute("data-mv-layout");
+            updateMultiViewToolbarUi();
+          });
+        });
+
+        document.getElementById("btnMvSelectCameras").addEventListener("click", openMultiViewPicker);
+
+        document.getElementById("btnMvSaveLayout").addEventListener("click", () => {
+          try {
+            localStorage.setItem(
+              "dolan_pati_mv_layout_v1",
+              JSON.stringify({ ids: state.multiViewIds, layout: state.multiViewLayout })
+            );
+            showToast("Layout Multi-View berhasil disimpan");
+          } catch (_) {
+            showToast("Gagal menyimpan layout ke browser");
+          }
+        });
+
+        document.getElementById("btnMvDragMode").addEventListener("click", () => {
+          state.multiViewDragMode = !state.multiViewDragMode;
+          renderMultiViewGrid();
+          showToast(state.multiViewDragMode ? "Mode Geser aktif — seret kamera untuk ubah urutan" : "Mode Geser dinonaktifkan");
+        });
+
+        document.getElementById("btnMvFullscreen").addEventListener("click", () => {
+          const overlay = document.getElementById("multiViewOverlay");
+          if (!overlay) return;
+          const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+          if (fsEl) {
+            const exitFn = document.exitFullscreen || document.webkitExitFullscreen;
+            if (exitFn) exitFn.call(document).catch(() => {});
+          } else {
+            const reqFn = overlay.requestFullscreen || overlay.webkitRequestFullscreen;
+            if (reqFn) reqFn.call(overlay).catch(() => {});
+          }
+        });
+
+        document.getElementById("btnMvShare").addEventListener("click", () => {
+          const base = `${window.location.origin}${window.location.pathname}`;
+          const shareUrl = `${base}?multiview=${encodeURIComponent(state.multiViewIds.join(","))}&layout=${encodeURIComponent(state.multiViewLayout)}`;
+          const tempInput = document.createElement("input");
+          tempInput.value = shareUrl;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand("copy");
+            showToast("Tautan Multi-View berhasil disalin");
+          } catch (_) {
+            showToast("Salin tautan dari bilah alamat browser");
+          }
+          tempInput.remove();
+        });
+
+        document.getElementById("btnMvCloseAll").addEventListener("click", () => closeMultiView(false));
+
+        // Auto-buka Multi-View jika URL memiliki parameter ?multiview=id1,id2&layout=2x2
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const mvParam = params.get("multiview");
+          if (mvParam) {
+            const validIds = mvParam
+              .split(",")
+              .map((s) => s.trim())
+              .filter((id) => CAMERAS.some((c) => c.id === id));
+            const layoutParam = params.get("layout");
+            const validLayouts = ["1x1", "2x2", "3x2", "3x3", "4x3"];
+            if (validIds.length > 0) {
+              setTimeout(() => {
+                openMultiView(validIds, validLayouts.includes(layoutParam) ? layoutParam : "2x2", validIds[0]);
+              }, 200);
+            }
+          }
+        } catch (_) {}
       }
 
       if (document.readyState === "loading") {
