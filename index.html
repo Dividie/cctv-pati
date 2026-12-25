@@ -181,6 +181,26 @@
       scrollbar-width: none;
     }
 
+    /* Hilangkan scrollbar pada iframe CCTV di thumbnail & modal player */
+    .cam-frame-host,
+    #modalIframeHost {
+      overflow: hidden;
+    }
+    .cam-frame-host iframe,
+    #modalIframeHost iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      overflow: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .cam-frame-host iframe::-webkit-scrollbar,
+    #modalIframeHost iframe::-webkit-scrollbar {
+      display: none;
+    }
+
     #gmapsTrafficMap {
       width: 100%;
       height: 360px;
@@ -1487,49 +1507,82 @@
       function getIntersectionTrafficDetail(cam) {
         const { hour } = getWibTimeParts();
         const isPeakMorning = hour >= 6 && hour < 9;
-        const isPeakAfternoon = hour >= 15 && hour < 19;
+        const isPeakAfternoon = hour >= 16 && hour < 19;
+        const isMidday = hour >= 11 && hour < 14;
         const isRaining = state.weatherState && state.weatherState.code >= 51;
         const id = cam && cam.id ? cam.id : "";
 
         let roadContext = "Ruas jalan perkotaan / penghubung utama Kabupaten Pati.";
+        // Bobot keramaian berdasarkan karakteristik tiap ruas (0 = lengang/sekunder, 1 = sedang, 2 = titik sibuk utama)
+        let congestionWeight = 1;
+
         if (id.includes("alun")) {
           roadContext = "Pusat aktivitas warga, perkantoran, dan persimpangan utama Simpang Lima Pati.";
+          congestionWeight = 2;
         } else if (id.includes("soewondo")) {
           roadContext = "Akses utama layanan kesehatan RSUD RAA Soewondo dengan mobilitas tinggi.";
+          congestionWeight = 2;
         } else if (id.includes("juana")) {
           roadContext = "Koridor Jalur Pantura Timur penghubung Pati–Rembang di atas Jembatan Kali Juwana.";
+          congestionWeight = 2;
         } else if (id.includes("pa-pati")) {
           roadContext = "Kawasan pelayanan publik Jl. Panglima Sudirman di pusat Kota Pati.";
+          congestionWeight = 0;
         } else if (id.includes("sokokulon") || id.includes("widorokandang")) {
           roadContext = "Jalur Lingkar Selatan Pati yang didominasi kendaraan logistik dan arus antar-kota.";
+          congestionWeight = 1;
         } else if (id.includes("sleko")) {
           roadContext = "Area keluar-masuk angkutan umum dan bus antar-kota Terminal Kembang Joyo / Sleko.";
+          congestionWeight = 1;
         }
 
-        if (isPeakMorning || isPeakAfternoon) {
+        // Skor estimasi berdasarkan jam, bobot ruas, dan cuaca
+        let score = 0;
+        if (isPeakMorning || isPeakAfternoon) score += 2;
+        else if (isMidday) score += 1;
+
+        if (isRaining) score += 1;
+        score += congestionWeight;
+
+        // Untuk kondisi sore/pagi saat hujan, hanya titik sibuk utama (score >= 5) yang ditandai Padat
+        if (score >= 5) {
           return {
-            label: isRaining ? "PADAT" : "RAMAI LANCAR",
-            badgeClass: isRaining ? "bg-rose-500/15 text-rose-600" : "bg-amber-500/15 text-amber-600",
-            dotClass: isRaining ? "bg-rose-500" : "bg-amber-500",
+            label: "EST. PADAT",
+            badgeClass: "bg-rose-500/15 text-rose-600",
+            dotClass: "bg-rose-500",
             conditionText: isRaining
-              ? "Volume kendaraan meningkat di jam sibuk dan laju melambat akibat hujan."
-              : "Arus kendaraan meningkat pada jam sibuk namun masih tetap bergerak.",
+              ? "Estimasi volume kendaraan meningkat di jam sibuk dan laju melambat akibat hujan."
+              : "Estimasi arus kendaraan cukup padat pada jam sibuk di titik simpang utama ini.",
             roadContext,
-            adviceText: "Jaga jarak aman dan perhatikan antrean di simpang bersinyal.",
-            mapColorHint: isRaining ? "dominan kuning–merah pada jam sibuk" : "dominan hijau–kuning pada jam sibuk",
+            adviceText: "Cek garis warna real-time di peta Google Maps di atas, serta jaga jarak aman.",
+            mapColorHint: "pantau indikator warna peta (kuning/merah)",
+          };
+        }
+
+        if (score >= 3) {
+          return {
+            label: "EST. RAMAI LANCAR",
+            badgeClass: "bg-amber-500/15 text-amber-600",
+            dotClass: "bg-amber-500",
+            conditionText: isRaining
+              ? "Arus kendaraan relatif terkendali, pengendara cenderung melambat karena kondisi cuaca."
+              : "Estimasi arus kendaraan cukup ramai namun tetap bergerak lancar.",
+            roadContext,
+            adviceText: isRaining
+              ? "Kurangi kecepatan di jalan basah dan nyalakan lampu utama."
+              : "Perhatikan antrean di simpang bersinyal dan patuhi rambu.",
+            mapColorHint: "dominan hijau–kuning pada peta",
           };
         }
 
         return {
-          label: isRaining ? "RAMAI LANCAR" : "LANCAR",
-          badgeClass: isRaining ? "bg-amber-500/15 text-amber-600" : "bg-emerald-500/15 text-emerald-600",
-          dotClass: isRaining ? "bg-amber-500" : "bg-emerald-500",
-          conditionText: isRaining
-            ? "Arus kendaraan relatif terkendali, pengendara melambat karena kondisi cuaca."
-            : "Arus lalu lintas terpantau lancar tanpa hambatan berarti.",
+          label: "EST. LANCAR",
+          badgeClass: "bg-emerald-500/15 text-emerald-600",
+          dotClass: "bg-emerald-500",
+          conditionText: "Arus lalu lintas diperkirakan lancar tanpa hambatan berarti.",
           roadContext,
-          adviceText: isRaining ? "Kurangi kecepatan di jalan basah dan nyalakan lampu utama." : "Tetap patuhi rambu lalu lintas dan batas kecepatan.",
-          mapColorHint: isRaining ? "dominan hijau–kuning" : "dominan hijau",
+          adviceText: "Tetap patuhi rambu lalu lintas dan batas kecepatan.",
+          mapColorHint: "dominan hijau pada peta",
         };
       }
 
@@ -1923,7 +1976,9 @@
           iframeHostEl.innerHTML = "";
           const iframe = document.createElement("iframe");
           iframe.src = wrapperUrl;
-          iframe.className = "w-full h-full border-0 bg-black";
+          iframe.className = "w-full h-full border-0 bg-black block overflow-hidden";
+          iframe.setAttribute("scrolling", "no");
+          iframe.style.overflow = "hidden";
           iframe.setAttribute("allow", "fullscreen; encrypted-media; picture-in-picture");
           iframe.setAttribute("allowfullscreen", "");
           iframe.setAttribute("loading", "eager");
