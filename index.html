@@ -1647,6 +1647,77 @@
         }
       }
 
+      function getWibTimeParts() {
+        try {
+          const fmt = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Jakarta",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false,
+          });
+          const parts = fmt.formatToParts(new Date());
+          const getNum = (type) => Number(parts.find((p) => p.type === type)?.value || 0);
+          return {
+            hour: getNum("hour") % 24,
+            minute: getNum("minute"),
+            second: getNum("second"),
+          };
+        } catch (_) {
+          const d = new Date();
+          return { hour: d.getHours(), minute: d.getMinutes(), second: d.getSeconds() };
+        }
+      }
+
+      function getIntersectionTrafficDetail(cam) {
+        const { hour } = getWibTimeParts();
+        const isPeakMorning = hour >= 6 && hour < 9;
+        const isPeakAfternoon = hour >= 15 && hour < 19;
+        const isRaining = state.weatherState && state.weatherState.code >= 51;
+        const id = cam && cam.id ? cam.id : "";
+
+        let roadContext = "Ruas jalan perkotaan / penghubung utama Kabupaten Pati.";
+        if (id.includes("alun")) {
+          roadContext = "Pusat aktivitas warga, perkantoran, dan persimpangan utama Simpang Lima Pati.";
+        } else if (id.includes("soewondo")) {
+          roadContext = "Akses utama layanan kesehatan RSUD RAA Soewondo dengan mobilitas tinggi.";
+        } else if (id.includes("juana")) {
+          roadContext = "Koridor Jalur Pantura Timur penghubung Pati–Rembang di atas Jembatan Kali Juwana.";
+        } else if (id.includes("pa-pati")) {
+          roadContext = "Kawasan pelayanan publik Jl. Panglima Sudirman di pusat Kota Pati.";
+        } else if (id.includes("sokokulon") || id.includes("widorokandang")) {
+          roadContext = "Jalur Lingkar Selatan Pati yang didominasi kendaraan logistik dan arus antar-kota.";
+        } else if (id.includes("sleko")) {
+          roadContext = "Area keluar-masuk angkutan umum dan bus antar-kota Terminal Kembang Joyo / Sleko.";
+        }
+
+        if (isPeakMorning || isPeakAfternoon) {
+          return {
+            label: isRaining ? "PADAT" : "RAMAI LANCAR",
+            badgeClass: isRaining ? "bg-rose-500/15 text-rose-600" : "bg-amber-500/15 text-amber-600",
+            dotClass: isRaining ? "bg-rose-500" : "bg-amber-500",
+            conditionText: isRaining
+              ? "Volume kendaraan meningkat di jam sibuk dan laju melambat akibat hujan."
+              : "Arus kendaraan meningkat pada jam sibuk namun masih tetap bergerak.",
+            roadContext,
+            adviceText: "Jaga jarak aman dan perhatikan antrean di simpang bersinyal.",
+            mapColorHint: isRaining ? "dominan kuning–merah pada jam sibuk" : "dominan hijau–kuning pada jam sibuk",
+          };
+        }
+
+        return {
+          label: isRaining ? "RAMAI LANCAR" : "LANCAR",
+          badgeClass: isRaining ? "bg-amber-500/15 text-amber-600" : "bg-emerald-500/15 text-emerald-600",
+          dotClass: isRaining ? "bg-amber-500" : "bg-emerald-500",
+          conditionText: isRaining
+            ? "Arus kendaraan relatif terkendali, pengendara melambat karena kondisi cuaca."
+            : "Arus lalu lintas terpantau lancar tanpa hambatan berarti.",
+          roadContext,
+          adviceText: isRaining ? "Kurangi kecepatan di jalan basah dan nyalakan lampu utama." : "Tetap patuhi rambu lalu lintas dan batas kecepatan.",
+          mapColorHint: isRaining ? "dominan hijau–kuning" : "dominan hijau",
+        };
+      }
+
       function getCrossedCctvSvg() {
         return `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect x="8" y="8" width="48" height="48" rx="14" fill="rgba(244, 63, 94, 0.12)" stroke="rgba(244, 63, 94, 0.35)" stroke-width="1.5"/>
@@ -2013,58 +2084,77 @@
           if (onError) onError();
         };
 
+        // Timeout dipercepat & tetap menampilkan iframe jika sudah termuat
         binding.timer = setTimeout(() => {
-          if (!iframeLoaded) {
-            markError();
-          } else if (healthConfirmed) {
+          if (healthConfirmed) {
             markLive();
           } else {
             markError();
           }
-        }, 15000);
+        }, 6000);
 
-        checkWrapperStreamHealth(wrapperUrl, binding.controller ? binding.controller.signal : undefined).then((isHealthy) => {
-          if (resolved) {
-            if (!isHealthy) {
-              resolved = false;
+        // Cek kesehatan stream di latar belakang tanpa menahan tampilan autoplay
+        checkWrapperStreamHealth(wrapperUrl, binding.controller ? binding.controller.signal : undefined)
+          .then((isHealthy) => {
+            if (resolved) return;
+            healthConfirmed = Boolean(isHealthy);
+            if (!healthConfirmed) {
               markError();
+            } else if (iframeLoaded) {
+              markLive();
             }
-            return;
-          }
-          healthConfirmed = isHealthy;
-          if (!isHealthy) {
+          })
+          .catch(() => {
+            // Abaikan error pengecekan latar belakang agar iframe tetap dapat dicoba
+          });
+
+        try {
+          iframeHostEl.innerHTML = "";
+          const iframe = document.createElement("iframe");
+          iframe.src = wrapperUrl;
+          iframe.className = "w-full h-full border-0 bg-black";
+          iframe.setAttribute("allow", "autoplay; fullscreen; encrypted-media; picture-in-picture");
+          iframe.setAttribute("allowfullscreen", "");
+          iframe.setAttribute("loading", "eager");
+          iframe.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+
+          iframe.onload = () => {
+            iframeLoaded = true;
+            if (healthConfirmed) {
+              markLive();
+            }
+          };
+
+          iframe.onerror = () => {
             markError();
-          } else if (iframeLoaded) {
-            markLive();
-          }
-        });
+          };
 
-        const freshIframe = document.createElement("iframe");
-        freshIframe.className = "w-full h-full border-0";
-        freshIframe.setAttribute("scrolling", "no");
-        freshIframe.setAttribute("allow", "autoplay; fullscreen");
-        freshIframe.setAttribute("allowfullscreen", "");
-        freshIframe.setAttribute("referrerpolicy", "no-referrer");
-
-        freshIframe.onload = () => {
-          iframeLoaded = true;
-          if (!healthConfirmed) {
-            markError();
-          } else {
-            setTimeout(() => {
-              if (!resolved && healthConfirmed) {
-                markLive();
-              }
-            }, 900);
-          }
-        };
-
-        freshIframe.onerror = () => {
+          iframeHostEl.appendChild(iframe);
+        } catch (_) {
           markError();
-        };
+        }
+      }
 
-        freshIframe.src = wrapperUrl;
-        iframeHostEl.appendChild(freshIframe);
+      function getHlsCandidateUrls(streamUrl) {
+        if (!streamUrl) return [];
+        const lower = streamUrl.toLowerCase();
+        if (lower.includes(".m3u8")) {
+          return [streamUrl];
+        }
+        try {
+          const parsed = new URL(streamUrl);
+          if (parsed.hostname.includes("patikab.go.id")) {
+            const uuidMatch = parsed.pathname.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.html$/i);
+            if (uuidMatch && uuidMatch[1]) {
+              const streamUuid = uuidMatch[1];
+              return [
+                `${parsed.origin}/memfs/${streamUuid}.m3u8`,
+                `${parsed.origin}/${streamUuid}.m3u8`,
+              ];
+            }
+          }
+        } catch (_) {}
+        return [];
       }
 
       function startStreamMedia(camId, iframeHostEl, videoEl, { onLoading, onLive, onError }) {
@@ -2083,8 +2173,42 @@
         const binding = { timer: null, controller, hls: null };
         activeBindings.set(iframeHostEl || videoEl, binding);
 
-        // Jika stream berupa file HLS (.m3u8), putar via HLS.js / Video tag terlebih dahulu
-        if (streamUrl.toLowerCase().includes(".m3u8") && videoEl) {
+        const forceVideoAutoplayAttrs = (el) => {
+          el.muted = true;
+          el.defaultMuted = true;
+          el.autoplay = true;
+          el.playsInline = true;
+          el.setAttribute("muted", "");
+          el.setAttribute("autoplay", "");
+          el.setAttribute("playsinline", "");
+          el.setAttribute("webkit-playsinline", "");
+        };
+
+        const hlsCandidates = getHlsCandidateUrls(streamUrl);
+        const fallbackToIframe = () => {
+          if (streamUrl.toLowerCase().includes(".m3u8")) {
+            const badilagMatch = streamUrl.match(/^(https?:\/\/[^/]+\/[^/]+)\/streams\/([^/.]+)\.m3u8/i);
+            if (badilagMatch && iframeHostEl) {
+              const fallbackWrapper = `${badilagMatch[1]}/play.html?name=${badilagMatch[2]}`;
+              loadIframeWrapper(camId, fallbackWrapper, iframeHostEl, videoEl, binding, { onLive, onError });
+              return;
+            }
+            stopStreamMedia(iframeHostEl, videoEl);
+            state.camStatus[camId] = "error";
+            updateCounters();
+            if (onError) onError();
+          } else {
+            loadIframeWrapper(camId, streamUrl, iframeHostEl, videoEl, binding, { onLive, onError });
+          }
+        };
+
+        const tryHlsCandidate = (index) => {
+          if (!videoEl || index >= hlsCandidates.length) {
+            fallbackToIframe();
+            return;
+          }
+
+          const currentHlsUrl = hlsCandidates[index];
           let hlsResolved = false;
 
           const handleHlsLive = () => {
@@ -2104,41 +2228,35 @@
               try { binding.hls.destroy(); } catch (_) {}
               binding.hls = null;
             }
-            // Cadangan otomatis jika domain Badilag memblokir CORS pada .m3u8: buka via play.html
-            const badilagMatch = streamUrl.match(/^(https?:\/\/[^/]+\/[^/]+)\/streams\/([^/.]+)\.m3u8/i);
-            if (badilagMatch && iframeHostEl) {
-              const fallbackWrapper = `${badilagMatch[1]}/play.html?name=${badilagMatch[2]}`;
-              loadIframeWrapper(camId, fallbackWrapper, iframeHostEl, videoEl, binding, { onLive, onError });
-              return;
-            }
-            stopStreamMedia(iframeHostEl, videoEl);
-            state.camStatus[camId] = "error";
-            updateCounters();
-            if (onError) onError();
+            tryHlsCandidate(index + 1);
           };
 
-          binding.timer = setTimeout(handleHlsFailure, 14000);
+          binding.timer = setTimeout(handleHlsFailure, 8000);
+          forceVideoAutoplayAttrs(videoEl);
 
           if (window.Hls && window.Hls.isSupported()) {
             let mediaRecoveryAttempts = 0;
             const hls = new window.Hls({
               enableWorker: true,
               lowLatencyMode: true,
-              manifestLoadingTimeOut: 10000,
-              levelLoadingTimeOut: 10000,
+              autoStartLoad: true,
+              manifestLoadingTimeOut: 7000,
+              levelLoadingTimeOut: 7000,
             });
             binding.hls = hls;
-            hls.loadSource(streamUrl);
+            hls.loadSource(currentHlsUrl);
             hls.attachMedia(videoEl);
             hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
-              videoEl.muted = true;
+              forceVideoAutoplayAttrs(videoEl);
+              handleHlsLive();
               const playPromise = videoEl.play();
-              if (playPromise && typeof playPromise.then === "function") {
-                playPromise.then(handleHlsLive).catch(() => {
-                  handleHlsLive();
+              if (playPromise && typeof playPromise.catch === "function") {
+                playPromise.catch(() => {
+                  setTimeout(() => {
+                    forceVideoAutoplayAttrs(videoEl);
+                    videoEl.play().catch(() => {});
+                  }, 250);
                 });
-              } else {
-                handleHlsLive();
               }
             });
             hls.on(window.Hls.Events.ERROR, (_, data) => {
@@ -2154,17 +2272,26 @@
               }
             });
           } else if (videoEl.canPlayType("application/vnd.apple.mpegurl")) {
-            videoEl.src = streamUrl;
+            videoEl.src = currentHlsUrl;
+            videoEl.onloadedmetadata = () => {
+              forceVideoAutoplayAttrs(videoEl);
+              handleHlsLive();
+              videoEl.play().catch(() => {});
+            };
             videoEl.onplaying = handleHlsLive;
             videoEl.onerror = handleHlsFailure;
             videoEl.play().catch(() => {});
           } else {
             handleHlsFailure();
           }
+        };
+
+        if (hlsCandidates.length > 0 && videoEl) {
+          tryHlsCandidate(0);
           return;
         }
 
-        // Mode iframe untuk URL halaman player (.html / play.html)
+        // Mode iframe jika tidak memiliki kandidat HLS
         loadIframeWrapper(camId, streamUrl, iframeHostEl, videoEl, binding, { onLive, onError });
       }
 
@@ -2687,9 +2814,9 @@
         if (dlg && !dlg.classList.contains("hidden")) closeDialog(true);
 
         state.multiViewOpen = true;
-        state.multiViewOriginId = originId || camIds[0] || CAMERAS[0]?.id || null;
-        state.multiViewIds = Array.isArray(camIds) && camIds.length > 0 ? [...camIds] : getNearestCameraIds(state.multiViewOriginId, 4);
-        if (layout) state.multiViewLayout = layout;
+        state.multiViewOriginId = originId || (Array.isArray(camIds) && camIds[0]) || CAMERAS[0]?.id || null;
+        state.multiViewIds = Array.isArray(camIds) && camIds.length > 0 ? [...camIds] : CAMERAS.map((c) => c.id);
+        state.multiViewLayout = layout || (state.multiViewIds.length > 9 ? "4x3" : "2x2");
         state.multiViewDragMode = false;
 
         pushSingleModalHistory();
@@ -3346,16 +3473,16 @@
         renderGrid();
         loadGoogleNewsPati(false);
 
-        const brandLogoBtn = document.getElementById("brandLogoBtn");
-        if (brandLogoBtn) {
-          brandLogoBtn.addEventListener("click", (e) => {
-            e.preventDefault();
-            if (state.modalCamId) closePlayerModal(false);
-            const dlg = document.getElementById("infoDialogModal");
-            if (dlg && !dlg.classList.contains("hidden")) closeDialog(false);
-            switchMainPage("kamera");
+        // Pastikan semua video CCTV langsung memutar saat interaksi pertama pengguna (fallback kebijakan browser mobile)
+        const resumeAllVideos = () => {
+          document.querySelectorAll("video").forEach((v) => {
+            if (v.paused && v.readyState >= 2) {
+              v.muted = true;
+              v.play().catch(() => {});
+            }
           });
-        }
+        };
+        document.addEventListener("pointerdown", resumeAllVideos, { once: true, passive: true });
 
         window.addEventListener("popstate", () => {
           if (hasModalHistoryEntry) {
@@ -3583,7 +3710,7 @@
         const btnOpenMultiViewTop = document.getElementById("btnOpenMultiViewTop");
         if (btnOpenMultiViewTop) {
           btnOpenMultiViewTop.addEventListener("click", () => {
-            openMultiView(getNearestCameraIds(CAMERAS[0].id, 4), "2x2", CAMERAS[0].id);
+            openMultiView(CAMERAS.map((c) => c.id), "4x3", CAMERAS[0].id);
           });
         }
 
