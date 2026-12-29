@@ -1330,33 +1330,81 @@
         const todayKey = getWibDateKey();
         const rssWithDailyStamp = `${GOOGLE_NEWS_RSS_BASE}&_day=${todayKey}&_t=${Date.now()}`;
         let fetchedItems = null;
+        let usedLocalJson = false;
+        let localUpdatedAt = "";
 
-        // 1. Sumber utama via rss2json API
+        // 0. Sumber Utama: baca file berita-pati.json hasil update otomatis GitHub Actions
         try {
-          const api1 = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssWithDailyStamp)}`;
-          const data1 = await fetchWithTimeout(api1, 8000);
-          if (data1 && data1.status === "ok" && Array.isArray(data1.items) && data1.items.length > 0) {
-            fetchedItems = data1.items.map((it) => {
-              const rawTitle = (it.title || "").trim();
+          const localData = await fetchWithTimeout(`./berita-pati.json?_t=${Date.now()}`, 6000);
+          const rawList = Array.isArray(localData)
+            ? localData
+            : Array.isArray(localData?.items)
+            ? localData.items
+            : Array.isArray(localData?.articles)
+            ? localData.articles
+            : Array.isArray(localData?.berita)
+            ? localData.berita
+            : Array.isArray(localData?.news)
+            ? localData.news
+            : [];
+
+          if (rawList.length > 0) {
+            fetchedItems = rawList.map((it) => {
+              const rawTitle = (it.title || it.judul || "").trim();
               const dashIdx = rawTitle.lastIndexOf(" - ");
-              const cleanTitle = dashIdx > 10 ? rawTitle.slice(0, dashIdx).trim() : rawTitle;
-              const sourceName = dashIdx > 10 ? rawTitle.slice(dashIdx + 3).trim() : (it.author || "Google News");
-              let snippet = stripHtmlTags(it.description || it.content || "");
+              const cleanTitle = dashIdx > 10 && !it.source ? rawTitle.slice(0, dashIdx).trim() : rawTitle;
+              const sourceName =
+                (typeof it.source === "string" ? it.source : it.source?.name) ||
+                it.sumber ||
+                (dashIdx > 10 ? rawTitle.slice(dashIdx + 3).trim() : "Google News");
+              let snippet = stripHtmlTags(it.snippet || it.description || it.summary || it.ringkasan || "");
               if (snippet.startsWith(cleanTitle)) {
                 snippet = snippet.slice(cleanTitle.length).replace(/^[\s\-–]+/, "").trim();
               }
               return {
                 title: cleanTitle,
                 source: sourceName,
-                pubDate: it.pubDate || "",
-                link: it.link || GOOGLE_NEWS_SEARCH_URL,
+                pubDate: it.pubDate || it.published || it.date || it.tanggal || "",
+                link: it.link || it.url || GOOGLE_NEWS_SEARCH_URL,
                 snippet: snippet || "Klik untuk membaca berita lengkap seputar Kabupaten Pati di Google News.",
               };
-            });
+            }).filter((item) => item.title.length > 0);
+
+            if (fetchedItems.length > 0) {
+              usedLocalJson = true;
+              localUpdatedAt = localData?.updated_at || localData?.last_updated || localData?.updatedAt || "";
+            }
           }
         } catch (_) {}
 
-        // 2. Cadangan via AllOrigins XML Proxy
+        // 1. Cadangan pertama via rss2json API
+        if (!fetchedItems || fetchedItems.length === 0) {
+          try {
+            const api1 = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssWithDailyStamp)}`;
+            const data1 = await fetchWithTimeout(api1, 8000);
+            if (data1 && data1.status === "ok" && Array.isArray(data1.items) && data1.items.length > 0) {
+              fetchedItems = data1.items.map((it) => {
+                const rawTitle = (it.title || "").trim();
+                const dashIdx = rawTitle.lastIndexOf(" - ");
+                const cleanTitle = dashIdx > 10 ? rawTitle.slice(0, dashIdx).trim() : rawTitle;
+                const sourceName = dashIdx > 10 ? rawTitle.slice(dashIdx + 3).trim() : (it.author || "Google News");
+                let snippet = stripHtmlTags(it.description || it.content || "");
+                if (snippet.startsWith(cleanTitle)) {
+                  snippet = snippet.slice(cleanTitle.length).replace(/^[\s\-–]+/, "").trim();
+                }
+                return {
+                  title: cleanTitle,
+                  source: sourceName,
+                  pubDate: it.pubDate || "",
+                  link: it.link || GOOGLE_NEWS_SEARCH_URL,
+                  snippet: snippet || "Klik untuk membaca berita lengkap seputar Kabupaten Pati di Google News.",
+                };
+              });
+            }
+          } catch (_) {}
+        }
+
+        // 2. Cadangan kedua via AllOrigins XML Proxy
         if (!fetchedItems || fetchedItems.length === 0) {
           try {
             const api2 = `https://api.allorigins.win/get?url=${encodeURIComponent(rssWithDailyStamp)}`;
@@ -1373,7 +1421,12 @@
 
         state.newsLastFetchDay = todayKey;
         if (updatedInfoEl) {
-          updatedInfoEl.textContent = `Sinkronisasi harian: ${getWibFullDateLabel()} (${getWibShort()}) · Diperbarui otomatis setiap hari dari Google News.`;
+          if (usedLocalJson) {
+            const stampText = localUpdatedAt ? ` (data: ${localUpdatedAt})` : "";
+            updatedInfoEl.textContent = `Sumber: berita-pati.json (GitHub Actions)${stampText} · Sinkronisasi: ${getWibFullDateLabel()} (${getWibShort()}).`;
+          } else {
+            updatedInfoEl.textContent = `Sinkronisasi harian: ${getWibFullDateLabel()} (${getWibShort()}) · Diperbarui otomatis setiap hari dari Google News.`;
+          }
         }
 
         if (fetchedItems && fetchedItems.length > 0) {
@@ -1383,7 +1436,7 @@
             return timeB - timeA;
           });
           if (noticeEl) noticeEl.classList.add("hidden");
-          if (isManual) showToast("Berita terkini Kabupaten Pati dari Google News diperbarui");
+          if (isManual) showToast("Berita terkini Kabupaten Pati diperbarui");
         } else {
           state.newsData = FALLBACK_NEWS_DATA;
           if (noticeEl) noticeEl.classList.remove("hidden");
