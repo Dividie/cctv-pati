@@ -1,12 +1,6 @@
 {
-  "updated_at": "2026-12-31 03:29 WIB",
+  "updated_at": "2026-12-31 08:25 WIB",
   "articles": [
-    {
-      "title": "Banjir Rendam Pati dan Kudus, Tanggul Sungai Jebol di Tiga Lokasi",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOQVFiYUFXb2pZbjlXNnhjczJKZ3BXTXl5UmwySEVQQ3E1S00xNllQLVB5TVRmRllBZXhKY01Lb0I2NjB1ajdmaGJlQkZoNk9kamJSVGpUMEN3UFlacmJrT2dlUFA0VVlNcjliRENxcXlpM0xGeDFxSlRBVlN6eVRndnBFcS0xX0pZQkNNMzk3Z2p2TjZ0N251Y01SUmlnbkJIdkpSak1lbkZFbGIyMTRRdlN2WDB5X3h1MmpyTXpRZw?oc=5",
-      "pubDate": "Wed, 30 Dec 2026 09:00:00 GMT",
-      "source": "Kompas.com"
-    },
     {
       "title": "Tangani Banjir Pati & Kudus, Kementerian PU Fokus Perbaiki Tanggul Jebol",
       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUUZ1LW5JMl9FanBPSTByOUJZbXdvYlB2ZzJLN0p5eE5BX2VSWkRhT1dHN0YtLUxqTXA2UmktUk8tZWJpUEU3NVNIdnI1andVZnNjUVQxMFlYbkV6MDBna1VRSGxXQUQwb09ZT0lIYUdELTM0RVFxQnFrQnRqMURIU240YU96b0IwbEU0TjNOamVBYmJ3TEQ4VkJEV2duWmJmMjdfZElhZUZFZmxPdUHSAbMBQVVfeXFMTnAwSFBvaVd1bG5OcU9tNFI0cHViSWIyV0VYMmF4NmVyUk43RklEbFJFYjdiYkhMaVhZREE1R3dKTi1pS0o5SFltc3FOZG1LOUY0aGhzRUJ1ZDhVZ19XekdyTkdlTm80NUk1VXE3V29MODZIejQwZV9aZmtHeV9fMTNoblN3d25RMmVUWFAyX0dRcUR3YjVlcDhuYVpFajlPSWVZLVVndENBNHBHSmFPOFpfdUE?oc=5",
@@ -14,10 +8,16 @@
       "source": "detikNews"
     },
     {
-      "title": "Tangani Banjir di Pati dan Kudus, PU Fokus Perbaikan Tanggul",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQaEh2Q2Q2bkZjTVpXWXJEamJkN0p6bTJQMWtHdmdxQ1FfTUYzdUFzOGtFQVN2TFhreHA3TXE1c0R1ZVd2cDV6WEhtNVNocWFUQVhHNml4T3N3YjNOTXA4TTdNeGVEc1I5dDBrQnhsWHdLYmhaTlR6LWhFd0tEZnd3eWVpZVMxemE0UUdmeURzblFaOGozM3hoU3VXX2JwNGFkTEJn?oc=5",
-      "pubDate": "Wed, 30 Dec 2026 04:20:44 GMT",
-      "source": "MetroTVNews.com"
+      "title": "Banjir Rendam Pati dan Kudus, Tanggul Sungai Jebol di Tiga Lokasi",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOQVFiYUFXb2pZbjlXNnhjczJKZ3BXTXl5UmwySEVQQ3E1S00xNllQLVB5TVRmRllBZXhKY01Lb0I2NjB1ajdmaGJlQkZoNk9kamJSVGpUMEN3UFlacmJrT2dlUFA0VVlNcjliRENxcXlpM0xGeDFxSlRBVlN6eVRndnBFcS0xX0pZQkNNMzk3Z2p2TjZ0N251Y01SUmlnbkJIdkpSak1lbkZFbGIyMTRRdlN2WDB5X3h1MmpyTXpRZw?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 09:00:00 GMT",
+      "source": "Kompas.com"
+    },
+    {
+      "title": "Penanganan Banjir di Pati dan Kudus, KemenPU Fokus Perbaikan Tanggul Jebol",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPS1FlMjVLS2Zaa2NIVnRmbmlyS1dJdjUwbW9OcTlLTElZZjNheUxSLUNxa1NhMjNzYW9EekZXRTNkbEZwcUpNSE5nLUZfVmhRWUZHeUp5Wi1IX0tSSVVRVm9heTFkWUl0RUNYamxsSHBjQkR5WndQaHk3UW02RTFzT2NONWhvM0VWVVZCaWZySGttV1l3ZHhrOXhOZmV1ZUFHZWt3MVdDQVN4TFJ6NU50THphaWlaN2NKTUdGaWFlWEZkdXNwMEJ0cXFR0gHPAUFVX3lxTE4xWV9hUXl4RmVIa0FjajNxLWYzV0JpRVZFSGNLQWJSaGM4NXVtYWJ3bVZuSHVrVDBmZkJkV2JyX1BEa0xfNUFjN0g3TlA3c3NOWnE4dzlMdXdnbDM0NHZ3NkI4MV9haDRWWEtIdlhUYlJUVEJRSVlIQ0VmcVpyc3VFaUhBWFo0WG5zdVhhRFEzd3QzeUJ3YUNENUY2WTNVdEFRZEc2bnhSSVlkZmpqMjZzVWhSWVlsZ1JLaU9TOUpZTzNZV2kxOE1BVTk5V3Zfaw?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 05:33:26 GMT",
+      "source": "SINDOnews Daerah"
     },
     {
       "title": "Polresta Pati amankan 2.205 botol minuman keras ilegal",
@@ -56,46 +56,10 @@
       "source": "Humas Kabupaten Pati"
     },
     {
-      "title": "Kunjungan Wamen KKP, Plt Bupati Pati Sampaikan Keluhan Harga Pakan hingga Dampak Banjir Rob",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOeVRCMmZlR212SVBHQUhxSHFydUUwNHIzRzg5UW1zZEN5S0p3UTkzVXEzYWplRmctVjc2VlI0b1FKUU5KZzRtVUF3RDFnaVJOdUtkeUlRdVZNVEJ1NnBwT2ZTaVc3ODhmVU5GVzBNeFlNRmtsalJ1Uk9qRnFKYVctZ2FxeFV3ZkFRMGxDMWIzbDB0elBaeS1QNVlORHY1TVlkcUxXdFg1Sno0TXJraHZFcHJPVldoakpUeHFkMEY0OGxHNDNRNmpOQQ?oc=5",
+      "title": "Kurangi Ketergantungan Gadget, Plt Bupati Pati Galakkan Olahraga Sepeda",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOS1hIUGpDcnFmeEpxSW0zNmRBZGRIMDdQQWZDR0pTZ1VfUXhfekVzWFU2MXJsS2FCeVExUG8xX1lUZExzRndhY2VhYktqdHgyNXU3MGhkcFZ1RnNjTzJMVURFTl9TcFZLODNGVUhtMGE0QkVjVzZUb1RsUk5ZVmVaYWpuZmxxQkR4OGRYdm5pUVVOTWdPU1diNE5LSGtFOXdXdnZtWVNiSmFkTHl0bmc?oc=5",
       "pubDate": "Mon, 28 Dec 2026 08:55:52 GMT",
       "source": "Pemerintah Provinsi Jawa Tengah"
-    },
-    {
-      "title": "BMKG: Waspada Hujan Lebat Disertai Petir di Kabupaten Kendal dan Kabupaten Pati Siang Ini, Mulai Pukul 12.50 WIB",
-      "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNbnR0T1M5cVVyX21uNjJvNFo5M20tUXR4VXBBZXNTdVg4WW40QlpVVWl5d2pnZjhFOFd0UzZBX3JQZGZwY0ZlaHZDUnNvLU5UVTdjcHd3cUhxLWs0QnJkQk1DY1oyazVXNXhEUGNjOVNjSG05dE01eWJlT1BxdXk2NmNwalpDRVJPc3hybUlLckIzQ3FiMVRzYmZFc1hzS2Zrdi1TVUJ0OFFRakpZRG03eER3Y1JaWWRuYUY0aGxJZ1RyOWhqVFdaR3dnbG5nN3E1T0RyLW9fMGFjX2pHMGIzUklRaUI5WlpyUGZ3WjRvTWpDalJnQ3dWNi1SRjVBd1plMVF6dWg4ZVpHNUk?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 22:52:16 GMT",
-      "source": "Databoks"
-    },
-    {
-      "title": "Penanganan Banjir di Pati dan Kudus, KemenPU Fokus Perbaikan Tanggul Jebol",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPS1FlMjVLS2Zaa2NIVnRmbmlyS1dJdjUwbW9OcTlLTElZZjNheUxSLUNxa1NhMjNzYW9EekZXRTNkbEZwcUpNSE5nLUZfVmhRWUZHeUp5Wi1IX0tSSVVRVm9heTFkWUl0RUNYamxsSHBjQkR5WndQaHk3UW02RTFzT2NONWhvM0VWVVZCaWZySGttV1l3ZHhrOXhOZmV1ZUFHZWt3MVdDQVN4TFJ6NU50THphaWlaN2NKTUdGaWFlWEZkdXNwMEJ0cXFR0gHPAUFVX3lxTE4xWV9hUXl4RmVIa0FjajNxLWYzV0JpRVZFSGNLQWJSaGM4NXVtYWJ3bVZuSHVrVDBmZkJkV2JyX1BEa0xfNUFjN0g3TlA3c3NOWnE4dzlMdXdnbDM0NHZ3NkI4MV9haDRWWEtIdlhUYlJUVEJRSVlIQ0VmcVpyc3VFaUhBWFo0WG5zdVhhRFEzd3QzeUJ3YUNENUY2WTNVdEFRZEc2bnhSSVlkZmpqMjZzVWhSWVlsZ1JLaU9TOUpZTzNZV2kxOE1BVTk5V3Zfaw?oc=5",
-      "pubDate": "Wed, 30 Dec 2026 05:33:26 GMT",
-      "source": "SINDOnews Daerah"
-    },
-    {
-      "title": "Kementerian PU Percepat Penanganan Banjir dan Tanggul Jebol di Pati-Kudus",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNcnpnNlBfaVB1ekJDMFFVaVdxLWMxbDNkUk1abllyamxTc2pxVFpzNnFEbHkybndyMGhjRDRZcVIzZnNtSUczTXFkRnVJQTk4ZUkwNVRWUnRwY3Q3eWJZTnM3QURlUkZkUHNvRm9jU0RISGlZMjk2aGZSQ0JxWW1HaTBNX3hEbWtRLWRTUDhXUS0zWW1HX2tuLWUzM1JnVzg5dC1GUERMSXRYMS1sdlg5UkZPYUxUQm5XVDJDM05IVDM?oc=5",
-      "pubDate": "Wed, 30 Dec 2026 10:20:00 GMT",
-      "source": "RM.ID"
-    },
-    {
-      "title": "Berlaga di Thailand, Chandra Targetkan Pelajar Asal Pati Juara",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOVGNhNjhGOV9PTERjNGtBbEhZMEVod3lhNWlTZnZ6R0toak5zbkNNOWhVUW1MOXdia2t4Ty1DTVUtYTQwdjVwUVFRQnhzNF9lbmNMeWVkVnVjTmdkQ0UwYjZadVd2dTJuOTc1X0NLWFdIVElVa084RlhJT1Y4WkFCOWN1bXBJV0VMTWJ0NVJjOHZhem56?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 01:20:51 GMT",
-      "source": "Diskominfo Pati"
-    },
-    {
-      "title": "Percepat Penanganan Banjir di Pati dan Kudus, Kementerian PU Kebut Perbaikan Tanggul Jebol",
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOWVM5NlgyZXJfODZtMnRPMmdJRlJfZzAyd2RfQndpN2F3Wkltb0dRMzFQVUVtT0RVOTdweFZyN2JQTkVITGZfSGxTaFEtTTVOeW9sQ1RhbTF0YUlkLXlDRlhkRFNZcHhkMnRyRVVLeGFMNlFWckJTaVRGSFNGMno0ZFlsRzlXWTdPOXN6Q21OUXNGZzFMaGVMQ2tBeUJiOGxIMlRRTWdsNHFCWThJMWtiOE5PY3VRNE9tUURSZjNkTW1PeDlkMktTRGlSVFktay1iQVB3VjJGTjJSZGt0SjZBOQ?oc=5",
-      "pubDate": "Wed, 30 Dec 2026 08:22:02 GMT",
-      "source": "Jawa Pos"
-    },
-    {
-      "title": "Siswa Madrasah di Pati Raih Medali Emas Internasional Berkat Inovasi AI untuk Padi Tahan Kekeringan",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOZ3ZjQ2dpcjYwaGFMeDA5cUdpUmJ2d2V6Y0d1VDVwNHFDMTBaQVZrSUNTaVZhaVUxSzdDOVZKNDRHMnlPTzlIc2tjTGJ6MmxZMUx4Y296cnlTN0ZySGgtMnB3SWFoZndfVVVfSFBtNGdpT3hUaHhXeTJHM3d3LTZWWTF4bGNDdUNGUTdheFNlTlpGdWwxQ2lUZFgxVnFMQXNacm5VbVR4UXZyREpZTnFjTGhpYmxyemtxa0NlNDdWS0xHYkRhMGl0ZVZpcF90UFk?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 05:59:00 GMT",
-      "source": "Kompas.com"
     },
     {
       "title": "Peringatan Cuaca BMKG: Hujan Lebat Disertai Petir Mengancam Kabupaten Semarang, Kabupaten Pati, Kabupaten Sukoharjo, dan Sekitarnya Siang Ini, Mulai Pukul 14.20 WIB",
@@ -110,21 +74,57 @@
       "source": "Tribunjateng.com"
     },
     {
-      "title": "Ibaratkan Sekda \"Bojone Bupati\", Ketua DPRD Pati Titip Pesan Pilih Figur Baru",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPOXh5ZjRUOHR5T2Q4c1AzbXFYZ25IbmxRTmtVV1JybzdKWEhheF93WGpXUnBZUlM2SFZsaXNIWllScFhlMTU4SlJ0MzVBdVZ4cVo2OHhwQXIxX1o4S2dYanRPNlh1QUtWd3F4cm0xVW5aZDJGRjl2dVdBMFZadEdxMHV2a0VkcGNKOFJVeTlWSU5XdmhQZi1URnRCdkh3dzYwWHVMNXhJZGRKbzlZaU51ZUtXek1ZWHFBVm12dA?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 12:54:11 GMT",
-      "source": "Tribunbanyumas.com"
+      "title": "Tangani Banjir di Pati dan Kudus, PU Fokus Perbaikan Tanggul",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQaEh2Q2Q2bkZjTVpXWXJEamJkN0p6bTJQMWtHdmdxQ1FfTUYzdUFzOGtFQVN2TFhreHA3TXE1c0R1ZVd2cDV6WEhtNVNocWFUQVhHNml4T3N3YjNOTXA4TTdNeGVEc1I5dDBrQnhsWHdLYmhaTlR6LWhFd0tEZnd3eWVpZVMxemE0UUdmeURzblFaOGozM3hoU3VXX2JwNGFkTEJn?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 04:20:44 GMT",
+      "source": "MetroTVNews.com"
     },
     {
-      "title": "3 Nama Calon Sekda Pati Masih Ditimbang, Ketua DPRD Sarankan Pilih Figur yang Belum Pernah Menjabat",
-      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQRXJGSjhLUl80aDJJek1zZEZOYVlrNjU5T2xORUZaT1FRejJsRlFuM0dXYVhzQmlkaGpvZzJSSTk4V1BhVUQyaWZhMG5oQUNMTUFHcTdUODdhbUdMYkQ0R2hhVFJrMlZ2d3N6aHh4STB2RnZwMnZBbVkxblFqQW56VE5yRkZSSi1PTmVYMWJDbU0tdldNMWM1Rzlvcmk3NE5Fb09fQXUzbDYycGpqTWQwMzJIaVpwUzJvYTlLSXhGZHQyQktHQ3BlQklURHRWRnZwSDVYYkRyUGYxVDZaZjU1S1FYTlluQQ?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 13:11:01 GMT",
-      "source": "Tribunjateng.com"
+      "title": "Kementerian PU Percepat Penanganan Banjir dan Tanggul Jebol di Pati-Kudus",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNcnpnNlBfaVB1ekJDMFFVaVdxLWMxbDNkUk1abllyamxTc2pxVFpzNnFEbHkybndyMGhjRDRZcVIzZnNtSUczTXFkRnVJQTk4ZUkwNVRWUnRwY3Q3eWJZTnM3QURlUkZkUHNvRm9jU0RISGlZMjk2aGZSQ0JxWW1HaTBNX3hEbWtRLWRTUDhXUS0zWW1HX2tuLWUzM1JnVzg5dC1GUERMSXRYMS1sdlg5UkZPYUxUQm5XVDJDM05IVDM?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 10:20:00 GMT",
+      "source": "RM.ID"
+    },
+    {
+      "title": "Percepat Penanganan Banjir di Pati dan Kudus, Kementerian PU Kebut Perbaikan Tanggul Jebol",
+      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOWVM5NlgyZXJfODZtMnRPMmdJRlJfZzAyd2RfQndpN2F3Wkltb0dRMzFQVUVtT0RVOTdweFZyN2JQTkVITGZfSGxTaFEtTTVOeW9sQ1RhbTF0YUlkLXlDRlhkRFNZcHhkMnRyRVVLeGFMNlFWckJTaVRGSFNGMno0ZFlsRzlXWTdPOXN6Q21OUXNGZzFMaGVMQ2tBeUJiOGxIMlRRTWdsNHFCWThJMWtiOE5PY3VRNE9tUURSZjNkTW1PeDlkMktTRGlSVFktay1iQVB3VjJGTjJSZGt0SjZBOQ?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 08:22:02 GMT",
+      "source": "Jawa Pos"
+    },
+    {
+      "title": "Berlaga di Thailand, Chandra Targetkan Pelajar Asal Pati Juara",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOVGNhNjhGOV9PTERjNGtBbEhZMEVod3lhNWlTZnZ6R0toak5zbkNNOWhVUW1MOXdia2t4Ty1DTVUtYTQwdjVwUVFRQnhzNF9lbmNMeWVkVnVjTmdkQ0UwYjZadVd2dTJuOTc1X0NLWFdIVElVa084RlhJT1Y4WkFCOWN1bXBJV0VMTWJ0NVJjOHZhem56?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 01:20:51 GMT",
+      "source": "Diskominfo Pati"
+    },
+    {
+      "title": "Siswa Madrasah di Pati Raih Medali Emas Internasional Berkat Inovasi AI untuk Padi Tahan Kekeringan",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOZ3ZjQ2dpcjYwaGFMeDA5cUdpUmJ2d2V6Y0d1VDVwNHFDMTBaQVZrSUNTaVZhaVUxSzdDOVZKNDRHMnlPTzlIc2tjTGJ6MmxZMUx4Y296cnlTN0ZySGgtMnB3SWFoZndfVVVfSFBtNGdpT3hUaHhXeTJHM3d3LTZWWTF4bGNDdUNGUTdheFNlTlpGdWwxQ2lUZFgxVnFMQXNacm5VbVR4UXZyREpZTnFjTGhpYmxyemtxa0NlNDdWS0xHYkRhMGl0ZVZpcF90UFk?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 05:59:00 GMT",
+      "source": "Kompas.com"
+    },
+    {
+      "title": "Pemkab Pati Siapkan Durian Sebagai Ikon Baru Kabupaten Pati",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPSmc3aGloeHMzLW5kcXJRUVpMcXBfZmtXd213cmw3VTdPMDlzcTNhVjhYTmQxSHZFYkJEUVpTMkNmaDZ2czhLbEtyLXhkZTBka0VzZUd6ZVRETUF1R2l6ME5jN19PRFk1M0M0RkNhUXo2RTY4V3pFV2ctWmpHNGxaSlNIRldQdVVPRWl4MGVKb3ZxODlXWndiVHFLZ0hqbzQ?oc=5",
+      "pubDate": "Mon, 28 Dec 2026 03:45:19 GMT",
+      "source": "Pemerintah Provinsi Jawa Tengah"
+    },
+    {
+      "title": "BMKG: Waspada Hujan Lebat Disertai Petir di Kabupaten Kendal dan Kabupaten Pati Siang Ini, Mulai Pukul 12.50 WIB",
+      "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNbnR0T1M5cVVyX21uNjJvNFo5M20tUXR4VXBBZXNTdVg4WW40QlpVVWl5d2pnZjhFOFd0UzZBX3JQZGZwY0ZlaHZDUnNvLU5UVTdjcHd3cUhxLWs0QnJkQk1DY1oyazVXNXhEUGNjOVNjSG05dE01eWJlT1BxdXk2NmNwalpDRVJPc3hybUlLckIzQ3FiMVRzYmZFc1hzS2Zrdi1TVUJ0OFFRakpZRG03eER3Y1JaWWRuYUY0aGxJZ1RyOWhqVFdaR3dnbG5nN3E1T0RyLW9fMGFjX2pHMGIzUklRaUI5WlpyUGZ3WjRvTWpDalJnQ3dWNi1SRjVBd1plMVF6dWg4ZVpHNUk?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 22:52:16 GMT",
+      "source": "Databoks"
+    },
+    {
+      "title": "Kunjungan Wamen KKP, Plt Bupati Pati Sampaikan Keluhan Harga Pakan hingga Dampak Banjir Rob",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOeVRCMmZlR212SVBHQUhxSHFydUUwNHIzRzg5UW1zZEN5S0p3UTkzVXEzYWplRmctVjc2VlI0b1FKUU5KZzRtVUF3RDFnaVJOdUtkeUlRdVZNVEJ1NnBwT2ZTaVc3ODhmVU5GVzBNeFlNRmtsalJ1Uk9qRnFKYVctZ2FxeFV3ZkFRMGxDMWIzbDB0elBaeS1QNVlORHY1TVlkcUxXdFg1Sno0TXJraHZFcHJPVldoakpUeHFkMEY0OGxHNDNRNmpOQQ?oc=5",
+      "pubDate": "Mon, 28 Dec 2026 08:55:52 GMT",
+      "source": "Pemerintah Provinsi Jawa Tengah"
     },
     {
       "title": "Bocah 13 Tahun di Winong Pati Diperdaya Remaja, Disuruh Ambil Topi lalu Motor dan HP-nya Dibawa Kabu",
       "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQYWV5am5CNHJyM2l5Y0ZMeHI0S0xkc19yLVVkOVNWRlBMOG9WSG1IRFRqVWVTTFRMRXdoaWd3QzlqQ3VRYnVOYzNxc2h4c3BhWlhYOEJXWWZNVVNUa1Z1bFJtc1A0UEdnUzlWdGpRMm1GTW9GdGVYZzd3ejA2aDMyM21Mb2NMNVBzSFpSN2NVMld1QWw2ZnVuQnJXN1lVbjk2aTJNejJKZWo0anBoRlRvYjNMTlFhclRXUGluUldrU1duLUl2a0JRU05ad2lQejNrSVBTRFFxM3otUktzbWxDZExzaw?oc=5",
-      "pubDate": "Wed, 30 Dec 2026 15:53:06 GMT",
+      "pubDate": "Wed, 30 Dec 2026 21:53:06 GMT",
       "source": "Tribunjateng.com"
     },
     {
@@ -134,22 +134,22 @@
       "source": "VIVA.co.id"
     },
     {
-      "title": "Kementerian PU mempercepat penanganan darurat banjir di Pati dan Kudus",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeUgteGRLMllMTGRnWTc0RW1Va3NhWWNfLVB3SzhxMnNoMGlUaklaSTlLTWlrd0g2c0lGNVFBR2xBbWEyTWZrNWsySkdialNJWWtmMV85Snh1WDVLTldienVkOG5saTAzM2FhR2I5dkNlcmtJQ3c3Q3d3LXZjaHZmOWpITFpQNG5aMWR0VmZDVmI2NWRDQk5BdDhNd3VsNmM1QnJqSmVPdEx3bWJRb3lxWGN0OXc4QQ?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 22:57:14 GMT",
-      "source": "ANTARA News Mataram"
-    },
-    {
-      "title": "Pemkab Pati Siapkan Durian Sebagai Ikon Baru Kabupaten Pati",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPSmc3aGloeHMzLW5kcXJRUVpMcXBfZmtXd213cmw3VTdPMDlzcTNhVjhYTmQxSHZFYkJEUVpTMkNmaDZ2czhLbEtyLXhkZTBka0VzZUd6ZVRETUF1R2l6ME5jN19PRFk1M0M0RkNhUXo2RTY4V3pFV2ctWmpHNGxaSlNIRldQdVVPRWl4MGVKb3ZxODlXWndiVHFLZ0hqbzQ?oc=5",
-      "pubDate": "Mon, 28 Dec 2026 03:45:19 GMT",
-      "source": "Pemerintah Provinsi Jawa Tengah"
+      "title": "Perlindungan Kawasan Desa Jimbaran Kecamatan Margorejo Kabupaten Pati Terus Ditingkatkan",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNTGpSLURHR1hrcnpSSHNOSXQzWHdaaE1mRFcyajdCZm5hQjNiOHBVY0Z5azZCeXFvZU5LME9RN0JTeldBckFtOHZrRWRZVXd3Y0d0LXc1WTJiX3haTXFjWDlzMGVRY2twXzRZUXVKVmlUbUZzaVZGOFNQa1lCTGZtY3RQWWdJcmU0cDBYRFpXMlI5X2VSdmt3a2FEUkphdU42U3ZPSHNLWENpblJXUFk3eXNjVkhBZ2N0QVpfd2R2UUpaUWFwQnJuaGpzaXRNMXVkVEZDb1ZfZHE0SWs?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 10:02:18 GMT",
+      "source": "Ditjen SDA"
     },
     {
       "title": "Dispermades Pati: Bakal Calon yang Ikut Berkontestasi Pilkades 2027 Mulai Muncul",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdWVrWTl4WngwQ0dwQUh0NFJSbVJ6VnNDVkpjakMya1F3QWdtdjZ3aGlyYm1fSENjbjhjeDMyNUNvbmR6QlBFSW90eTZ3TEs0M1J6dzJWVm1BQTBCZ3FsekNhTWtNc2htXzZfOTZLMTh2dmhNR1cyYzNxX1ZZQ3pFc0M4N1ZNenlmVnpDVHl3MGprNVg4Z0JkMjV4ekYySzhsdUtfNE9RV3FIcEJWMW1pOUZwOA?oc=5",
       "pubDate": "Wed, 30 Dec 2026 13:31:59 GMT",
       "source": "Mitrapost"
+    },
+    {
+      "title": "Kasus DBD di Pati Turun, Satu dari 1.055 Pasien Dilaporkan Meninggal Dunia Tahun Ini",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPT1Z0cUFoZnAxN0VZelA4dkYxbE9pRlNYRUREUV9SOHl2dm1mN2UxU2RFdVdsdE0yNmgwWXNBRjI5NEtzNEZfcW1vckRLSjJzWG9IejhGQVBIQ1dSZHI5UE1sckZQOHRlZEFJZEd1RzRWY084b0dzbHJnRjFwVWVJUVhxOHRZbmpuMDVxOGpBR2hkemJfb1A4SlBJN2lBNWpBdTJiZVpXMVZuT0xMTFhoTjRRcw?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 10:39:38 GMT",
+      "source": "BeritaJateng.id"
     }
   ]
 }
