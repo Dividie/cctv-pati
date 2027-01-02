@@ -1,66 +1,6 @@
 {
-  "updated_at": "2027-01-02 14:33 WIB",
+  "updated_at": "2027-01-02 21:56 WIB",
   "articles": [
-    {
-      "title": "Kesal Pemotor Lawan Arus, Warga Pati Atur Lalu Lintas Pakai Celurit - kumparan.com",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYXF0VEJncmxqLVVvMUFUODRYNzhZRmpGWW4zRVVHdGlJd1I1QmVaSHFFWktQQk4wS2dYMjlzNUN6ZmlNcEF4X2stam5rWHJGZGM4VnJJY0dldkZ5VmxFRm1hdk83VzR6Q203UXNvbHFTRklGWHpUTGZyYWZEYWFDNi11NDl5YnNKY3A3cjNDVExUUEk5d1BWX1NkSE1EMVcwWFJ3ZV84OEZvblZiTmJmQm9B0gG6AUFVX3lxTE5WeGFLZXdrYkRqQlJEV29aUklwZU1uOFhJVUROUi00Q0F0amZxVDJjYzJTVXdvQ0ZWNUNmdkJCY1NBVkNsX0lNekI4a2hQdjJYSVh1bmhQSUplekZNQVNqVkd2RzVBS21ISG9Jd1pES25fa1h6d21hS3BpSzhVVHRUUzN3YTZXSlNTZ1ZiNnFSQ2tFYXROM0pHNjFFbkVxMnpFNHlsbUd0eGJXMG94eFFBT1FiSEJGcXBJdw?oc=5",
-      "pubDate": "Fri, 01 Jan 2027 12:18:00 GMT",
-      "source": "Kumparan.com"
-    },
-    {
-      "title": "Kabupaten Pati, Kabupaten Brebes, dan Kabupaten Kendal Berpotensi Diguyur Hujan Lebat Disertai Petir Malam Ini, BMKG Terbitkan Peringatan Dini, Mulai Pukul 18.40 WIB",
-      "link": "https://news.google.com/rss/articles/CBMizwJBVV95cUxQMTVhc2lTa285VHhxaTdpcFJQSXVKN1FTOXZxdGtoLTlZNlhlalA4XzBlWTl4V1A0VjItN0VaUlNKdnoydnVaUk1HMWg2SVNpZkM3QU5DbVkza2ZFZjA5dF9IRGxaOVk2Q1VBX203MDFwYnpiajZoMEZqdzFRc3BCNFhTTkdrNGdSLWFEM2E3dUMyeW15WXhYYlpFWE9fRURJR2JQc2VoQ3N1MVg4cXhrY1pTd1lwUF9zcWdZeHdhNWMwNHZxNDZXMHdfUWdnbmt4MUNzZjhZdENDLVJiWVhBY1FDN09MM0w3NEpFS09nRF9UMnl2VkV2bFhLSHMxN3RVOTJvbE92aXdUSFpPZllpamtEbGdZNy1EUGhidFpDTWJZeFdia2x4RGV3WFBkZ3BqTFZzX1NpTGVuVGVuNmdhcDlPc21JNVk0LWJaTFdyRQ?oc=5",
-      "pubDate": "Fri, 01 Jan 2027 04:51:18 GMT",
-      "source": "Databoks"
-    },
-    {
-      "title": "Diskominfo Kabupaten Pati",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOSlp3QnpsQ1BxZTJMM3hFWkgzMnhfcWp2SkRpRmVQY0V6czk0eG44WWxXdWJxMEp1TmJHbXR0cVhqSzNZREJvS1JMNXRFMzVDMjVkUDctQ3VmRkNkSTB3VGZwck9zVVhFNXNUczNkcGI3M0VzMlQ5UGZteFR4czZ6TDQtc1p4TTNnSGZhR3Q0bmZOUzFv?oc=5",
-      "pubDate": "Fri, 01 Jan 2027 08:57:21 GMT",
-      "source": "Diskominfo Pati"
-    },
-    {
-      "title": "Pemkab Pati Matangkan Persiapan Pilkades, Camat Diminta Petakan Kerawanan",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOQmtXX1lPTWNLWVRrQ2V1VnBzNUF0SXVYUWpfMVNGOFpzekZMOVN2RlktNDkwMmJZYUwxd2Q4YUppU3d3cGpMNjJISG14ZzNzYkF3bGVxRUEzSktkTlZpa01FNkExX0lZNnpnRjY4ZUU2enBoSllua3EtekRHNXFiMzRkazVKMmNrUmZiUHRmbXNPS0g5bW1YNVFlaWN3dw?oc=5",
-      "pubDate": "Fri, 01 Jan 2027 07:46:04 GMT",
-      "source": "Halo Semarang"
-    },
-    {
-      "title": "4 Kali Diperbaiki Tetap Longsor, Jalan di Atas Talut Sungai Randugunting Pati Tinggal Kiwir-kiwir",
-      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOYzB5Vmw0eWJxMGkxQlZIaWdHSEFVWnhWTFlTRmVTM1NudUF3N2lSU1NLR1pFaTBBS1Zac210NkVLLVNTVUlsZEtFN2dwMDFHLVhvZzRPeXZlUy1xOEFudHR1WEJvbWdUcmZZMDZqa0FRTGFtb0U2NGJuMy1Oc2M4UG9RQ3JUaHdpbTA3RGhHWG1ZaTEtV21IaFhsdFc0enFMbXNvNlBQM3R4dGFiWnlzZUVFTjhISGRtV3llQm15SHAxTGJNenh1RkI2MC1mSTBHZXp5TGozaw?oc=5",
-      "pubDate": "Fri, 01 Jan 2027 15:03:33 GMT",
-      "source": "Tribunjateng.com"
-    },
-    {
-      "title": "Talud Sungai Randugunting Pati Longsor Berulang Sejak 2014, Akses Jalan Kian Menyempit",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQanRsY2RGRkhCWUdpQUptcHJLNzJmbGloN1V3MkdxNHhwcG1ZQ0tJcFdUMkJCeERQbXBtd1ZZaHFBdWExRmE2S0NOUDdEU1l5NXl1V2FfZTVMTGoyUFhxTVd3ZWZyc3JHMjAtWlVvd01Rak50UHhXRmxqcDlDNlFyWkJkVlNJUWtTSkdtTGtQNFVjY3RPdFZVOVlmbTNnaFJOZWc5TTdXWl9MNlcyR2xRc1Ztbl85WE9yNzVBanhTREV5S3Zvb1Rzcw?oc=5",
-      "pubDate": "Fri, 01 Jan 2027 10:23:01 GMT",
-      "source": "Tribunjateng.com"
-    },
-    {
-      "title": "Durian Kancil di Cluwak Pati Bikin Penasaran, Pembeli Harus Inden",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOTVBtczJabjlaZGZDR1BlOXBBT19FeVNQUENhemxaRmxjUzE5VnR2S1A3X1lFY2NfYnF0aTVqaG9DeUN0T1czVDhNRk5HVm5YeUZJd3RtbGo2ZXhHSjljRnFkdHlLMDVfVnYwWW9PV05GekdhSnpoZXNQdEV0RjR3UUpkZFJQS2s5WnZBdlFMZ1FJenBFWHJQSVJLM19LUHFYUnBWQUhRTFgwVHhuTE1B0gG0AUFVX3lxTE9LWGV1VkZjZzR2SHFWNWxXd1E4a1pJZXZxbm9LV0diemJPUGNEaTF4TkIzNmhPMzc5T0JjdGROZ1NmcHJZSkRQSjU1VDBWeEpvNWI1cDBKVlczRWNVekdBNXN3MGthejUzMkxVejFuempjeE00WnZ0VVgtUkNvZWxHRTRWZ1ZnSTl5bklJSkNSbmJMQzN2Q19LWmFkNTVJSzZmaTd2Z0FobTJ1dFlzLUhFYy1RLQ?oc=5",
-      "pubDate": "Thu, 31 Dec 2026 08:13:42 GMT",
-      "source": "detikcom"
-    },
-    {
-      "title": "Banjir Rendam Pati dan Kudus, Tanggul Sungai Jebol di Tiga Lokasi",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQNkZ1Mzk3VVFLZC1vOE9QZ0l0aXlwZkJzLXBPX2FRbllPNzl6ekpaZjN3NXlfdnVrczQ1Z2dTb0UtcGRfNEdlOGFNajBLSDJaRkF0MVU2QUhTWUVTZ3NqTzFUcGdWMkFxNnRvWlJRanQzVTRBamJwY2Y3dVROS2VQa29RNW4zRFZ0TUdMZWFhS3I4czFBTnY0a191Uk8teEVSMlhrRWs2bUExcEpWREJGUW5nTFFTbU5JeDB6UzdDdEJWTm93a29Wa1dMaw?oc=5",
-      "pubDate": "Wed, 30 Dec 2026 09:00:00 GMT",
-      "source": "Kompas.com"
-    },
-    {
-      "title": "61 Desa di Pati Bersiap Gelar Pilkades, Pemkab Alokasikan Dana Miliaran Rupiah",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQeTJIMDc3TzMtRXpqR3FMdEk3bF9tSFZhcDlJMW4tVkhmYXNpbFFVSU15czRiZ3luMldTajY5TWtfU2hUZE9NcUkzcm9NSGF4cmlVVWVHdW5GUzdsc0tXdFgzTm9GeEI1YmNRZ0JTWHpRUHdnQTlOWnByMWNqWk1hSU5ZV3IyZGhRRHRKUk5FbXJGejdwRXJlXzc2YlgyOWZpUGpvSUpZa1ZvT1FtYndLRGZTSG1peVNYRUxjZFF1VkVWZ9IBxwFBVV95cUxNVE1OVU5DZUlvendyRG1LT1pUc2MwZE9VT3pHYjc5eFJ6V3hLMi1VWEdtbmQyMm92Qmh5RnpzcDBUc0JtcEFXTUlUYXNfUTFnNjJRTGJyUE1IbUc2NGZqZGR1SkUtMnZOTXhrRHRGT0ExQzBjTmFWd2IzYTdoRmNmcndSVTk0QUVrbmIyc1NjcFd2YVo5UFB0QVBuTGpuUUtuR0xSTEU4Z2tuUXBEZVBDaTFmSnJIb0pSV3ZaYmxwbDFvVmFORmpJ?oc=5",
-      "pubDate": "Sat, 02 Jan 2027 03:58:23 GMT",
-      "source": "Radar Kudus"
-    },
-    {
-      "title": "Peringatan Cuaca BMKG: Hujan Lebat Disertai Petir Mengancam Kabupaten Semarang, Kabupaten Pati, Kabupaten Sukoharjo, dan Sekitarnya Siang Ini, Mulai Pukul 14.20 WIB",
-      "link": "https://news.google.com/rss/articles/CBMizAJBVV95cUxPTWR1eXQxbEhtVmlxQTR6RVJMbTNwQmFnTGhwMk1wYUEwYnd2NE5Qd3F5Z0VHMGEzb2Frak9NVFJYbDJrc2oyOHdmazZkaVJZcWI0OE9YZDh2QlRNWmtyNm5zSDB6RkRiSF8wZmE3NnFnUWgxcnhDa2dRTERMa3JjQ3lhTTZlbTZPQ0VlQ09iWmN1OTR6cW40XzF6NVBNa2txMHBFOE5PeE1sQ0pFZjQtMmNBbDF1MUtHeU1mZDhLbjhXUGYwT292NDd2djROa0lNc3kwMmV4ZC1IRUVFOUJUMXJ3U0dtWGlNUGc4dXlfSExRTEpIbkZmWTdCblhpZG5nQWlZdGVLSGNtUVhibHItNXp3UjByeUhiTzhKRkNyNVZ4N19nOVZzaC1PLXZoSDI5UGxNSnRsX05ZWldNT0JjTGRDclpBM0VsVEdvNw?oc=5",
-      "pubDate": "Wed, 30 Dec 2026 00:22:14 GMT",
-      "source": "Databoks"
-    },
     {
       "title": "Penanganan Darurat Tanggul Jebol Sungai Pangarep Kecamatan Dukuhseti Kabupaten Pati Terus Dilakukan",
       "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQeWRaLWxwTW5XbzRfNGp5T3UwRzJwaFkzSl84Q0FJeUFOaHUxbkhFMEpzdndhb0dnTjc3MVJSYnViMm91WFJ1aUJ3aGpYSkpwLUYtUmJYSmdJaXVnMHZLUTAxTGJhMURHYS1tMjFRc2xSY25ORTZQMDd3b2xHQ1h6czNhdUVkR2hpWWNmNkFIa0lidjFrVWMzdGZJQXNpaWgwRmticmEtVlRhYlR4VWxpMjNLUUdaRElmUFRlZ1lKY0pLWFo4TlM0czkzWmFIRmVFZFJKX2RDbXRyaVhqQjRRM1E5THg1enhfQXc?oc=5",
@@ -80,40 +20,22 @@
       "source": "Pemerintah Provinsi Jawa Tengah"
     },
     {
-      "title": "Perceraian di Pati Tembus 2.358 Kasus, Kebanyakan Rentang Usia 25-50 Tahun",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQM2NnQVBWd0NsZEFyT0g3UDNCeGc2X3dmelFQcmJoczRrYTRHX0x0ZWpWQ1NEc3M3QlMxYkFJNlZ3eVRzSmc2bmZyNkVNODh3OFBfWW5PZkZGOEJHVktyWFdYdXotUlp4UnNYVGdZUUNFTDlQdDFMNkRIT3RObUROZXlQeGxJa1UyY2Q5SVJ6SWo3TG5sZi1MbzM0ajRlZWZPalBqX0d5OTAtNXc?oc=5",
-      "pubDate": "Sat, 02 Jan 2027 05:10:10 GMT",
+      "title": "Fenomena Dispensasi Nikah: Pasangan Calon Pengantin Kabur Jelang Sidang di PA Pati",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPM0l6SWNwMGMwMzFiSzlnSU5veEFqSVd6dlhnMkJQdDNjUS12THVZaFpRbzJoWHBOTEp4bHpEenpuckxQNzhDMjJkR3lPbVBoZzJjTW5FT0g4ODNjZHVUUHF6V3luYVBGbnJ2STdKSkdBX2pXUXFOVDV4TzlienVPaXJIMFBhU2FuUFBlQ0YtTk0yZkJ5WEw2YkpRQ1Q0RE0wT1VlTFFPbTBxVTF6RXV5OVc1Zkp3Zw?oc=5",
+      "pubDate": "Sat, 02 Jan 2027 09:46:15 GMT",
       "source": "Mitrapost"
     },
     {
-      "title": "54 Sekolah Penerima DAK 2024 di Kabupaten Pati Belum Terbuka, Publik Pertanyakan Transparansi Anggaran",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOZ1FCTzVfYmhrUnlpZjJaN3p1d2p5NFpZWk5uUXRYSHVCWk5rRjdKSG1nWnNoMkxMdG9NZVFkTWhVdmhaV1FHcVFJd0ZQYW1Pb3o4REFJMzgzZ1ZzM3RVYWM0eDNkWlVIeTh3aDB3VkRvczVoR05RRmRMTFNhNDZ1OTJvc3hyRjZLUVJGdTF0WUJZUC1SbERTSjNoUy16ZDVaLWg3bkRTa091eHg1NkY5UlNBSnZTWmx3Y0xQSk1HUzJJN19lcWpReHF3Zlp5TmM?oc=5",
-      "pubDate": "Sat, 02 Jan 2027 03:15:48 GMT",
-      "source": "Bratapos.com"
+      "title": "Peringatan Cuaca BMKG: Hujan Lebat Disertai Petir Mengancam Tegal, Kabupaten Grobogan, dan Kabupaten Pati Malam Ini, Mulai Pukul 18.50 WIB",
+      "link": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxNVGNnUDVDM2drUWNRMlY3UVlNSWF1WG9yZWEwazIycms3cHNMYWpvR0JnaVNraXZNT1IzTFdNSXVNVE14X3FnRXBRUUtmdE5yWHpTUV9FcmVDTWo0SG9GWDJpNm5xWUU1cE5rSmVWV1hINU94SFNxTnhzbXlhM0toNE5rMlkyd1d1eHYzSkZIWUJLWmZfZDBzR1B4YlpVSHVQWTYzVVR0UlZzOUNpTmRoWV9KdDhIbDYzaDZvelFvQlhPNE5uYThIY2RRVHV1QTVZVFJvby1vRXN2T2RwQlhvNVpYNmFEejNpdlExUnp3SERWNGM3Q3d6Q3hWNlMxaS0tM1V4U2piMXZKRklWOTVtLWQ1QlRpTFpuaktzM0N5NFFGbkduX2NoS1RCRQ?oc=5",
+      "pubDate": "Sat, 02 Jan 2027 04:59:15 GMT",
+      "source": "Databoks"
     },
     {
-      "title": "Soal Fatwa MUI, LDII Pati Khawatir Warganya Dikucilkan",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPUHVxZGJiNVZKTFhTWkR3Z0lkM2xtMUVqaFRDcXl4WDBzV1hXYTd6VTBremh5a25WeEl6bENieG5tbWdQbEVxcHJsUlAyRUZwUDFBcGdpajRpNVhoVHVRN0FaVGtibkw0ZHJCdTM3cE1TV2cweDVmRUFWb0hwVkNVZDJXZDBBZw?oc=5",
-      "pubDate": "Sat, 02 Jan 2027 03:48:29 GMT",
-      "source": "Lingkar"
-    },
-    {
-      "title": "Sebanyak 65 Desa di Pati Bersiap Gelar Pemilihan Kepala Desa pada Juni 2027 - Suara Merdeka",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQWHVoVVEzd1dCdWExclRDb1ZYS1pva2JMOEw5NnpHS3RlNGdhd2NLYjJPUjN4THdKT0pkWF9WTVBSamk5RVVubXlCVEhaRWJmMW5xODQ4QTRqN3FZV0xzdTE4dTh1MDZueFRlc200Sy11bFgyV0lSZjFqcG9xTzktcUhKZGdjY0RnbThuVVlEQ3lzWENCcWVIR3RiSU5tTEQxN1M5Z3J1RURmM3hnOGgzZ0RyUDNRQWpxYkpNVGRNdkVCLWJCMFHSAcsBQVVfeXFMTlpQa3VwVnZmZkNQbnlKS2RVbVd0LTlGZlNpZXNMRHlMdkhIaDJrMHVKbHZzT2dyend3RjVnNEo1LXkzT1FHMDZRZ0NJX2ppRU9obHhHVERzMUk2QWlENzdmTU1BX29xYU82MVZMTWU4VWZQRXFmR0thblgyVWlNQjhsSzM5MWE2eVZtZjJ3NFlOdS0xSTFfdVB3SU9KWENzMEl0REhmZEZPZXB5aUJ1T1hWZFBLa3MwWmhUWF8yRXhwa1d3Z2FROFVWcjQ?oc=5",
-      "pubDate": "Sat, 02 Jan 2027 06:35:00 GMT",
-      "source": "Suara Merdeka"
-    },
-    {
-      "title": "Lereng Muria Pati Kaya akan Manggis Namun Kini Harga Anjlok",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZHA2STNFZVVLMWFoM1AzejlvVUh2MW4zcE1xd05PTDkxSUJsWmNfakN5OF9SaVpCX2UxUW5TMVhTMGtnYm5WdDhoU2ZoQzR1VWx3OG0zbWNCVEtsbWdHS1RnZDM1Q0p3RElnZzhLQTR3ZUc0SFVYb1dTVDBFeHUtaTFVZDlaeWFtYWFzZml3?oc=5",
-      "pubDate": "Sat, 02 Jan 2027 05:24:00 GMT",
+      "title": "Tak Hanya Andalkan Aparat, PCNU Pati Ajak Masyarakat Ikut Berantas Miras",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPZ0EyLVI3eEtJdjZWbjdRQzhLdklMQ2g0ZHRPd2JPc09xeDc3eThiNTZlOE1KWVNxemk2a3d4czVwYjliN0M0NGVuTGY2OEFZbDh5cy1uYlU0NnA2c0FMRWQtc2kybVkwN0x2YjlBUTJlRE5FdGZOd3ZNVHV0SHdxaFBsdTE3NXA1RFdYbzlqQUNlRGVwRVE5U1RmTFJfdw?oc=5",
+      "pubDate": "Sat, 02 Jan 2027 10:24:00 GMT",
       "source": "Mondes"
-    },
-    {
-      "title": "Ribuan Perempuan di Pati Pilih Menjanda Sepanjang 2026, Faktor Ekonomi jadi Penyebabnya",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPa2FKRzFuNFRROWwzMDFUNXRFd0p6R0RXWnZTSzlVeFRxOFB0a245a1c2WWx2RHhNWWVhX0habkxTZVQ0MWtzcjZPSm1jM1hIYkREZEdJeVdOM2xNVnUzOVFZeG1VZW50SFNJTHdKRXI1X2t1WGpZRlRMcTBUYXpZaTRzRFdSN3BNdHlweDlBeUR3QVFWeHlIQnBFQXIwU3JfWGJ0cDlXeVVUMjdDbzNNZmlKcm9Kakdu?oc=5",
-      "pubDate": "Sat, 02 Jan 2027 02:07:10 GMT",
-      "source": "mantranews"
     },
     {
       "title": "Perlindungan Kawasan Desa Jimbaran Kecamatan Margorejo Kabupaten Pati Terus Ditingkatkan",
@@ -122,10 +44,34 @@
       "source": "Ditjen SDA"
     },
     {
+      "title": "Plt Bupati Pati Apresiasi Kesuksesan Yayasan Aksi Lestari Lingkungan Indonesia Selenggarakan Festival Durian",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNRl9KOWU2WXV5N2NwaHJzc203WnRHNlRwUmcxa0FOd3djYnV1dmt6WkttM3lKelRoVExidHA1Q0pSaFg2c19nZkFmc25zVWxBRm1uQnA5X3c2MlpyN3A3akU0NFBWYzFCTHZ3WDF6bmJWTzQ5N3NOT2d2ZTZmdmRvX2MwRXRHSVZsZkx5dnRR?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 09:09:08 GMT",
+      "source": "Humas Kabupaten Pati"
+    },
+    {
+      "title": "Pembahasan Perda Pilkades Dikebut, DPRD Pati Janji Bakal Selesai di Awal Februari",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNGk5OHRyTm1oYmdFSm1BMnlhUVZYMUNXQlRkUkpDT29WUHNOa28xbkl5cDFYQWdhV1B0U2g2dXY4bXFwNEZJY3k0QndwYWItVWdESERZakZGUnhmYnZPMUt0SjZZQWljTGZUb1BuOXBOQjZ0NDRWcmhsLU5PcXNreXFzTDZ2VkNTM2h5M1lsY0VjYjl4aHQwRkdCVUtTUGx5NDByQjFIM0JabktaYk9OUF94RDk?oc=5",
+      "pubDate": "Sat, 02 Jan 2027 07:47:21 GMT",
+      "source": "Mitrapost"
+    },
+    {
+      "title": "Kabupaten Pati, Kabupaten Brebes, dan Kabupaten Kendal Berpotensi Diguyur Hujan Lebat Disertai Petir Malam Ini, BMKG Terbitkan Peringatan Dini, Mulai Pukul 18.40 WIB",
+      "link": "https://news.google.com/rss/articles/CBMizwJBVV95cUxQMTVhc2lTa285VHhxaTdpcFJQSXVKN1FTOXZxdGtoLTlZNlhlalA4XzBlWTl4V1A0VjItN0VaUlNKdnoydnVaUk1HMWg2SVNpZkM3QU5DbVkza2ZFZjA5dF9IRGxaOVk2Q1VBX203MDFwYnpiajZoMEZqdzFRc3BCNFhTTkdrNGdSLWFEM2E3dUMyeW15WXhYYlpFWE9fRURJR2JQc2VoQ3N1MVg4cXhrY1pTd1lwUF9zcWdZeHdhNWMwNHZxNDZXMHdfUWdnbmt4MUNzZjhZdENDLVJiWVhBY1FDN09MM0w3NEpFS09nRF9UMnl2VkV2bFhLSHMxN3RVOTJvbE92aXdUSFpPZllpamtEbGdZNy1EUGhidFpDTWJZeFdia2x4RGV3WFBkZ3BqTFZzX1NpTGVuVGVuNmdhcDlPc21JNVk0LWJaTFdyRQ?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 04:51:18 GMT",
+      "source": "Databoks"
+    },
+    {
       "title": "Kurangi Ketergantungan Gadget, Plt Bupati Pati Galakkan Olahraga Sepeda",
       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOS1hIUGpDcnFmeEpxSW0zNmRBZGRIMDdQQWZDR0pTZ1VfUXhfekVzWFU2MXJsS2FCeVExUG8xX1lUZExzRndhY2VhYktqdHgyNXU3MGhkcFZ1RnNjTzJMVURFTl9TcFZLODNGVUhtMGE0QkVjVzZUb1RsUk5ZVmVaYWpuZmxxQkR4OGRYdm5pUVVOTWdPU1diNE5LSGtFOXdXdnZtWVNiSmFkTHl0bmc?oc=5",
       "pubDate": "Mon, 28 Dec 2026 08:55:52 GMT",
       "source": "Pemerintah Provinsi Jawa Tengah"
+    },
+    {
+      "title": "Perceraian di Pati Tembus 2.358 Kasus, Kebanyakan Rentang Usia 25-50 Tahun",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQM2NnQVBWd0NsZEFyT0g3UDNCeGc2X3dmelFQcmJoczRrYTRHX0x0ZWpWQ1NEc3M3QlMxYkFJNlZ3eVRzSmc2bmZyNkVNODh3OFBfWW5PZkZGOEJHVktyWFdYdXotUlp4UnNYVGdZUUNFTDlQdDFMNkRIT3RObUROZXlQeGxJa1UyY2Q5SVJ6SWo3TG5sZi1MbzM0ajRlZWZPalBqX0d5OTAtNXc?oc=5",
+      "pubDate": "Sat, 02 Jan 2027 05:10:10 GMT",
+      "source": "Mitrapost"
     },
     {
       "title": "BMKG: Waspada Hujan Lebat Disertai Petir di Kabupaten Kendal dan Kabupaten Pati Siang Ini, Mulai Pukul 12.50 WIB",
@@ -134,22 +80,76 @@
       "source": "Databoks"
     },
     {
-      "title": "LDII Pati Hormati Fatwa MUI, Berharap Warganya Tak Mendapat Stigma Negatif - Suara Merdeka",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOa3cxOW1TWDRDclJUNTNXOWdaaE9scXhGZURfMk5Pa2lybnJNT3hZa1BFX1N2LTBRRFQyeDRySFhaTkZBX1I2ZDhFSll0R3gyU2JIT3ZfY1hOLW5JeGthVlhpbHNzc0JURVlTeGhMX19DY3lyaHdKcWxoLWRmMDlTQ05zMDk3OGhzV0xhQU9OTTBkS1REOUFZZjdKelJyamstNnRVZ3RZR0U0TzdZejZIczV4cDFYZmpES1hMbmREbHlOWG_SAcgBQVVfeXFMTVE5OFpGLW5lZmQyN3RHUzRUaWRkeTd6OFpKVktkY29FMzAyQ2VRWXpael9TQWVGQ3Z1YVk5RE5ENkdJSUFUVmhkS3RkdWVCd2taTGZhY2dPUl9HUHhUM2VCNF9TM2hLTW45TEF0Y05fdXdQclA2NFFNT1dubEdrM1EwTERkaFVoZWZyb0EtMl9oZE5MU2phdzlKeENCUkdqWXRCWEN2SUR4TlF6M0dqTEk5OXdEY0FZNHc4eFdHTGNaTXBvbDZsMjc?oc=5",
-      "pubDate": "Sat, 02 Jan 2027 06:15:00 GMT",
-      "source": "Suara Merdeka"
-    },
-    {
-      "title": "Plt Bupati Pati Apresiasi Kesuksesan Yayasan Aksi Lestari Lingkungan Indonesia Selenggarakan Festival Durian",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNRl9KOWU2WXV5N2NwaHJzc203WnRHNlRwUmcxa0FOd3djYnV1dmt6WkttM3lKelRoVExidHA1Q0pSaFg2c19nZkFmc25zVWxBRm1uQnA5X3c2MlpyN3A3akU0NFBWYzFCTHZ3WDF6bmJWTzQ5N3NOT2d2ZTZmdmRvX2MwRXRHSVZsZkx5dnRR?oc=5",
-      "pubDate": "Tue, 29 Dec 2026 09:09:08 GMT",
-      "source": "Humas Kabupaten Pati"
-    },
-    {
       "title": "Perkuat Penanganan Tanggul Sungai Pandean, Upaya Perlindungan Area Persawahan di Pati Disiapkan",
       "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQWjdWQmRYb1RNYlNOTUtxVFN0NWtjLVZOS1o4aVkydkdpckFpbldKOXVsUkVnRzd1OW5qeC1QeDVQaVBuc19sdWZhQ0w1T2NMc0tLY2haTDZ4dUZvTE9ET012Y2tRSXFEdHBITHpDSnlhTHpHZmhCc2l6YnpGRTE2SldOTVZPM0IwVnl2NXh6Z1lzS1JtcThtRDJuRXJrWlkzRlFPc2xtVUZtdUY4NmFydFk5czJMY0NCamY0N3JwM1dwSlVBNEpBUHZmRnI0bGVDTHVESF9yWEdjcnRrTE1tZHhJTQ?oc=5",
       "pubDate": "Mon, 28 Dec 2026 07:02:03 GMT",
       "source": "Ditjen SDA"
+    },
+    {
+      "title": "221 Anak di Pati Ajukan Nikah Dini, Faktor Terbesar Karena Hamil",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPSWpwVzVCQUhYeWFMQ3NZaktXODNZb1pBa1FnWk1xM3Y4M09mcjdjcmdVMUpxcXVYN25uNnpHbkNYMzNSTHg1VEk3QjZRbnk0WUhlazhDbXZUb0FRNU03Q0hkR29kQTltd2lNQk9zMEREZVY1NHB1b3hrOXZZNG9Ic3dnMnM5eXBlSzQ3MjdESkVEbjA0Nnc2WmJLVjhwZw?oc=5",
+      "pubDate": "Sat, 02 Jan 2027 08:10:11 GMT",
+      "source": "Mitrapost"
+    },
+    {
+      "title": "Santri Pati Bawa Misi Zero Waste ke India",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZENBZEI2VlBiTHY5eldmSUxVUmRpVktMZlBFb2tjN1k0cFJaQWFrODRuMDNkZ2JlR1hNTXBRRXZpeUtna0tMb0I4OWN6c2tjNEhYelRTN0RlZE9nYkxwWmpucmpBVGU0TUU0OW1UVjg1T1lESjZxc3Y3QzV6ZE1DYTRQdGJTbTMyd1A1RkpCYmFhaC13?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 08:00:00 GMT",
+      "source": "Diskominfo Pati"
+    },
+    {
+      "title": "Peringatan Cuaca BMKG: Hujan Lebat Disertai Petir Mengancam Kabupaten Semarang, Kabupaten Pati, Kabupaten Sukoharjo, dan Sekitarnya Siang Ini, Mulai Pukul 14.20 WIB",
+      "link": "https://news.google.com/rss/articles/CBMizAJBVV95cUxPTWR1eXQxbEhtVmlxQTR6RVJMbTNwQmFnTGhwMk1wYUEwYnd2NE5Qd3F5Z0VHMGEzb2Frak9NVFJYbDJrc2oyOHdmazZkaVJZcWI0OE9YZDh2QlRNWmtyNm5zSDB6RkRiSF8wZmE3NnFnUWgxcnhDa2dRTERMa3JjQ3lhTTZlbTZPQ0VlQ09iWmN1OTR6cW40XzF6NVBNa2txMHBFOE5PeE1sQ0pFZjQtMmNBbDF1MUtHeU1mZDhLbjhXUGYwT292NDd2djROa0lNc3kwMmV4ZC1IRUVFOUJUMXJ3U0dtWGlNUGc4dXlfSExRTEpIbkZmWTdCblhpZG5nQWlZdGVLSGNtUVhibHItNXp3UjByeUhiTzhKRkNyNVZ4N19nOVZzaC1PLXZoSDI5UGxNSnRsX05ZWldNT0JjTGRDclpBM0VsVEdvNw?oc=5",
+      "pubDate": "Wed, 30 Dec 2026 00:22:14 GMT",
+      "source": "Databoks"
+    },
+    {
+      "title": "Awal Tahun 2027, Cuaca Pati Akhir Pekan Diprediksi Hujan Ringan Seluruh Wilayah",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOdks4dWFqSFdiU3pZWnhWR3BMYmFNWE5KS2V3WlNnQ2RnajgxeWhSVENlSXJRdkFwODQ2ZEpwNnhrUjJNVWotcnNPVTBwUmRmbmhQMHdWVThzVHFyZ05yV0UwY3lLX2k1eFZ3bWVGMHJMX0tSclJUczlCVGVpR21wR0M3bDZPVEMxbzBydjZpUlNpX2cwdmNHZFZWcnhTTUZ6X1hQeEZXVEFMSGNzY2ZlN2JB?oc=5",
+      "pubDate": "Sat, 02 Jan 2027 07:52:19 GMT",
+      "source": "Mitrapost"
+    },
+    {
+      "title": "Kasus Kriminalitas di Pati Turun, Tapi Kecelakaan Lalu Lintas Naik",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOYzdrMW1lcnVhLWpxSHFhaTk1cFh4Sl95dU9jeVNRRDdUM0o5MmdUS3RzLV9BM1V5ODlScVB0N1FScGt3Q3l0bDlBcnIxWHRqMFRKY2JVNGNuaHNwbUJVR09zSF93NWNBOElzdVo5ZzJmN05fVGJQcTVIcFJ2aFpvU2xsWk1PUmY4ZDVCZVZMMjVuTzVNbk9hTWZpNDZoQzVf?oc=5",
+      "pubDate": "Sat, 02 Jan 2027 08:45:28 GMT",
+      "source": "Mitrapost"
+    },
+    {
+      "title": "Penyebab Harga Gula Tinggi di Pati Terkuak",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1WU0dCOXJqSHdUdEV0Q2Q4bU82NEp6bW9tdWFJVXFSRVNIRTFGZlFDcmU5RlZoUkNQSEJaU24zWF9WRGVieW5CaVlqeTRzdTFxM0NqUlAzWGtxcU1OdENVOFd5a2tsS2RXUzhSdS1LcUxuTjd6RVpB?oc=5",
+      "pubDate": "Sat, 02 Jan 2027 08:35:00 GMT",
+      "source": "Mondes"
+    },
+    {
+      "title": "Menjajal Durian Kancil Di Cluwak Pati, Dibanderol Mulai Rp70 Ribu Per Kilo",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONHR6aGRBLXJfbmZrZG1aMF9xUUlBd3E4d282ejhSV0hWVlhTVGZ5N0RxNGhHT0Z4akwwMmNGTkNiVng5VG5RdzRBZUplcEtZcllRemxJaTZPWGstNVVDaXUwYlFZbGswRUNTeGtadGEwRG5mbFlfd3ZnR2tKMGJqcUpQZUdjck1WaUF4QlJaWlJ2SGEtZmlIbGJua2VvRTB6MjBKRFNJQ19Pc205?oc=5",
+      "pubDate": "Sat, 02 Jan 2027 13:18:23 GMT",
+      "source": "Wartaphoto.net"
+    },
+    {
+      "title": "Soal Fatwa MUI, LDII Pati Khawatir Warganya Dikucilkan",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPUHVxZGJiNVZKTFhTWkR3Z0lkM2xtMUVqaFRDcXl4WDBzV1hXYTd6VTBremh5a25WeEl6bENieG5tbWdQbEVxcHJsUlAyRUZwUDFBcGdpajRpNVhoVHVRN0FaVGtibkw0ZHJCdTM3cE1TV2cweDVmRUFWb0hwVkNVZDJXZDBBZw?oc=5",
+      "pubDate": "Sat, 02 Jan 2027 03:48:29 GMT",
+      "source": "Lingkar"
+    },
+    {
+      "title": "Ubah Jelantah Jadi Rupiah, PKK Kabupaten Pati Luncurkan Jemari Pati",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVmtBaDlMbEFCVkhLOWdkTDQ2WlpSTVpVS2xjUm1GTWtNaWFOeTdHbTlTVWtlR3Nic3VWSG9LbE5tLWdiZlBOUGFSSFZHY3NLOWhVTXcxeTF6R2xfVXhZbm1lc3BaUl94XzMtSjhpS0NZMHFBcEQzNDdZZEV6SUFfeTFsT3AtYUNqU3E5S2toUUZIQl9jckdZVERjdEE0OHJoNDN3cENQeHo?oc=5",
+      "pubDate": "Wed, 23 Dec 2026 08:09:02 GMT",
+      "source": "Pemerintah Provinsi Jawa Tengah"
+    },
+    {
+      "title": "Sebanyak 65 Desa di Pati Bersiap Gelar Pemilihan Kepala Desa pada Juni 2027 - Suara Merdeka",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQWHVoVVEzd1dCdWExclRDb1ZYS1pva2JMOEw5NnpHS3RlNGdhd2NLYjJPUjN4THdKT0pkWF9WTVBSamk5RVVubXlCVEhaRWJmMW5xODQ4QTRqN3FZV0xzdTE4dTh1MDZueFRlc200Sy11bFgyV0lSZjFqcG9xTzktcUhKZGdjY0RnbThuVVlEQ3lzWENCcWVIR3RiSU5tTEQxN1M5Z3J1RURmM3hnOGgzZ0RyUDNRQWpxYkpNVGRNdkVCLWJCMFHSAcsBQVVfeXFMTlpQa3VwVnZmZkNQbnlKS2RVbVd0LTlGZlNpZXNMRHlMdkhIaDJrMHVKbHZzT2dyend3RjVnNEo1LXkzT1FHMDZRZ0NJX2ppRU9obHhHVERzMUk2QWlENzdmTU1BX29xYU82MVZMTWU4VWZQRXFmR0thblgyVWlNQjhsSzM5MWE2eVZtZjJ3NFlOdS0xSTFfdVB3SU9KWENzMEl0REhmZEZPZXB5aUJ1T1hWZFBLa3MwWmhUWF8yRXhwa1d3Z2FROFVWcjQ?oc=5",
+      "pubDate": "Sat, 02 Jan 2027 06:35:00 GMT",
+      "source": "Suara Merdeka"
+    },
+    {
+      "title": "54 Sekolah Penerima DAK 2024 di Kabupaten Pati Belum Terbuka, Publik Pertanyakan Transparansi Anggaran",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOZ1FCTzVfYmhrUnlpZjJaN3p1d2p5NFpZWk5uUXRYSHVCWk5rRjdKSG1nWnNoMkxMdG9NZVFkTWhVdmhaV1FHcVFJd0ZQYW1Pb3o4REFJMzgzZ1ZzM3RVYWM0eDNkWlVIeTh3aDB3VkRvczVoR05RRmRMTFNhNDZ1OTJvc3hyRjZLUVJGdTF0WUJZUC1SbERTSjNoUy16ZDVaLWg3bkRTa091eHg1NkY5UlNBSnZTWmx3Y0xQSk1HUzJJN19lcWpReHF3Zlp5TmM?oc=5",
+      "pubDate": "Fri, 01 Jan 2027 17:00:00 GMT",
+      "source": "Bratapos.com"
     }
   ]
 }
